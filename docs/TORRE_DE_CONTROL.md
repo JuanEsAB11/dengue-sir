@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 18:45
+Última actualización: 2026-12-15 18:52
 
 ## Cómo se usa
 
@@ -22,10 +22,8 @@ avanza sobre ello.
 
 Encargo 02 terminado, revisado por el testigo y con commit. El departamento es Caldas. No hay datos
 reales. El modelo está decidido (decisiones 1 a 8 y 14 a 16). El RK4 y la verosimilitud
-ya están programados y comprobados con datos simulados (encargo 03, terminado). γ va fijo en
-17,3 días, pero las simulaciones muestran que un γ común no permite comparar Rₑ(0) entre zonas si el tiempo entre
-contagios es distinto en ellas. Con un γ por zona e información previa sí se evitan las conclusiones falsas, aunque se
-detectan pocas diferencias (encargo 04, terminado).
+ya están programados y comprobados con datos simulados (encargo 03, terminado). Se usa un γ por
+zona con información previa, porque un γ común puede crear diferencias falsas entre zonas (encargo 04, terminado).
 
 ## Fechas que mandan
 
@@ -52,13 +50,12 @@ detectan pocas diferencias (encargo 04, terminado).
 ## En curso (qué, hasta dónde llegó, qué falta)
 
 * Nada corriendo. El encargo 03 está terminado (commit: 8672cc9). Encargo 04
-(`docs/encargos/2026-12-15_gamma_y_orden.md`): terminado, espera commit de las partes B y C.
+(`docs/encargos/2026-12-15_gamma_y_orden.md`): terminado (commit: d010a1e).
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. JuanEs decide si el análisis principal pasa a un γ por zona con información previa (propuesta en
-`docs/encargos/2026-12-15_gamma_y_orden_REPORTE.md`). Si lo acepta, se cambia `docs/MODELO.md`.
-Con sus resultados se escribe `docs/REGLA_DE_DECISION.md`. El encargo de datos va después.
+1. Commit de `docs/MODELO.md` y esta torre. Luego se escribe `docs/REGLA_DE_DECISION.md`, que necesita commit antes de ver datos.
+El encargo de datos va después.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -101,6 +98,8 @@ no basta (parte C).
 días (γ = 0,40 por semana) en todas las zonas, con 12, 23 y 30 días en la tabla de sensibilidad.
 * 2026-12-15 · JuanEs: «apruebo la parte C con esos rangos y criterios». Un γ por zona con información previa: cálida, 17,3
 días (95 % entre 13 y 23); fresca, 23 días (95 % entre 15 y 35). Criterios en el encargo 04.
+* 2026-12-15 · JuanEs: «apruebo, cambia MODELO.md con un γ por zona». El análisis principal usa un γ por zona con
+información previa y la velocidad de crecimiento; los 17,3 días comunes (decisión 17) pasan a ser de apoyo.
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -118,7 +117,8 @@ una llave) o basta con fichas e índice.
 12. Licencia del repositorio (código y texto) y si el repositorio arranca privado.
 13. Destino del manuscrito: preprint (arXiv, medRxiv u otro) o revista sin cobro.
 14 a 16. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
-17. **Cerrada** el 2026-12-15 (ver «Decisiones tomadas»).
+17. **Cerrada** el 2026-12-15, y cambiada el mismo día: un γ por zona (ver «Decisiones tomadas»). Falta la información
+previa de la zona alta y revisar las otras dos con la temperatura de cada zona.
 18 y 19. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
 
 ## Lo que no sirvió (para no repetirlo)
@@ -470,3 +470,9 @@ Encargo 04 terminado. La parte B, corrida dos veces, dio archivos idénticos. Pa
 ninguna al revés. Detecta poco: entre 1,5 y 1,8, del 0 al 93 % según el tiempo verdadero. Evidencia:
 `resultados/simulado/07_resumen.csv` y `docs/encargos/2026-12-15_gamma_y_orden_REPORTE.md`. Espera: si pasa a ser el análisis
 principal, lo que cambiaría `docs/MODELO.md` y la decisión 17.
+
+### 2026-12-15 18:52 · Claude Code · DECISIÓN
+
+JuanEs aprobó que el análisis principal use un γ por zona con información previa. `docs/MODELO.md` cambiado: ecuaciones 8 (ajuste
+penalizado) y 9 (velocidad de crecimiento), qué se reporta y límites. Los rangos se revisan con la temperatura de cada
+zona antes de ver los casos. Falta la zona alta. Sigue: `docs/REGLA_DE_DECISION.md`.

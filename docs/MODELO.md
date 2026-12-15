@@ -5,7 +5,7 @@ que cambiar una ecuación, se cambia primero aquí, con la palabra de JuanEs (re
 `AGENTS.md`).
 
 **Estado: decidido y programado** en `scripts/sir.py` y `scripts/ajuste.py`. JuanEs cerró las decisiones 4 a 8, 14 a
-16, 18 y 19 el 2026-12-15. Falta el valor de $\gamma$ (decisión 17).
+19 el 2026-12-15. El $\gamma$ por zona está en `scripts/07_gamma_por_zona.py`.
 
 ## Alcance
 
@@ -29,7 +29,7 @@ promedio del municipio) está por confirmar.
 | $S(t)$, $I(t)$, $R(t)$ | personas susceptibles, infectadas y recuperadas | personas |
 | $N$ | población total de la zona, constante, dato del DANE | personas |
 | $\beta$ | tasa de infección | 1/semana |
-| $\gamma$ | tasa de recuperación; $1/\gamma$ es el periodo infeccioso medio, que se reporta también en días ($7/\gamma$). **Fijo**, igual en todas las zonas | 1/semana |
+| $\gamma$ | tasa de recuperación; $1/\gamma$ es aquí el tiempo medio entre un contagio y el siguiente, que se reporta también en días ($7/\gamma$). **Uno por zona**, con información previa | 1/semana |
 | $\rho$ | fracción de los contagios que se notifica | sin unidades |
 | $\pi$ | fracción de la población ya inmune al empezar el brote; **no se conoce** | sin unidades |
 | $k$ | dispersión de los casos; $k = 0$ equivale a Poisson | sin unidades |
@@ -67,7 +67,7 @@ ajuste (con sombrero) no son los verdaderos:
 $$\hat\beta = \beta(1-\pi), \qquad \hat\rho = \rho(1-\pi), \qquad \frac{\hat\beta}{\gamma} = R_0(1-\pi) = R_e(0) \tag{5}$$
 
 - **$R_e(t)$ no depende de $\pi$.** La curva $\hat\beta\,\hat S(t)/(\gamma N)$ es la misma con cualquier
-  inmunidad previa. Es el resultado principal.
+  inmunidad previa.
 - **$R_0$ sí depende de $\pi$.** Se obtiene después, y solo suponiendo un valor:
   $R_0 = R_e(0)/(1-\pi)$. Se reporta como una tabla de escenarios de $\pi$, no como una estimación.
   Los valores de $\pi$ están por decidir.
@@ -75,12 +75,29 @@ $$\hat\beta = \beta(1-\pi), \qquad \hat\rho = \rho(1-\pi), \qquad \frac{\hat\bet
 
 Fuente: `bergstrom2025identifiability`, teorema 1, que supone $\gamma$ conocida.
 
-### Por qué $\gamma$ va fijo
+### Un $\gamma$ por zona, con información previa
 
-Con brotes simulados, los casos no alcanzan para estimar $\gamma$: su intervalo fue de menos de 2 días a 17, siendo
-5 el verdadero (`resultados/simulado/04_resumen.json`). Por eso se fija con un valor publicado y los resultados se
-repiten con otros valores, en una tabla de sensibilidad. Un $\gamma$ errado sesga $R_e(0)$ y sus intervalos
-(`resultados/simulado/05_resumen.csv`).
+En este SIR, $1/\gamma$ es el tiempo medio entre un contagio y el siguiente. En dengue incluye el paso por el mosquito, que tarda
+más con el frío, así que puede cambiar entre zonas (`docs/GAMMA.md`). Las simulaciones mostraron que:
+
+- **Los casos no alcanzan para estimar $\gamma$ por sí solos:** su intervalo fue de menos de 2 días a 17, siendo 5 el
+  verdadero (`resultados/simulado/04_resumen.json`).
+- **Un mismo $\gamma$ para todas las zonas puede crear diferencias falsas** de $R_e(0)$, o invertir su orden, si ese tiempo es
+  distinto en ellas (`resultados/simulado/06_resumen.csv`).
+- **Un $\gamma$ por zona, guiado por lo publicado, evita esas conclusiones falsas,** aunque detecta pocas diferencias
+  (`resultados/simulado/07_resumen.csv`).
+
+Sea $T_z = 7/\gamma_z$ el tiempo medio en días de la zona $z$. Se supone $\ln T_z \sim \text{Normal}(m_z, s_z^2)$, con $m_z$ y $s_z$ puestos
+para que el 95 % quede en el rango:
+
+| Zona | Centro | Rango del 95 % | $s_z$ |
+|-|-|-|-|
+| Baja (cálida) | 17,3 días | 13 a 23 | 0,146 |
+| Media (fresca) | 22,9 días | 15 a 35 | 0,216 |
+| Alta | por decidir: no hay medias publicadas por debajo de 22 °C | por decidir | por decidir |
+
+Los rangos son una propuesta del proyecto a partir de `docs/GAMMA.md`, no valores publicados. **Se revisan con la temperatura de
+cada zona antes de ver los casos**, y después no se cambian.
 
 ## Casos observados
 
@@ -95,8 +112,27 @@ $$C_w \sim \text{BinNeg}(\mu_w, k), \qquad \mu_w = \rho \, x_w, \qquad \text{Var
 
 $$P(C_w = c) = \frac{\Gamma(c + 1/k)}{\Gamma(1/k)\,c!}\left(\frac{1}{1 + k\mu_w}\right)^{1/k}\left(\frac{k\mu_w}{1 + k\mu_w}\right)^{c} \tag{7}$$
 
-Con $\gamma$ fijo, se estiman $\beta$, $\rho$, $k$ e $I(0)$ maximizando la suma de los logaritmos de (7). La fracción va en la
-media: los casos no se multiplican antes de ajustar. Poisson se ajusta también, como comparación.
+En cada zona se estiman $\beta$, $\gamma$, $\rho$, $k$ e $I(0)$ minimizando
+
+$$Q_z = -2\log L_z + \left(\frac{\ln T_z - m_z}{s_z}\right)^2 \tag{8}$$
+
+donde $\log L_z$ es la suma de los logaritmos de (7). Es **máxima verosimilitud penalizada**: solo $\gamma$ lleva información previa, y
+el texto debe decirlo. La fracción $\rho$ va en la media: los casos no se multiplican antes de ajustar. Poisson se ajusta también, como
+comparación. El intervalo del 95 % de $R_e(0)$ reúne los valores cuyo mínimo de (8), ajustando lo demás, sube 3,84 o menos.
+
+## Qué se reporta
+
+1. **Principal, velocidad de crecimiento inicial de cada zona:**
+
+$$r = \gamma\,(R_e(0) - 1) \tag{9}$$
+
+   Casi no depende de $\gamma$, porque es lo que muestran los casos. Sus intervalos aún no se han comprobado con simulaciones.
+
+2. **Principal, $R_e(0)$ y $R_e(t)$ de cada zona,** con un $\gamma$ por zona. Hay diferencia entre dos zonas si obligarlas a tener el
+   mismo $R_e(0)$, cada una con su $\gamma$, sube la suma de sus $Q_z$ en más de 3,84.
+3. **De apoyo, $R_e(0)$ con el mismo $\gamma$ en todas las zonas:** 17,3 días, y 12, 23 y 30 en la tabla de sensibilidad. Se acompaña del
+   punto de quiebre: el orden de dos zonas se invierte si el tiempo entre contagios de la de menor $R_e(0)$ es más de
+   $(R_e^{\text{mayor}} - 1)/(R_e^{\text{menor}} - 1)$ veces el de la otra.
 
 ## Límites que hay que reconocer
 
@@ -104,9 +140,10 @@ media: los casos no se multiplican antes de ajustar. Poisson se ajusta también,
   el clima y el control del mosquito, y eso puede sesgar $R_e$ y $\hat\rho$.
 - Se supone que el caso se notifica la misma semana del contagio. Un retraso constante sobre todo corre la
   curva en el tiempo; uno variable la ensancha.
-- Los intervalos no incluyen la duda sobre $\gamma$; esa se ve en la tabla de sensibilidad.
-- En este SIR, $1/\gamma$ es también el tiempo medio entre un contagio y el siguiente. En dengue ese tiempo incluye
-  el paso por el mosquito y podría cambiar con la temperatura, y por tanto entre zonas (encargo 04).
+- **Los casos casi no informan sobre $\gamma$:** su valor y el ancho del intervalo de $R_e(0)$ dependen de la información previa. El
+  análisis principal detecta pocas diferencias entre zonas, y tener más casos casi no ayuda.
+- «No se encontró diferencia» no quiere decir que las zonas transmitan igual.
+- El SIR supone tiempos entre contagios muy variables; en dengue parecen más regulares, y eso puede bajar algo $R_e(0)$.
 - $\beta$ reúne en un número todo lo que hace el mosquito.
 - Una diferencia de $R_e(0)$ entre zonas puede venir de la transmisión o de la inmunidad previa.
 - Un modelo sin azar da intervalos demasiado estrechos, aun con binomial negativa (`king2015avoidable`).
