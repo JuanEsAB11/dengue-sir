@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 16:43
+Última actualización: 2026-12-15 17:24
 
 ## Cómo se usa
 
@@ -23,7 +23,7 @@ avanza sobre ello.
 Encargo 02 terminado, revisado por el testigo y con commit. El departamento es Caldas. No hay datos
 reales. El modelo está decidido (decisiones 1 a 8 y 14 a 16). El RK4 y la verosimilitud
 ya están programados y comprobados con datos simulados (encargo 03, terminado). γ va fijo; falta
-decidir su valor (decisión 17) y el mínimo de casos por zona.
+decidir su valor (decisión 17, encargo 04).
 
 ## Fechas que mandan
 
@@ -49,12 +49,12 @@ decidir su valor (decisión 17) y el mínimo de casos por zona.
 
 ## En curso (qué, hasta dónde llegó, qué falta)
 
-* Nada corriendo. El encargo 03 está terminado, sin el último commit.
+* Nada corriendo. El encargo 03 está terminado (commit: 8672cc9). Encargo 04
+(`docs/encargos/2026-12-15_gamma_y_orden.md`): parte A hecha, en la parada 1.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. JuanEs lee `docs/encargos/2026-12-15_metodo_simulado_REPORTE.md`, hace el commit
-(`git add docs scripts resultados`) y decide el mínimo de casos por zona.
+1. Encargo 04, parada 1: JuanEs lee `docs/GAMMA.md` y decide el valor de γ (decisión 17) y los valores de la parte B.
 Con sus resultados se escribe `docs/REGLA_DE_DECISION.md`. El encargo de datos va después.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
@@ -89,6 +89,11 @@ S(0) = N − I(0); (16) semanas, con pasos más cortos dentro de cada una.
 * 2026-12-15 · JuanEs: «apruebo el paso de 1/16, sigue hasta la parada 2». Paso del RK4: 1/16 de semana.
 * 2026-12-15 · JuanEs: «apruebo γ fijo, sigue con los pasos 4 a 6». El análisis principal usa γ fijo, igual en
 todas las zonas. Su valor queda por decidir tras consultar la literatura (decisión 17).
+* 2026-12-15 · JuanEs: «acepto el mínimo de 100, cambia MODELO.md y escribe el encargo 04». Cierra las decisiones
+18 (una zona se ajusta si su brote tiene al menos 100 casos) y 19 (`docs/MODELO.md` dice que γ va fijo).
+* 2026-12-15 · JuanEs: «Pon a prueba el encargo dejando el parámetro gamma fijo y sino buscamos en lo posible
+estimarlo para un trabajo de alcance más completo». Aprueba el encargo 04 y pide un plan para estimar γ si fijarlo
+no basta (parte C).
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -106,10 +111,8 @@ una llave) o basta con fichas e índice.
 12. Licencia del repositorio (código y texto) y si el repositorio arranca privado.
 13. Destino del manuscrito: preprint (arXiv, medRxiv u otro) o revista sin cobro.
 14 a 16. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
-17. Valor de γ para los datos reales, y qué valores van en la tabla de sensibilidad. Falta buscar en la
-literatura el tiempo entre un contagio y el siguiente en dengue, que incluye el paso por el mosquito.
-18. Mínimo de casos para ajustar una zona. Los resultados están en el reporte del encargo 03, sección 3.
-19. Cambiar `docs/MODELO.md` para que diga que γ va fijo; hoy dice que se estima.
+17. Valor de γ para los datos reales, y qué valores van en la tabla de sensibilidad. Opciones en `docs/GAMMA.md`.
+18 y 19. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
 
 ## Lo que no sirvió (para no repetirlo)
 
@@ -405,3 +408,28 @@ intervalos aciertan el 12, 1 y 0 %. Cuatro ajustes de 3300 no convergieron. Dos 
 archivos idénticos; la primera terminó, aunque el sistema informó código −1. Evidencia:
 `docs/encargos/2026-12-15_metodo_simulado_REPORTE.md` y `resultados/simulado/05_resumen.csv`. El piloto está en
 `_papelera/`. Espera las decisiones 17, 18 y 19, y el commit de JuanEs.
+
+### 2026-12-15 16:48 · JuanEs · DECISIÓN
+
+Cerradas las decisiones 18 y 19: mínimo de 100 casos por zona y γ fijo en `docs/MODELO.md`, ya cambiado. Escrito el
+borrador del encargo 04 (valor de γ y orden entre zonas): `docs/encargos/2026-12-15_gamma_y_orden.md`. Espera su
+aprobación; no se ha buscado ni programado nada.
+
+### 2026-12-15 16:52 · JuanEs · DECISIÓN
+
+Aprobado el encargo 04: primero γ fijo y, si no basta, buscar cómo estimarlo. Se agregó la parte C al encargo.
+Empieza la parte A con el subagente `bibliografo`.
+
+### 2026-12-15 17:04 · Claude Code, subagente bibliógrafo · RESULTADO
+
+Encargo 04, parte A: ocho fichas nuevas (G1 a G4), 55 en total. Provisional: el tiempo entre contagios publicado va
+casi siempre de 15 a 17 días, con una excepción de 30 días a 25 °C. Ninguna fuente da un valor en texto o tabla para
+menos de 24,6 °C. Sigue la revisión del testigo. Evidencia: `bibliografia/INDICE.md`.
+
+### 2026-12-15 17:24 · Claude Code, subagente testigo · RESULTADO
+
+Encargo 04, parte A terminada. Las ocho fuentes existen; 33 correcciones aplicadas. Corrige la entrada anterior: los
+14,9 y 16,7 días de `choo2026measuring` y los 15 a 17 de `aldstadt2012space` no son medias, y Siraj sí da medias desde
+22 °C, en una figura. La única media estimada con casos es la de `guzzetta2018quantifying`, 17,3 días. Comprobado
+aparte: con las etapas de Choo, la moda da sus cifras publicadas. Evidencia: `docs/GAMMA.md` y
+`docs/encargos/2026-12-15_gamma_TESTIGO.md`. Espera la decisión 17 (parada 1).

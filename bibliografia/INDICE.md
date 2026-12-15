@@ -49,6 +49,14 @@ Formato: `clave · año · región · modelo · estimación · altitud sí/no ·
 - biomath2026destino · 2026 (año de consulta) · Bulgaria (revista de biomatemática; sin cobro) · no aplica · no aplica · altitud no aplica · P5
 - selecciones2026destino · 2026 (año de consulta) · Perú (revista de matemáticas; sin cobro) · no aplica · no aplica · altitud no aplica · P5
 - cce2027congreso · 2027 (año del congreso) · Cali, Colombia (congreso; resúmenes hasta el 2027-02-05) · no aplica · no aplica · altitud no aplica · P6
+- siraj2017temperature · 2017 · sin región (modelo general) · tiempo entre contagios en cuatro etapas, según la temperatura · ninguna con casos (parámetros de otros trabajos) · altitud no (usa temperatura) · G1
+- guzzetta2018quantifying · 2018 · Porto Alegre, Brasil · cadenas de contagio reconstruidas, con distancia · bayesiana (MCMC) · altitud no · G1
+- aldstadt2012space · 2012 · Kamphaeng Phet, Tailandia · sin modelo de transmisión, agrupamiento en tiempo y espacio · prueba de Knox · altitud no · G1
+- chan2012incubation · 2012 · varios países (revisión de estudios) · tiempo de incubación en el mosquito y en la persona · bayesiana (MCMC) · altitud no (usa temperatura) · G2
+- choo2026measuring · 2026 · Singapur y datos simulados · ecuación de renovación con tiempo entre contagios según la temperatura · filtro bayesiano, Poisson · altitud no (usa temperatura) · G2
+- park2019practical · 2019 (leído el preprint de 2018) · sin región (ébola, sarampión y rabia) · relación entre crecimiento, tiempo entre contagios y R · momentos y máxima verosimilitud · altitud no · G4
+- pandey2013comparing · 2013 · Tailandia · SIR frente a modelo con mosquito · bayesiana (MCMC) · altitud no lo dice el resumen · G4
+- subramanian2020predicting · 2020 · Río de Janeiro, Brasil · SIR con azar, solo en humanos, con estacionalidad · verosimilitud, binomial negativa · altitud no · G3
 
 ## Vistas en P1 y dejadas sin ficha
 
