@@ -67,6 +67,10 @@ ajusta por separado con el mismo γ fijo y compara sus Rₑ(0).
 | Rₑ(0) distintos: el orden sale bien | al menos 90 % de los pares |
 | Rₑ(0) iguales: se declara una diferencia que no existe | como máximo 10 % de los pares |
 
+Valores aprobados en la parada 1: los de `docs/GAMMA.md`. Antes de correr se agregaron los pares en que la zona fresca
+transmite más (1,65 y 1,5; 1,8 y 1,5), cuando el tiempo entre contagios es distinto: es el caso en que un γ común puede
+invertir el orden.
+
 **PARADA 2:** me muestras la tabla y qué se podrá afirmar, y qué no, al comparar zonas.
 
 ## Parte C · Si γ fijo no basta: cómo estimarlo
@@ -80,6 +84,23 @@ simulados:
 
 Los criterios de la parte C se escriben y se aprueban en la parada 2, antes de correrla.
 
+**Aprobado por JuanEs en la parada 2 (2026-12-15).** La parte B muestra que C1 supone justo lo que falla, así que se hace C2, con
+un γ distinto en cada zona:
+
+| Qué | Propuesta |
+|-|-|
+| Información previa, zona cálida | 17,3 días, con 95 % entre 13 y 23 |
+| Información previa, zona fresca | 23 días, con 95 % entre 15 y 35 |
+| Casos simulados | los mismos de la parte B |
+| Criterio 1 | el intervalo del 95 % de Rₑ(0) contiene el valor verdadero en al menos 90 % |
+| Criterio 2 | diferencia falsa, como máximo 10 % |
+| Criterio 3 | diferencia declarada al revés, como máximo 5 % |
+| Se reporta, sin mínimo | en cuántos pares se detecta una diferencia que sí existe |
+
+Los rangos son una propuesta a partir de `docs/GAMMA.md`, no valores publicados, y se revisan cuando se conozca la
+temperatura de cada zona. Además, para cada comparación se informa cuánto más largo tendría que ser el tiempo en una zona para
+que el orden se invierta.
+
 ## Qué no puedes tocar
 - `AGENTS.md`, `CLAUDE.md`, `.claude/`, `docs/MODELO.md`, `docs/referencia/`, `datos/`.
 - Si un resultado obliga a cambiar el modelo, para y pregúntame.
@@ -91,11 +112,11 @@ Los criterios de la parte C se escriben y se aprueban en la parada 2, antes de c
 - El cálculo vaya a tardar más de dos horas.
 
 ## Está hecho cuando
-- [ ] Cada fuente nueva tiene ficha, entrada en el `.bib` y línea en el índice, y pasó por el testigo.
-- [ ] `docs/GAMMA.md` existe y no decide por mí.
-- [ ] `scripts/06_orden_zonas.py` corre de principio a fin y da dos veces los mismos números.
-- [ ] Cada cifra sale de `resultados/simulado/` o de una ficha.
-- [ ] El reporte dice qué no se pudo comprobar.
+- [x] Cada fuente nueva tiene ficha, entrada en el `.bib` y línea en el índice, y pasó por el testigo.
+- [x] `docs/GAMMA.md` existe y no decide por mí.
+- [x] `scripts/06_orden_zonas.py` corre de principio a fin y da dos veces los mismos números.
+- [x] Cada cifra sale de `resultados/simulado/` o de una ficha.
+- [x] El reporte dice qué no se pudo comprobar.
 
 ## Qué entregas y dónde
 - `docs/GAMMA.md`, fichas nuevas en `bibliografia/`, `scripts/06_orden_zonas.py` y `resultados/simulado/06_*`.

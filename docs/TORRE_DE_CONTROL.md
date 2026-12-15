@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 17:24
+Última actualización: 2026-12-15 18:45
 
 ## Cómo se usa
 
@@ -22,8 +22,10 @@ avanza sobre ello.
 
 Encargo 02 terminado, revisado por el testigo y con commit. El departamento es Caldas. No hay datos
 reales. El modelo está decidido (decisiones 1 a 8 y 14 a 16). El RK4 y la verosimilitud
-ya están programados y comprobados con datos simulados (encargo 03, terminado). γ va fijo; falta
-decidir su valor (decisión 17, encargo 04).
+ya están programados y comprobados con datos simulados (encargo 03, terminado). γ va fijo en
+17,3 días, pero las simulaciones muestran que un γ común no permite comparar Rₑ(0) entre zonas si el tiempo entre
+contagios es distinto en ellas. Con un γ por zona e información previa sí se evitan las conclusiones falsas, aunque se
+detectan pocas diferencias (encargo 04, terminado).
 
 ## Fechas que mandan
 
@@ -50,11 +52,12 @@ decidir su valor (decisión 17, encargo 04).
 ## En curso (qué, hasta dónde llegó, qué falta)
 
 * Nada corriendo. El encargo 03 está terminado (commit: 8672cc9). Encargo 04
-(`docs/encargos/2026-12-15_gamma_y_orden.md`): parte A hecha, en la parada 1.
+(`docs/encargos/2026-12-15_gamma_y_orden.md`): terminado, espera commit de las partes B y C.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Encargo 04, parada 1: JuanEs lee `docs/GAMMA.md` y decide el valor de γ (decisión 17) y los valores de la parte B.
+1. JuanEs decide si el análisis principal pasa a un γ por zona con información previa (propuesta en
+`docs/encargos/2026-12-15_gamma_y_orden_REPORTE.md`). Si lo acepta, se cambia `docs/MODELO.md`.
 Con sus resultados se escribe `docs/REGLA_DE_DECISION.md`. El encargo de datos va después.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
@@ -94,6 +97,10 @@ todas las zonas. Su valor queda por decidir tras consultar la literatura (decisi
 * 2026-12-15 · JuanEs: «Pon a prueba el encargo dejando el parámetro gamma fijo y sino buscamos en lo posible
 estimarlo para un trabajo de alcance más completo». Aprueba el encargo 04 y pide un plan para estimar γ si fijarlo
 no basta (parte C).
+* 2026-12-15 · JuanEs: «apruebo 17,3 días, corre la parte B hasta la parada 2». Cierra la decisión 17: 1/γ = 17,3
+días (γ = 0,40 por semana) en todas las zonas, con 12, 23 y 30 días en la tabla de sensibilidad.
+* 2026-12-15 · JuanEs: «apruebo la parte C con esos rangos y criterios». Un γ por zona con información previa: cálida, 17,3
+días (95 % entre 13 y 23); fresca, 23 días (95 % entre 15 y 35). Criterios en el encargo 04.
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -111,7 +118,7 @@ una llave) o basta con fichas e índice.
 12. Licencia del repositorio (código y texto) y si el repositorio arranca privado.
 13. Destino del manuscrito: preprint (arXiv, medRxiv u otro) o revista sin cobro.
 14 a 16. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
-17. Valor de γ para los datos reales, y qué valores van en la tabla de sensibilidad. Opciones en `docs/GAMMA.md`.
+17. **Cerrada** el 2026-12-15 (ver «Decisiones tomadas»).
 18 y 19. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
 
 ## Lo que no sirvió (para no repetirlo)
@@ -433,3 +440,33 @@ Encargo 04, parte A terminada. Las ocho fuentes existen; 33 correcciones aplicad
 22 °C, en una figura. La única media estimada con casos es la de `guzzetta2018quantifying`, 17,3 días. Comprobado
 aparte: con las etapas de Choo, la moda da sus cifras publicadas. Evidencia: `docs/GAMMA.md` y
 `docs/encargos/2026-12-15_gamma_TESTIGO.md`. Espera la decisión 17 (parada 1).
+
+### 2026-12-15 17:44 · Claude Code · AVANCE
+
+Encargo 04, parte B: corrida completa de `scripts/06_orden_zonas.py` en marcha, comprobada a esta hora (26 casos, 100
+pares, tres γ fijados). El piloto tardaba 7,6 minutos y proyectaba unas 3 horas; se aceleró sin cambiar el método (curvas
+idénticas, mismas decisiones en los 312 ajustes) y quedó en 4,4. Proyección: unos 110 minutos. Se agregaron, antes de
+correr, los pares en que la zona fresca transmite más.
+
+### 2026-12-15 17:54 · Claude Code · AVANCE
+
+Encargo 04, parte B: a pedido de JuanEs de que demorara menos, se detuvo la corrida anterior y se lanzó otra con la
+curva compilada con numba 0.68.1 (instalado solo en `.venv`, anotado en `requirements.txt`). Comprobado: 2000 de 2000
+curvas idénticas y piloto idéntico; cada curva es unas 60 veces más rápida.
+
+### 2026-12-15 18:13 · Claude Code · RESULTADO
+
+Encargo 04, parte B terminada (7800 ajustes simulados, 18 sin converger). Con igual tiempo entre contagios, un γ común
+cumple los criterios aunque esté mal fijado. Si la zona fresca tarda 23 o 30 días, no: la diferencia falsa va de 58 a
+100 %, y el orden puede invertirse. Una sensibilidad con γ común no lo detecta. Evidencia:
+`resultados/simulado/06_resumen.csv` y `docs/encargos/2026-12-15_gamma_y_orden_REPORTE.md`. Espera: si se hace la parte C y con
+qué criterios (parada 2). Nota: las dos entradas anteriores dicen «AVANCE», que no es un tipo de esta torre; léanse como
+HECHO.
+
+### 2026-12-15 18:45 · Claude Code · RESULTADO
+
+Encargo 04 terminado. La parte B, corrida dos veces, dio archivos idénticos. Parte C (un γ por zona con información previa,
+2600 pares simulados, 17 sin converger): cumple los tres criterios en los 26 casos. Diferencia falsa, 3 % como máximo;
+ninguna al revés. Detecta poco: entre 1,5 y 1,8, del 0 al 93 % según el tiempo verdadero. Evidencia:
+`resultados/simulado/07_resumen.csv` y `docs/encargos/2026-12-15_gamma_y_orden_REPORTE.md`. Espera: si pasa a ser el análisis
+principal, lo que cambiaría `docs/MODELO.md` y la decisión 17.

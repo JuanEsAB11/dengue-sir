@@ -4,6 +4,7 @@ Tiempo en semanas. Todas las funciones aceptan números o arreglos de la misma f
 integrar muchos juegos de parámetros a la vez.
 """
 import numpy as np
+from numba import njit
 from scipy.special import gammaln
 
 
@@ -66,31 +67,33 @@ def log_verosimilitud(casos, mu, k):
     return termino.sum(axis=0)
 
 
+@njit
 def contagios_semanales_rapido(beta, gamma, I0, N, semanas, pasos_por_semana):
     """Lo mismo que contagios_semanales(integrar(...)) para un solo juego de parámetros.
 
-    Usa números de Python en vez de arreglos, que para una sola curva es mucho más rápido.
+    numba la compila la primera vez que se usa. No cambia las operaciones ni su orden (sin «fastmath»).
     scripts/04_ajuste_prueba.py comprueba que las dos versiones coinciden.
     """
     h = 1.0 / pasos_por_semana
+    medio, sexto = h / 2, h / 6
     b = beta / N
     S, I = N - I0, I0
-    x = []
-    for _ in range(semanas):
+    x = np.empty(semanas)
+    for w in range(semanas):
         S_antes = S
         for _ in range(pasos_por_semana):
             c1 = b * S * I
             i1 = c1 - gamma * I
-            s, i = S - h / 2 * c1, I + h / 2 * i1
+            s, i = S - medio * c1, I + medio * i1
             c2 = b * s * i
             i2 = c2 - gamma * i
-            s, i = S - h / 2 * c2, I + h / 2 * i2
+            s, i = S - medio * c2, I + medio * i2
             c3 = b * s * i
             i3 = c3 - gamma * i
             s, i = S - h * c3, I + h * i3
             c4 = b * s * i
             i4 = c4 - gamma * i
-            S -= h / 6 * (c1 + 2 * c2 + 2 * c3 + c4)
-            I += h / 6 * (i1 + 2 * i2 + 2 * i3 + i4)
-        x.append(S_antes - S)
-    return np.array(x)
+            S -= sexto * (c1 + 2 * c2 + 2 * c3 + c4)
+            I += sexto * (i1 + 2 * i2 + 2 * i3 + i4)
+        x[w] = S_antes - S
+    return x

@@ -1,11 +1,13 @@
 # Versiones exactas instaladas el 2026-12-15 con Python 3.13.3 en Windows.
-# Paquetes pedidos: numpy, scipy, pandas, matplotlib, openpyxl. El resto son sus dependencias.
+# Paquetes pedidos: numpy, scipy, pandas, matplotlib, openpyxl, numba. El resto son sus dependencias.
 contourpy==1.4.0
 cycler==0.12.1
 et_xmlfile==2.0.0
 fonttools==4.69.1
 kiwisolver==1.5.1
+llvmlite==0.50.0
 matplotlib==3.11.2
+numba==0.68.1
 numpy==2.5.5
 openpyxl==3.1.5
 packaging==26.4

@@ -1,0 +1,28 @@
+{
+  "simulado": true,
+  "semilla": 2026,
+  "pares_por_caso": 100,
+  "informacion_previa_dias_95%": {
+    "A": [
+      15.0,
+      35.0
+    ],
+    "B": [
+      13.0,
+      23.0
+    ]
+  },
+  "mediana_previa_dias": {
+    "A": 22.9128784747792,
+    "B": 17.291616465790586
+  },
+  "criterios": {
+    "cobertura_% >=": 90,
+    "diferencia_falsa_% <=": 10,
+    "al_reves_% <=": 5
+  },
+  "casos_que_cumplen": 26,
+  "casos": 26,
+  "no_convergen": 17,
+  "intervalos_que_llegan_al_borde": 0
+}

@@ -1,0 +1,26 @@
+{
+  "simulado": true,
+  "semilla": 2026,
+  "pares_por_combinacion": 100,
+  "semanas": 104,
+  "N": 100000,
+  "k": 0.2,
+  "I0": 10.0,
+  "criterios": {
+    "orden_bien_% >=": 90,
+    "diferencia_falsa_% <=": 10
+  },
+  "fraccion_del_brote_dentro_de_las_semanas": {
+    "Re=1.5, 17.3 dias": 0.999965386626483,
+    "Re=1.65, 17.3 dias": 0.999999005557217,
+    "Re=1.8, 17.3 dias": 0.9999999570942794,
+    "Re=1.5, 23 dias": 0.9982838918787832,
+    "Re=1.65, 23 dias": 0.9998893651427496,
+    "Re=1.8, 23 dias": 0.9999904340263566,
+    "Re=1.5, 30 dias": 0.9730800643435301,
+    "Re=1.65, 30 dias": 0.9968897970088236,
+    "Re=1.8, 30 dias": 0.9995597271078519
+  },
+  "ajustes": 7800,
+  "no_convergen": 18
+}

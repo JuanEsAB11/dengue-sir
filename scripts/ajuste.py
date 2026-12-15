@@ -4,6 +4,8 @@ Se minimiza D = -2 log L. Los parámetros se buscan en una caja de 0 a 1 que cor
 límites del encargo 03: en logaritmo para Re(0), días, rho e I(0); para k, en log(1 + k/0,01),
 que admite k = 0.
 """
+from functools import lru_cache
+
 import numpy as np
 from scipy.optimize import minimize
 from scipy.stats import chi2
@@ -31,11 +33,17 @@ def de_caja(u):
     return np.array([K0 * np.expm1(v) if n == "k" else np.exp(v) for n, v in zip(NOMBRES, z)])
 
 
+@lru_cache(maxsize=16)
+def _curva(beta, gamma, I0, N, semanas, pasos):
+    """La curva no depende de rho ni de k: se guarda para no integrarla otra vez cuando solo cambian esos dos."""
+    return contagios_semanales_rapido(beta, gamma, I0, N, semanas, pasos)
+
+
 def desviacion(p, casos, N, pasos=PASOS_POR_SEMANA):
     """D = -2 log L en valores reales."""
     re0, dias, rho, k, I0 = (float(v) for v in p)
     gamma = 7 / dias
-    x = contagios_semanales_rapido(re0 * gamma, gamma, I0, N, len(casos), pasos)
+    x = _curva(re0 * gamma, gamma, I0, N, len(casos), pasos)
     return float(-2 * log_verosimilitud(casos, rho * np.maximum(x, X_MINIMO), k))
 
 
