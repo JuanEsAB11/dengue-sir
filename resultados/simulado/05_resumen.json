@@ -1,0 +1,30 @@
+{
+  "simulado": true,
+  "semilla": 2026,
+  "series_por_combinacion": 100,
+  "arranques": 5,
+  "N": 100000,
+  "dias_verdadero": 5.0,
+  "I0": 10.0,
+  "paso_semanas": 0.0625,
+  "criterios": {
+    "converge_%": [
+      95,
+      ">="
+    ],
+    "sesgo_mediana_%": [
+      5,
+      "abs<="
+    ],
+    "error_menor_20_%": [
+      90,
+      ">="
+    ],
+    "intervalo_acierta_%": [
+      90,
+      ">="
+    ]
+  },
+  "ajustes_que_no_convergen": 4,
+  "ajustes": 3300
+}

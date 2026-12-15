@@ -3,6 +3,8 @@ Fecha: 2026-12-15 · De: JuanEs · Para: el agente (Claude Code)
 Guardar como: `docs/encargos/2026-12-15_metodo_simulado.md`
 Estado: aprobado por JuanEs hasta la parada 1 (2026-12-15: «adelante, apruebo el encargo 03 hasta la parada 1») y hasta
 la parada 2 («apruebo el paso de 1/16, sigue hasta la parada 2»). Paso del RK4: 1/16 de semana.
+Pasos 4 a 6 aprobados («apruebo γ fijo, sigue con los pasos 4 a 6»), con tres ajustes: L-BFGS-B con cinco arranques,
+una prueba más con γ fijo en 14 días, y `scripts/ajuste.py` como archivo nuevo.
 
 ## Para qué sirve
 Comprobar el método con brotes simulados, donde se conoce la respuesta, antes de usar los datos reales.
