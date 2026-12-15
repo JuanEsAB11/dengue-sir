@@ -5,7 +5,7 @@
 - DOI: 10.1093/bioinformatics/btp358
 - Enlace abierto: https://academic.oup.com/bioinformatics/article/25/15/1923/213246 (2026-12-15)
 - Tipo: artículo de revista.
-- **Qué se verificó:** texto en HTML, salvo el último quinto de la página (unos 25 000 de 125 000 caracteres) y el suplemento, leído mediante el extracto automático de la herramienta. Las fórmulas son imágenes.
+- **Qué se verificó:** las secciones 2 y 4 y las ecuaciones 5 a 10, en el PDF; el resto, en HTML con el extracto automático. Sin leer, el suplemento.
 
 ## Resumen propio
 
@@ -29,10 +29,23 @@
 - **Intervalos:** para cada valor de un parámetro se reajustan todos los demás, y se incluyen los valores cuyo aumento de la función de ajuste no pasa de un cuantil de la ji cuadrado. Con un grado de libertad, el intervalo vale para cada parámetro por separado; con tantos grados como parámetros, vale para todos a la vez.
 - **Optimizador, máximos locales e integrador:** usa el programa PottersWheel (MATLAB). Los detalles no aparecen en lo leído.
 
+## Fórmulas cotejadas con el PDF
+
+Leídas el 2026-12-15 en el PDF que aportó JuanEs (páginas 1924 y 1925), con un extractor de texto:
+
+- **Ecuación 6:** χ²(θ) = const − 2·log L(θ). Por eso el umbral va sobre **−2·log L**, no sobre log L.
+- **Ecuación 7, intervalo aproximado:** θ̂ᵢ ± √(χ²(α, df)·Cᵢᵢ), con covarianza **C = 2·H⁻¹**, donde H es la matriz
+  de segundas derivadas de χ². La raíz no se ve en el texto extraído; la exige la fórmula estándar.
+- **Ecuación 8, intervalo por verosimilitud:** {θ : χ²(θ) − χ²(θ̂) < Δ}, con Δ = χ²(α, df). Con df = 1 vale para
+  cada parámetro por separado; con df = número de parámetros, para todos a la vez.
+- **Ecuación 10, perfil:** χ²PL(θᵢ) = mínimo de χ²(θ) sobre todos los demás parámetros θⱼ, con j ≠ i.
+- Al 95 % y con un grado de libertad, Δ = 3,84 (valor estándar, no del artículo).
+- Trabaja con los parámetros en logaritmo. Advierte que el intervalo aproximado siempre sale finito, y por
+  eso no sirve para detectar parámetros que los datos no determinan.
+
 ## Dudas
 
-- **Contenido sin cotejar:** el testigo no pudo abrir el artículo (la revista pide un control antirrobots). Solo confirmó la referencia y el resumen. Que el umbral va sobre −2·log L tiene apoyo indirecto en `piazzola2021note` y `kao2018unidentifiability`.
-- Las fórmulas 7, 8 y 10 son las que habría que copiar al método, y no se pudieron leer: cotejar con el PDF. En particular, si el umbral se aplica a −2·log L o a log L.
+- El suplemento, con el algoritmo para calcular el perfil, no se ha leído.
 
 ## Por qué sirve
 

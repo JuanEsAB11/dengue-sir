@@ -17,18 +17,18 @@
   <https://portalsivigila.ins.gov.co/Paginas/Buscador.aspx>
 - **Fecha de descarga:** por confirmar
 - **Años:** por confirmar (decisión abierta 3 de la torre)
-- **Departamento:** por decidir (decisión abierta 1)
+- **Departamento:** Caldas (decisión de JuanEs, 2026-12-15)
 - **Archivos descargados (nombre y tamaño):** por confirmar
 
 ### Códigos de evento del INS
 
 | Código | Evento | ¿Se usa? |
 |-|-|-|
-| 210 | Dengue | por decidir |
-| 220 | Dengue grave | por decidir |
-| 580 | Mortalidad por dengue | por decidir |
+| 210 | Dengue | sí |
+| 220 | Dengue grave | sí, sumado al 210 y guardado aparte |
+| 580 | Mortalidad por dengue | no |
 
-La elección es la decisión abierta 2 de la torre.
+La elección es la decisión 2 de la torre, cerrada por JuanEs el 2026-12-15.
 
 ### Licencia o condiciones de uso
 
@@ -63,7 +63,7 @@ oficial, sin suponer ninguno.
 Estos pasos los hace JuanEs a mano. Los nombres de los filtros y botones del portal están por
 confirmar: se anotan aquí durante la primera descarga.
 
-1. Tener resueltas las decisiones abiertas 1, 2 y 3 de la torre: departamento, eventos y años.
+1. Tener escrita la regla para elegir el brote (decisión 3 de la torre) y el rango de años que se descarga.
 2. Abrir el buscador del Portal SIVIGILA en el enlace de arriba.
 3. Buscar cada código de evento escogido, en cada año escogido.
 4. Descargar los archivos (Excel, según el encargo; por confirmar) y guardarlos en

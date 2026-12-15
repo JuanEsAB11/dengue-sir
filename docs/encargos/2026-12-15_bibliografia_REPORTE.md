@@ -48,8 +48,7 @@ cómo quedaron los textos después de corregirlos.
 
 ## Qué no se pudo comprobar
 
-- El contenido de `raue2009profile`, `becerra2026stochastic` y `medina2017difusion`: solo se leyó el
-  resumen.
+- El contenido de `becerra2026stochastic` y `medina2017difusion`: solo se leyó el resumen.
 - El texto de revista de `chen2024practical` y `karami2025comparative`: se leyó el preprint.
 - Lo que solo está en PDF, suplementos o figuras. La lista por fuente está en cada informe del testigo.
 - De cuatro fuentes solo se leyó el resumen; están marcadas con (R) en `ESTADO_DEL_ARTE.md`.
@@ -74,7 +73,7 @@ cómo quedaron los textos después de corregirlos.
 - `marcelo2023spatial`: da dos signos para la altitud, de dos modelos distintos, y no los concilia.
 - `huber2018seasonal`: el resultado de Medellín no se usa; su temperatura parece de Rionegro.
 - Padilla y otros (2012), citado en `ruiz2016presencia`: abrir el original por los casos sobre 1800 m.
-- `raue2009profile`: su contenido no se pudo cotejar; la revista pide un control antirrobots.
+- `raue2009profile`: resuelta con el PDF que aportó JuanEs; las fórmulas están en su ficha.
 - `lizarralde2020sensitivity`: su R₀ menor que 1 se debe a una población inicial de mosquitos en el tope; no usarlo.
 - `lopez2019forecasts`: su R₀ no es fiable y su DOI no abre; se cita con el enlace de la revista.
 
@@ -82,7 +81,7 @@ cómo quedaron los textos después de corregirlos.
 
 ## Lo que conviene que abras tú
 
-1. Raue y otros (2009), fórmulas 7, 8 y 10: https://doi.org/10.1093/bioinformatics/btp358
+1. (Hecho) Raue y otros (2009), fórmulas 7, 8 y 10.
 2. La tesis de Vásquez, por los cortes de altitud: https://repositorio.unal.edu.co/handle/unal/76319
 3. Earn, Park y Bolker (2024), por el método.
 

@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 11:55
+Última actualización: 2026-12-15 14:33
 
 ## Cómo se usa
 
@@ -20,8 +20,9 @@ avanza sobre ello.
 
 ## Estado en una frase
 
-Encargo 02 terminado y revisado por el testigo: 47 fichas, el estado del arte y los destinos, sin commit. No hay datos ni
-scripts. Sigue que JuanEs revise y decida el departamento (decisión 1) antes del encargo de datos.
+Encargo 02 terminado, revisado por el testigo y con commit. El departamento es Caldas. No hay datos ni
+scripts. El modelo está decidido (decisiones 1 a 8 y 14 a 16). Siguen
+la regla de decisión y los encargos de código y de datos.
 
 ## Fechas que mandan
 
@@ -41,7 +42,7 @@ scripts. Sigue que JuanEs revise y decida el departamento (decisión 1) antes de
 * Encargo 01 (commit: 774b44b): `README.md`, `docs/MODELO.md` (provisional), `docs/DATOS.md`
 (esqueleto), `docs/DESCRIPCION_GITHUB.md`, `requirements.txt` y el entorno `.venv`. Reporte:
 `docs/encargos/2026-12-15_armazon_y_readme_REPORTE.md`.
-* Encargo 02 (sin commit todavía): `bibliografia/` (plan, índice, `.bib` y 47 fichas),
+* Encargo 02 (commit: 880ff30): `bibliografia/` (plan, índice, `.bib` y 47 fichas),
 `docs/ESTADO_DEL_ARTE.md` y `docs/DESTINOS.md`. Reporte:
 `docs/encargos/2026-12-15_bibliografia_REPORTE.md`.
 
@@ -51,13 +52,11 @@ scripts. Sigue que JuanEs revise y decida el departamento (decisión 1) antes de
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. JuanEs revisa `docs/encargos/2026-12-15_bibliografia_REPORTE.md`, y hace el
-commit: `git add AGENTS.md bibliografia docs` y
-`git commit -m "Encargo 02: bibliografía, estado del arte y destinos"`
+1. JuanEs revisa `docs/MODELO.md` y hace el commit: `git add AGENTS.md bibliografia docs` y
+`git commit -m "Decisiones 1 a 8 y 14 a 16: modelo definido"`. Después se escriben
+`docs/REGLA_DE_DECISION.md` y los encargos de código y de datos.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
-3. JuanEs decide el departamento (decisión 1), con `docs/ESTADO_DEL_ARTE.md`. Después se escribe el
-encargo de datos.
 
 ## Decisiones tomadas (fecha, quién, con sus palabras, y por qué)
 
@@ -74,24 +73,27 @@ Con esas modificaciones queda aprobado el README y puedes completar el encargo. 
 cuando lo aprobado sea una decisión, copia en mis palabras textuales todo a la torre.»
 * 2026-12-15 · JuanEs: «Apruebo la calidad de P1, podemos prescindir de las tres fichas pendientes y
 ahora continúa con P2».
+* 2026-12-15 · JuanEs: «Elijo para empezar hacer el estudio en Caldas». Cierra la decisión 1.
+* 2026-12-15 · JuanEs: «Acepto las decisones como están en la tabla. Igualmente el número reproductivo
+efectivo Rt requiere el cálculo del R0 y hacerlo así nos da más cobertura en la interpretación». Cierra
+las decisiones 2 a 8. La tabla aceptada: (2) eventos 210 y 220 sumados, guardados por separado; (3) fijar
+la regla antes y elegir el brote al ver los conteos, el mismo en todas las zonas, con subida, pico y
+bajada; (4) βSI/N, con R₀ = β/γ; (5) N es la población total de la zona, con S(0) ≈ N, y el resultado es el
+número efectivo; (6) SIR solo en humanos; (7) un SIR por zona: menos de 1000 m, de 1000 a 2000 m y más de
+2000 m, y la zona alta solo se ajusta si tiene casos suficientes; (8) binomial negativa, estimando la
+fracción notificada, con Poisson como comparación.
+* 2026-12-15 · JuanEs: «Acepto las tres decisiones y autorizo actualizar AGENTS.md». Cierra las decisiones
+14, 15 y 16: (14) se comparan los contagios nuevos de cada semana; (15) se estima I(0), con R(0) = 0 y
+S(0) = N − I(0); (16) semanas, con pasos más cortos dentro de cada una.
 
 ## Decisiones abiertas (las toma JuanEs)
 
 Lo que dice la literatura sobre cada una está en `docs/ESTADO_DEL_ARTE.md`; sobre la 13, en
 `docs/DESTINOS.md`.
 
-1. Departamento. Criterios: gradiente altitudinal amplio, casos suficientes en más de una
-zona, cercanía (Caldas) o afinidad con el congreso (Valle del Cauca).
-2. Eventos del SIVIGILA que entran: 210 solo, o 210 y 220.
-3. Años y temporada: qué brote o brotes se ajustan (un SIR describe una onda, no años
-enteros de transmisión endémica).
-4. Forma de la ecuación: incidencia βSI (y entonces R₀ = βN/γ) o βSI/N (y R₀ = β/γ).
-5. Qué es N: población total del municipio o zona, o una fracción susceptible que se estima.
-6. Modelo: SIR solo en humanos, o SIR con mosquito (humanos SIR, vector SI).
-7. Cómo entra la altitud: zonas por pisos térmicos con un SIR por zona, o β como función
-de la temperatura de cada altitud.
-8. Distribución de los casos observados: Poisson o binomial negativa, y si se estima la
-fracción de casos que se notifica.
+1. Departamento: **cerrada**, Caldas (ver «Decisiones tomadas»).
+2 a 8. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»). De la 3 quedó decidida la regla general; falta
+escribirla con números en `docs/REGLA_DE_DECISION.md`.
 9. Qué significa «parámetro RCR» en la guía de partida (por confirmar).
 10. Si se usa optimización bayesiana, y para qué: como otro optimizador de la verosimilitud
 o para ajustar algo con validación.
@@ -99,10 +101,7 @@ o para ajustar algo con validación.
 una llave) o basta con fichas e índice.
 12. Licencia del repositorio (código y texto) y si el repositorio arranca privado.
 13. Destino del manuscrito: preprint (arXiv, medRxiv u otro) o revista sin cobro.
-14. Qué cantidad del modelo se compara con los casos semanales: los infectados presentes I(t)
-o los contagios nuevos de cada semana.
-15. Condiciones iniciales S(0), I(0) y R(0): si se fijan o se estiman.
-16. Unidad de tiempo del modelo: días o semanas.
+14 a 16. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
 
 ## Lo que no sirvió (para no repetirlo)
 
@@ -331,3 +330,26 @@ páginas: arXiv normalmente no acepta investigación de pregrado ni trabajos de 
 supervisión ética también con datos agregados, salvo que ya sean abiertos, y no sube lo que esté en otro
 servidor. Sin cotejar: el contenido de Raue, Becerra y Medina, y la versión de revista de Chen y Karami.
 Queda listo para el commit de JuanEs.
+
+### 2026-12-15 12:11 · JuanEs · DECISIÓN
+
+Decisión 1: «Elijo para empezar hacer el estudio en Caldas». Falta comprobar, con datos agregados, si
+hay casos suficientes en más de una zona: `ospina2023mobility` da unos 1033 en todo el departamento en
+2015. Evidencia: `docs/ESTADO_DEL_ARTE.md`, sección 1. Commit del encargo 02 hecho: 880ff30.
+
+### 2026-12-15 14:03 · JuanEs · DECISIÓN
+
+Cerradas las decisiones 2 a 8, con las palabras de JuanEs en «Decisiones tomadas». Actualizados
+`docs/MODELO.md` y `docs/DATOS.md`. Precisión anotada en el modelo: de los casos sale primero R_e, y R₀ se
+obtiene después, suponiendo la inmunidad previa. Comprobado con `solve_ivp`: con inmunidad de 0, 30 y 50 %
+la curva de casos y la de R_e(t) son iguales, y R₀ cambia. El cálculo no se guardó en el repositorio.
+
+### 2026-12-15 14:04 · Claude Code · RESULTADO
+
+Cotejado `raue2009profile` con el PDF que aportó JuanEs (fuera de git). El umbral del perfil va sobre
+−2·log L, y la covarianza es 2·H⁻¹. Evidencia: `bibliografia/fichas/raue2009profile.md`.
+
+### 2026-12-15 14:33 · JuanEs · DECISIÓN
+
+Cerradas las decisiones 14, 15 y 16. Con su autorización se pusieron al día tres líneas de `AGENTS.md`:
+departamento, eventos y forma de la ecuación. `docs/MODELO.md` ya no tiene pendientes. Sin commit.

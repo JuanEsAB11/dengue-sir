@@ -7,13 +7,13 @@ Responsable de las decisiones: JuanEs.
 ## Qué es este proyecto
 
 * Pregunta: ¿cómo cambian los parámetros de transmisión del dengue (β, γ y R₀) estimados
-por máxima verosimilitud sobre un modelo SIR entre las zonas altitudinales de un
-departamento de Colombia (por decidir), con los casos notificados al SIVIGILA?
+por máxima verosimilitud sobre un modelo SIR entre las zonas altitudinales del
+departamento de Caldas, Colombia, con los casos notificados al SIVIGILA?
 * Datos:
 
   * Casos: Portal SIVIGILA del Instituto Nacional de Salud, buscador de microdatos
 (https://portalsivigila.ins.gov.co/Paginas/Buscador.aspx). Códigos de evento del INS:
-210 dengue, 220 dengue grave, 580 mortalidad por dengue. Cuáles se usan: por decidir.
+210 dengue, 220 dengue grave, 580 mortalidad por dengue. Se usan 210 y 220, sumados y guardados por separado.
 Años, fecha de descarga y licencia: por confirmar (van en `docs/DATOS.md`).
   * Población por municipio: DANE, proyecciones. Archivo exacto: por confirmar.
   * Altitud por municipio: fuente por confirmar.
@@ -99,6 +99,6 @@ completo.
 de una línea, pero la carpeta es `docs/encargos/` · Antes de ejecutar un encargo,
 comprueba que la ruta existe. Si no existe, para y pregunta.
 * 2026-12-15 · La guía de partida usa dS/dt = −βSI y a la vez R₀ = β/γ. Con −βSI
-(sin dividir por N) el umbral es βN/γ · La forma de la ecuación queda como decisión
-abierta en la torre y no se programa hasta que esté en `docs/MODELO.md`.
+(sin dividir por N) el umbral es βN/γ · Se decidió βSI/N, con R₀ = β/γ
+(JuanEs, 2026-12-15). Las ecuaciones que valen son las de `docs/MODELO.md`, no las de la guía.
 
