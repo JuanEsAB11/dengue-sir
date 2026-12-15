@@ -1,0 +1,25 @@
+# Datos: nunca a git. docs/DATOS.md dice cómo bajarlos.
+datos/
+
+# Secretos
+.env
+.env.*
+
+# Lo que se quitó
+_papelera/
+
+# PDF de artículos (derechos de autor)
+bibliografia/pdfs/
+
+# Entorno y cachés
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Permisos personales de Claude Code
+.claude/settings.local.json
+
+# Sistema
+.DS_Store
+Thumbs.db
