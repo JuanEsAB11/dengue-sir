@@ -21,7 +21,8 @@ Años, fecha de descarga y licencia: por confirmar (van en `docs/DATOS.md`).
 
   * Proyecto final de Métodos Numéricos, UNAL Manizales, 2026-II. Fecha: por confirmar.
   * Ponencia o póster en el V Congreso Colombiano de Estadística, Cali, del 31 de mayo
-al 4 de junio de 2027. Fecha límite de resúmenes: por confirmar.
+al 4 de junio de 2027. Fecha límite de resúmenes: 5 de febrero de 2027 (página oficial,
+consultada el 2026-12-15; ver `docs/DESTINOS.md`).
   * Manuscrito para preprint o revista sin cobro de publicación. Destino: por decidir.
 
 ## Dónde está cada cosa
