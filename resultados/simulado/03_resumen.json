@@ -1,0 +1,98 @@
+{
+  "simulado": true,
+  "N": 100000,
+  "I0": 10.0,
+  "semanas": 52,
+  "tolerancia_relativa": 0.001,
+  "pendientes": {
+    "Re = 1,2": {
+      "pendiente": 3.938294818564431,
+      "locales": [
+        3.857353133747553,
+        3.9282685597123064,
+        3.963978413087827,
+        3.981123746077022,
+        3.9772696951328816,
+        3.789905517919467
+      ]
+    },
+    "Re = 1,5": {
+      "pendiente": 3.955782088269107,
+      "locales": [
+        3.613598457807948,
+        3.8062764117770986,
+        3.9029391182966124,
+        3.9514039708637703,
+        3.9755486707612553,
+        3.985542360611381
+      ]
+    },
+    "Re = 2,0": {
+      "pendiente": 3.911398823841113,
+      "locales": [
+        3.2292968340017763,
+        3.6096607848091202,
+        3.8034917782912587,
+        3.901455596895677,
+        3.9506585498365774,
+        3.9753311208159237
+      ]
+    }
+  },
+  "pasos_por_semana_minimos": {
+    "Re = 1,2": {
+      "error_relativo_max_medibles": 1,
+      "error_relativo_max_x_ge_1": 1
+    },
+    "Re = 1,5": {
+      "error_relativo_max_medibles": 4,
+      "error_relativo_max_x_ge_1": 2
+    },
+    "Re = 2,0": {
+      "error_relativo_max_medibles": 4,
+      "error_relativo_max_x_ge_1": 4
+    }
+  },
+  "mapa_limites_de_busqueda": {
+    "4": {
+      "combinaciones": 36,
+      "inestables": 1,
+      "cumplen_0.1%": 18
+    },
+    "8": {
+      "combinaciones": 36,
+      "inestables": 0,
+      "cumplen_0.1%": 24
+    },
+    "16": {
+      "combinaciones": 36,
+      "inestables": 0,
+      "cumplen_0.1%": 29
+    },
+    "32": {
+      "combinaciones": 36,
+      "inestables": 0,
+      "cumplen_0.1%": 34
+    },
+    "64": {
+      "combinaciones": 36,
+      "inestables": 0,
+      "cumplen_0.1%": 35
+    }
+  },
+  "verosimilitud": {
+    "k=0.05: diferencia relativa maxima con nbinom": 9.414691248821327e-14,
+    "k=0.2: diferencia relativa maxima con nbinom": 1.7386092565629951e-13,
+    "k=1.0: diferencia relativa maxima con nbinom": 1.8285373215576328e-13,
+    "k=5.0: diferencia relativa maxima con nbinom": 1.2145839889399213e-13,
+    "k=0.0: diferencia relativa maxima con poisson": 2.220446049250313e-16,
+    "k=1e-12: diferencia relativa maxima con poisson": 1.9086021652015006e-10,
+    "k=1e-08: diferencia relativa maxima con poisson": 1.9086447927696426e-06,
+    "k=0.2, mu=12": {
+      "suma": 0.9999999999999983,
+      "media": 11.999999999999979,
+      "varianza": 40.80000000000021,
+      "varianza_esperada": 40.8
+    }
+  }
+}

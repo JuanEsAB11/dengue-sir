@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 14:33
+Última actualización: 2026-12-15 14:42
 
 ## Cómo se usa
 
@@ -20,9 +20,9 @@ avanza sobre ello.
 
 ## Estado en una frase
 
-Encargo 02 terminado, revisado por el testigo y con commit. El departamento es Caldas. No hay datos ni
-scripts. El modelo está decidido (decisiones 1 a 8 y 14 a 16). Siguen
-la regla de decisión y los encargos de código y de datos.
+Encargo 02 terminado, revisado por el testigo y con commit. El departamento es Caldas. No hay datos
+reales. El modelo está decidido (decisiones 1 a 8 y 14 a 16). El RK4 y la verosimilitud
+ya están programados y comprobados con datos simulados (encargo 03, parada 1).
 
 ## Fechas que mandan
 
@@ -48,13 +48,13 @@ la regla de decisión y los encargos de código y de datos.
 
 ## En curso (qué, hasta dónde llegó, qué falta)
 
-* Nada corriendo. No se ha ejecutado ningún script.
+* Nada corriendo. Encargo 03 (`docs/encargos/2026-12-15_metodo_simulado.md`): hechos los pasos 1 y 2; faltan
+del 3 al 6.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. JuanEs revisa `docs/MODELO.md` y hace el commit: `git add AGENTS.md bibliografia docs` y
-`git commit -m "Decisiones 1 a 8 y 14 a 16: modelo definido"`. Después se escriben
-`docs/REGLA_DE_DECISION.md` y los encargos de código y de datos.
+1. Encargo 03 en la parada 1: JuanEs revisa los resultados, escoge el paso del RK4 y aprueba el paso 3.
+Con sus resultados se escribe `docs/REGLA_DE_DECISION.md`. El encargo de datos va después.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -113,7 +113,7 @@ de la tercera ficha, sin decir la causa. Con una escritura por mensaje no volvi�
 python -m venv .venv
 source .venv/bin/activate        (Windows: .venv\\Scripts\\activate)
 pip install -r requirements.txt
-(los scripts se agregan aquí a medida que existan)
+python scripts/03_error_rk4.py      (simulado: error del RK4 y verosimilitud; escribe en resultados/simulado/)
 
 ## Cómo retomar desde otra sesión, cuenta o herramienta
 
@@ -353,3 +353,17 @@ Cotejado `raue2009profile` con el PDF que aportó JuanEs (fuera de git). El umbr
 
 Cerradas las decisiones 14, 15 y 16. Con su autorización se pusieron al día tres líneas de `AGENTS.md`:
 departamento, eventos y forma de la ecuación. `docs/MODELO.md` ya no tiene pendientes. Sin commit.
+
+### 2026-12-15 14:38 · Claude Code · HECHO
+
+Escrito el borrador del encargo 03 (integrador, ajuste y tamaño mínimo de brote, con datos simulados):
+`docs/encargos/2026-12-15_metodo_simulado.md`. Espera la aprobación de JuanEs; no se ha programado nada.
+Las decisiones 1 a 8 y 14 a 16 ya tienen commit: 18f59e1.
+
+### 2026-12-15 14:42 · Claude Code · RESULTADO
+
+Encargo 03, pasos 1 y 2 (simulado). Pendiente del error del RK4: 3,94, 3,96 y 3,91 con Re de 1,2, 1,5 y 2,0.
+La verosimilitud coincide con SciPy. Con un cuarto de semana el error es menor de 0,1 % en esos tres casos,
+pero en la esquina de los límites de búsqueda (Re = 10, 2 días) el integrador se rompe. Evidencia:
+`scripts/03_error_rk4.py` y `resultados/simulado/03_resumen.json`, `03_error_rk4.csv` y `03_mapa_paso.csv`. Dos
+corridas dieron archivos idénticos. Espera que JuanEs escoja el paso (parada 1).
