@@ -64,3 +64,33 @@ def log_verosimilitud(casos, mu, k):
     log_base = np.where(k > 0, np.log1p(k * mu) / k_seguro, mu)  # (1/k) log(1 + k mu)
     termino = acumulado[casos] + c * (np.log(mu) - np.log1p(k * mu)) - log_base - gammaln(c + 1.0)
     return termino.sum(axis=0)
+
+
+def contagios_semanales_rapido(beta, gamma, I0, N, semanas, pasos_por_semana):
+    """Lo mismo que contagios_semanales(integrar(...)) para un solo juego de parámetros.
+
+    Usa números de Python en vez de arreglos, que para una sola curva es mucho más rápido.
+    scripts/04_ajuste_prueba.py comprueba que las dos versiones coinciden.
+    """
+    h = 1.0 / pasos_por_semana
+    b = beta / N
+    S, I = N - I0, I0
+    x = []
+    for _ in range(semanas):
+        S_antes = S
+        for _ in range(pasos_por_semana):
+            c1 = b * S * I
+            i1 = c1 - gamma * I
+            s, i = S - h / 2 * c1, I + h / 2 * i1
+            c2 = b * s * i
+            i2 = c2 - gamma * i
+            s, i = S - h / 2 * c2, I + h / 2 * i2
+            c3 = b * s * i
+            i3 = c3 - gamma * i
+            s, i = S - h * c3, I + h * i3
+            c4 = b * s * i
+            i4 = c4 - gamma * i
+            S -= h / 6 * (c1 + 2 * c2 + 2 * c3 + c4)
+            I += h / 6 * (i1 + 2 * i2 + 2 * i3 + i4)
+        x.append(S_antes - S)
+    return np.array(x)

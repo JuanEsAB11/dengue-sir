@@ -1,0 +1,109 @@
+{
+  "simulado": true,
+  "semilla": 2026,
+  "casos_totales": 1053,
+  "casos_esperados": 1000,
+  "diferencia_maxima_version_rapida": 5.093170329928398e-11,
+  "verdad": {
+    "Re0": 1.5,
+    "dias": 5.0,
+    "rho": 0.017157865108946888,
+    "k": 0.2,
+    "I0": 10.0
+  },
+  "D_en_la_verdad": 167.62979218073554,
+  "mejor": {
+    "Re0": 1.7737090208844803,
+    "dias": 7.081241754841814,
+    "rho": 0.014298573275115647,
+    "k": 0.1828394434686031,
+    "I0": 13.751702786233945
+  },
+  "D_mejor": 161.07519643372376,
+  "D_mejor_con_paso_1/64": 161.07519679492623,
+  "perfil_encuentra_algo_mejor_por": 0.0,
+  "metodos": {
+    "L-BFGS-B": {
+      "llegan_al_mejor": 49,
+      "arranques": 50,
+      "declaran_convergencia": 50,
+      "declaran_convergencia_sin_llegar": 1,
+      "mediana_evaluaciones": 605.0
+    },
+    "Nelder-Mead": {
+      "llegan_al_mejor": 39,
+      "arranques": 50,
+      "declaran_convergencia": 50,
+      "declaran_convergencia_sin_llegar": 11,
+      "mediana_evaluaciones": 826.5
+    }
+  },
+  "intervalos_95": {
+    "Re0": {
+      "intervalo": [
+        1.1771112976260842,
+        3.0004573808115373
+      ],
+      "limites_busqueda": [
+        0.5,
+        10.0
+      ]
+    },
+    "dias": {
+      "intervalo": [
+        null,
+        16.969856126926963
+      ],
+      "limites_busqueda": [
+        2.0,
+        21.0
+      ]
+    },
+    "rho": {
+      "intervalo": [
+        0.00962281256744178,
+        0.0393356196085071
+      ],
+      "limites_busqueda": [
+        0.0001,
+        1.0
+      ]
+    },
+    "k": {
+      "intervalo": [
+        0.08923277166272156,
+        0.40558817842663003
+      ],
+      "limites_busqueda": [
+        0.0,
+        5.0
+      ]
+    },
+    "I0": {
+      "intervalo": [
+        2.5054821975445027,
+        37.79208990657275
+      ],
+      "limites_busqueda": [
+        1.0,
+        1000.0
+      ]
+    }
+  },
+  "umbral": 3.841458820694124,
+  "gamma_fijo": {
+    "mejor": {
+      "Re0": 1.524221058755364,
+      "dias": 4.999999999999999,
+      "rho": 0.01723199084688998,
+      "k": 0.18926655381659432,
+      "I0": 11.2033020679691
+    },
+    "D_mejor": 161.44835260293598,
+    "llegan_al_mejor": 49,
+    "intervalo_95_Re0": [
+      1.4560763457527122,
+      1.596096149913767
+    ]
+  }
+}

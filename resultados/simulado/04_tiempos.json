@@ -1,0 +1,13 @@
+{
+  "segundos_por_ajuste_mediana": {
+    "L-BFGS-B": 0.845,
+    "Nelder-Mead": 1.149
+  },
+  "segundos_por_ajuste_maximo": {
+    "L-BFGS-B": 2.383,
+    "Nelder-Mead": 2.815
+  },
+  "segundos_seis_perfiles": 31.8,
+  "procesos": 4,
+  "nota": "cambia en cada corrida"
+}

@@ -1,7 +1,8 @@
 # Encargo 03 · El integrador, el ajuste y cuántos casos hacen falta
 Fecha: 2026-12-15 · De: JuanEs · Para: el agente (Claude Code)
 Guardar como: `docs/encargos/2026-12-15_metodo_simulado.md`
-Estado: aprobado por JuanEs hasta la parada 1 (2026-12-15: «adelante, apruebo el encargo 03 hasta la parada 1»)
+Estado: aprobado por JuanEs hasta la parada 1 (2026-12-15: «adelante, apruebo el encargo 03 hasta la parada 1») y hasta
+la parada 2 («apruebo el paso de 1/16, sigue hasta la parada 2»). Paso del RK4: 1/16 de semana.
 
 ## Para qué sirve
 Comprobar el método con brotes simulados, donde se conoce la respuesta, antes de usar los datos reales.

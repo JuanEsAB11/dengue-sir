@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 14:42
+Última actualización: 2026-12-15 14:50
 
 ## Cómo se usa
 
@@ -22,7 +22,7 @@ avanza sobre ello.
 
 Encargo 02 terminado, revisado por el testigo y con commit. El departamento es Caldas. No hay datos
 reales. El modelo está decidido (decisiones 1 a 8 y 14 a 16). El RK4 y la verosimilitud
-ya están programados y comprobados con datos simulados (encargo 03, parada 1).
+ya están programados y comprobados con datos simulados (encargo 03, parada 2).
 
 ## Fechas que mandan
 
@@ -48,12 +48,13 @@ ya están programados y comprobados con datos simulados (encargo 03, parada 1).
 
 ## En curso (qué, hasta dónde llegó, qué falta)
 
-* Nada corriendo. Encargo 03 (`docs/encargos/2026-12-15_metodo_simulado.md`): hechos los pasos 1 y 2; faltan
-del 3 al 6.
+* Nada corriendo. Encargo 03 (`docs/encargos/2026-12-15_metodo_simulado.md`): hechos los pasos 1 a 3; faltan
+del 4 al 6.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Encargo 03 en la parada 1: JuanEs revisa los resultados, escoge el paso del RK4 y aprueba el paso 3.
+1. Encargo 03 en la parada 2: JuanEs decide qué hacer con γ, que casi no se puede estimar, y aprueba los pasos
+4 a 6.
 Con sus resultados se escribe `docs/REGLA_DE_DECISION.md`. El encargo de datos va después.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
@@ -85,6 +86,7 @@ fracción notificada, con Poisson como comparación.
 * 2026-12-15 · JuanEs: «Acepto las tres decisiones y autorizo actualizar AGENTS.md». Cierra las decisiones
 14, 15 y 16: (14) se comparan los contagios nuevos de cada semana; (15) se estima I(0), con R(0) = 0 y
 S(0) = N − I(0); (16) semanas, con pasos más cortos dentro de cada una.
+* 2026-12-15 · JuanEs: «apruebo el paso de 1/16, sigue hasta la parada 2». Paso del RK4: 1/16 de semana.
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -114,6 +116,7 @@ python -m venv .venv
 source .venv/bin/activate        (Windows: .venv\\Scripts\\activate)
 pip install -r requirements.txt
 python scripts/03_error_rk4.py      (simulado: error del RK4 y verosimilitud; escribe en resultados/simulado/)
+python scripts/04_ajuste_prueba.py  (simulado: ajuste de un brote y perfiles; cerca de medio minuto)
 
 ## Cómo retomar desde otra sesión, cuenta o herramienta
 
@@ -367,3 +370,17 @@ La verosimilitud coincide con SciPy. Con un cuarto de semana el error es menor d
 pero en la esquina de los límites de búsqueda (Re = 10, 2 días) el integrador se rompe. Evidencia:
 `scripts/03_error_rk4.py` y `resultados/simulado/03_resumen.json`, `03_error_rk4.csv` y `03_mapa_paso.csv`. Dos
 corridas dieron archivos idénticos. Espera que JuanEs escoja el paso (parada 1).
+
+### 2026-12-15 14:50 · Claude Code · RESULTADO
+
+Encargo 03, paso 3 (simulado, un solo brote de 1053 casos). L-BFGS-B llega al mejor valor en 49 de 50
+arranques y Nelder-Mead en 39. **γ casi no se puede estimar:** el intervalo del periodo infeccioso va del
+límite de 2 días hasta 17. Con γ libre, el de Re(0) va de 1,21 a 3,00 (el verdadero es 1,5); con γ fijo en su
+valor verdadero, de 1,46 a 1,60. Evidencia: `scripts/04_ajuste_prueba.py`, `scripts/ajuste.py` y
+`resultados/simulado/04_resumen.json`. Dos corridas dieron lo mismo, salvo los tiempos. Espera a JuanEs
+(parada 2).
+
+### 2026-12-15 14:54 · Claude Code · RESULTADO
+
+Corrección a la entrada anterior (encargo 03, paso 3): se afinaron los perfiles y el intervalo de Re(0) con γ
+libre va de 1,18 a 3,00, no de 1,21. Lo demás no cambia. Evidencia: `resultados/simulado/04_resumen.json`.
