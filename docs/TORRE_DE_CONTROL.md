@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 <01:31 del primer commit>
+Última actualización: 2026-12-15 02:06
 
 ## Cómo se usa
 
@@ -20,8 +20,9 @@ avanza sobre ello.
 
 ## Estado en una frase
 
-Armazón del repositorio en disco, sin README ni datos; falta la primera sesión con
-Claude Code (encargo 01) y decidir el departamento.
+Encargo 01 terminado y sesión cerrada: README aprobado, entorno instalado y documentos base
+de modelo y datos escritos. Falta el commit, que hace JuanEs. No hay datos ni scripts. Sigue la
+bibliografía (encargo 02).
 
 ## Fechas que mandan
 
@@ -34,7 +35,10 @@ Claude Code (encargo 01) y decidir el departamento.
 ## Hecho (con el archivo o el commit que lo prueba)
 
 * Armazón: `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.gitignore`, esta torre, los encargos
-01 y 02 y la plantilla de traspaso (commit: <hash del primer commit>).
+01 y 02 y la plantilla de traspaso (commit: abd5ab2).
+* Encargo 01 (sin commit todavía): `README.md`, `docs/MODELO.md` (provisional), `docs/DATOS.md`
+(esqueleto), `docs/DESCRIPCION_GITHUB.md`, `requirements.txt` y el entorno `.venv`. Reporte:
+`docs/encargos/2026-12-15_armazon_y_readme_REPORTE.md`.
 
 ## En curso (qué, hasta dónde llegó, qué falta)
 
@@ -42,8 +46,11 @@ Claude Code (encargo 01) y decidir el departamento.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-En Claude Code, dentro de la carpeta del repositorio:
-`Ejecuta el encargo docs/encargos/2026-12-15\_armazon\_y\_readme.md`
+1. JuanEs hace el commit del encargo 01, desde la carpeta del repositorio:
+`git add README.md requirements.txt docs` y
+`git commit -m "Encargo 01: README, modelo, datos y entorno"`
+2. En Claude Code, dentro de la carpeta del repositorio:
+`Ejecuta el encargo docs/encargos/2026-12-15_bibliografia.md`
 
 ## Decisiones tomadas (fecha, quién, con sus palabras, y por qué)
 
@@ -51,6 +58,13 @@ En Claude Code, dentro de la carpeta del repositorio:
 considere la zona altitudinal y un modelo ecológico con ecuaciones diferenciales sobre
 el modelo SIR en el cual se estimen los parámetros con máxima verosimilitud con los
 datos extraídos del SIVIGILA». Es la pregunta del proyecto.
+* 2026-12-15 · JuanEs: «adelante». Respuesta a la pregunta de si aprobaba crear
+`bibliografia/pdfs/`, crear `.venv` dentro del proyecto e instalar ahí numpy, scipy, pandas,
+matplotlib y openpyxl.
+* 2026-12-15 · JuanEs: «Puedes omitir en el contenido del README el estado del proyecto y el
+cómo se trabaja con el agente. En autor, pon mi nombre completo: Juan Esteban Agudelo Burgos.
+Con esas modificaciones queda aprobado el README y puedes completar el encargo. Recuerda que
+cuando lo aprobado sea una decisión, copia en mis palabras textuales todo a la torre.»
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -73,6 +87,10 @@ o para ajustar algo con validación.
 una llave) o basta con fichas e índice.
 12. Licencia del repositorio (código y texto) y si el repositorio arranca privado.
 13. Destino del manuscrito: preprint (arXiv, medRxiv u otro) o revista sin cobro.
+14. Qué cantidad del modelo se compara con los casos semanales: los infectados presentes I(t)
+o los contagios nuevos de cada semana.
+15. Condiciones iniciales S(0), I(0) y R(0): si se fijan o se estiman.
+16. Unidad de tiempo del modelo: días o semanas.
 
 ## Lo que no sirvió (para no repetirlo)
 
@@ -102,3 +120,35 @@ Armazón preparado fuera del agente: reglas, permisos de Claude Code, subagentes
 Evidencia: primer commit. Necesita: la primera sesión con el encargo 01 y la decisión
 abierta 1 (departamento) antes del encargo de datos.
 
+### 2026-12-15 02:01 · JuanEs · DECISIÓN
+
+«Puedes omitir en el contenido del README el estado del proyecto y el cómo se trabaja con el
+agente. En autor, pon mi nombre completo: Juan Esteban Agudelo Burgos. Con esas modificaciones
+queda aprobado el README y puedes completar el encargo. Recuerda que cuando lo aprobado sea una
+decisión, copia en mis palabras textuales todo a la torre.»
+Evidencia: `README.md`, con los tres cambios hechos. Antes, en la misma sesión, JuanEs aprobó
+con «adelante» crear `bibliografia/pdfs/` y `.venv`, e instalar los cinco paquetes.
+
+### 2026-12-15 02:01 · Claude Code · HECHO
+
+Encargo 01 completo. Evidencia: `README.md`, `docs/MODELO.md`, `docs/DATOS.md`,
+`docs/DESCRIPCION_GITHUB.md`, `requirements.txt` y
+`docs/encargos/2026-12-15_armazon_y_readme_REPORTE.md`. En el tablero se agregaron las
+decisiones abiertas 14 a 16, se llenó el hash del primer commit y se corrigió la ruta del
+siguiente paso. Sin comprobar: el README visto en GitHub, la instalación fuera de Windows y los
+pasos del portal SIVIGILA. Necesita: la revisión de JuanEs y su palabra para el commit.
+
+### 2026-12-15 02:06 · JuanEs · DECISIÓN
+
+«adelante». Respuesta a la pregunta de si aprobaba crear `bibliografia/pdfs/`, crear `.venv`
+dentro del proyecto e instalar ahí numpy, scipy, pandas, matplotlib y openpyxl. La dio antes de
+la aprobación del README (entrada DECISIÓN de las 02:01); se anota aparte al cerrar.
+Evidencia: `requirements.txt`.
+
+### 2026-12-15 02:06 · Claude Code · HECHO
+
+Sesión cerrada. Se actualizó el tablero; desde la entrada de las 02:01 no hubo más cambios en
+otros archivos que el reporte, `docs/MODELO.md` (decisiones 14 a 16) y esta torre. Evidencia:
+`git status`, con siete archivos por entrar al commit y ninguno de `datos/`, `.env` ni PDF. Sin
+comprobar: el README visto en GitHub, la instalación fuera de Windows, los pasos del portal
+SIVIGILA y el respaldo bibliográfico de «Por qué importa». Necesita: el commit, que hace JuanEs.
