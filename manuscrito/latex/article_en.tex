@@ -1,0 +1,278 @@
+% Versión en inglés, para la Revista Colombiana de Estadística. La versión ciega es article_en_blind.tex.
+% Las cifras se cotejan con: python scripts/16_revisar_manuscrito.py
+\documentclass[11pt,twoside]{article}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,english]{babel}
+\usepackage{articulo}
+
+\titulo{Does Dengue Transmission Differ Between Altitude Zones? Scope and Limits of an SIR Model Fitted to an Outbreak in Caldas, Colombia}
+\titulodos{¿Difiere la transmisión del dengue entre zonas de altitud? Alcance y límites de un modelo SIR ajustado a un brote en Caldas, Colombia}
+\titulocorto{Dengue Transmission Between Altitude Zones}
+\autor{Juan Esteban Agudelo Burgos}
+\afiliacion{Universidad Nacional de Colombia, Manizales, Colombia}
+\nota{Undergraduate student.}
+\aviso{Manuscript prepared for submission to the Revista Colombiana de Estadística}
+\anonimo{Blinded version for review}
+\hypersetup{pdftitle={Does Dengue Transmission Differ Between Altitude Zones?}}
+
+\begin{document}
+\encabezado
+
+\begin{resumen}{Abstract}{Keywords:}{Dengue; Goodness of fit; Negative binomial distribution; Penalized maximum likelihood; Residual autocorrelation; SIR model}
+Convergence and interval coverage can be used to judge epidemic models fitted to case counts, but they may not reveal a model that misses the shape of an outbreak. We examine this problem while asking whether dengue transmission differs between two altitude zones of Caldas, Colombia. The decision rule (outbreak selection, validity criteria, comparisons and robustness checks) was written before the case data were downloaded. An SIR model was fitted to the weekly cases of 2024 in each zone by penalized maximum likelihood with a negative binomial distribution. The initial effective reproduction number was 1.58 (95~\% CI: 1.34 to 1.97) in the middle zone (1000 to 2000~m) and 1.19 (1.07 to 1.33) in the low zone (below 1000~m). The main comparison indicated a difference, but it vanished under a prespecified change of the outbreak window. Both fits met the validity criterion, yet their residuals were highly autocorrelated. In simulations, the criterion accepted every two-wave outbreak. With these data and this model we cannot claim that transmission differs between the zones, nor that it is equal. When dispersion is free, coverage should be accompanied by a check of residual autocorrelation.
+\end{resumen}
+
+\begin{otherlanguage}{spanish}
+\begin{resumen}{Resumen}{Palabras clave:}{Autocorrelación de residuos; Bondad de ajuste; Dengue; Distribución binomial negativa; Máxima verosimilitud penalizada; Modelo SIR}
+La convergencia y la cobertura de los intervalos pueden usarse para juzgar modelos epidémicos ajustados a conteos de casos, pero quizá no revelen un modelo que no sigue la forma del brote. Examinamos este problema al preguntar si la transmisión del dengue difiere entre dos zonas de altitud de Caldas, Colombia. La regla de decisión se escribió antes de descargar los casos. Se ajustó un modelo SIR a los casos semanales de 2024 en cada zona, por máxima verosimilitud penalizada con distribución binomial negativa. El número de reproducción efectivo inicial fue 1,58 (IC 95~\%: 1,34 a 1,97) en la zona media (1000 a 2000~m) y 1,19 (1,07 a 1,33) en la baja (menos de 1000~m). La comparación principal señaló una diferencia, pero desapareció con un cambio de ventana fijado de antemano. Los dos ajustes cumplieron el criterio de validez, aunque sus residuos tenían una autocorrelación alta. En simulaciones, ese criterio aceptó todos los brotes de dos olas. Con estos datos y este modelo no se puede afirmar que la transmisión difiera entre las zonas, ni que sea igual. Con dispersión libre, la cobertura debe acompañarse de la autocorrelación de los residuos.
+\end{resumen}
+\end{otherlanguage}
+
+\section{Introduction}
+
+Dengue is transmitted by \textit{Aedes} mosquitoes, and its transmission depends on temperature: it peaks in warm conditions and vanishes at the cold and hot extremes \citep{mordecai2017detecting}. Altitude is often used as a proxy for temperature, although no direct effect of altitude is known \citep{watts2017elevation}. In Colombia, the force of infection estimated in 211 municipalities decreases with altitude \citep{rodriguez2019opportunities}.
+
+The department of Caldas allows this relationship to be studied within a small area, because the seats of its 27 municipalities lie between 194 and 2845~m. A model of the department that includes temperature and mobility between municipalities has been calibrated with annual cases \citep{ospina2023mobility}. In a limited search, we found no study that estimated the parameters of an epidemic model by altitude zone in Colombia from the weekly case curve.
+
+Fitting such a model involves known difficulties. Transmission, reporting and prior immunity cannot be separated from case notifications alone \citep{bergstrom2025identifiability}. For dengue, parameters are confounded with one another in practice \citep{kao2018unidentifiability}, and in one Colombian municipality the recovery rate reached the upper limit of its search interval \citep{lizarralde2020sensitivity}. Models without stochastic transmission also yield intervals that are too narrow \citep{king2015avoidable}. To this we must add the freedom of the analyst, who chooses which outbreak to use, where it begins and ends, and what counts as a difference.
+
+This paper has two aims. The first is to compare transmission between the low and middle zones of Caldas using a decision rule written before the case data were downloaded. The second is to examine, with simulated outbreaks and with the observed one, whether convergence and coverage criteria detect a model that does not describe the data.
+
+\section{Data}
+
+\subsection{Cases}
+
+We used the cases of dengue (event 210) and severe dengue (event 220) reported to the Colombian public health surveillance system (SIVIGILA) from 2007 to 2025. The files were downloaded on December 15, 2026 from the portal of the Instituto Nacional de Salud (\url{https://portalsivigila.ins.gov.co/Paginas/Buscador.aspx}). Probable and confirmed cases were counted, and discarded cases and data entry errors were excluded. Each case was assigned to the municipality of occurrence and to the epidemiological week of symptom onset. The analysis uses only counts aggregated by zone and week, 10\,776 cases in total.
+
+Three caveats apply. First, 542 records from Caldas do not state the municipality and could not be assigned to a zone; 523 of them are from 2007 to 2010 and none from 2024. Second, the dates of symptom onset recorded in 2013 were not credible, and for that year only we used the week recorded in the file. Third, our counts agree with the annual reports of the Institute for 2019, 2022 and 2024, but are lower in 2016 (783 against 847), for reasons we could not establish. These caveats mainly affect years other than that of the outbreak analyzed.
+
+\subsection{Zones, Population and Temperature}
+
+Each municipality was assigned to a zone according to the altitude of its seat, read from a digital elevation model (Copernicus GLO-90). Population figures are the projections of the national statistics office (DANE). Temperature was estimated with a straight line relating temperature to altitude, fitted to 49 weather stations (IDEAM normals for 1991 to 2020), and was averaged with population weights. Table~\ref{tab:zonas} describes the zones.
+
+\begin{table}[ht]
+\centering
+\caption{Altitude zones of Caldas. Cases are those of the outbreak analyzed.}
+\label{tab:zonas}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Zone & Altitude of the seat & Municipalities & Population, 2024 & Temperature (°C) & Cases \\
+\midrule
+Low & below 1000 m & 4 & 101\,870 & 27.6 & 358 \\
+Middle & 1000 to 2000 m & 19 & 434\,723 & 19.5 & 1971 \\
+High & above 2000 m & 4 & 513\,533 & 16.7 & 166 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The high zone is described but not modeled. This was decided before seeing the cases: local transmission is doubtful at its temperature, and we found no published times between successive infections below 22~°C.
+
+\section{Methods}
+
+\subsection{Model}
+
+Each zone is described separately by an SIR model with constant population $N$:
+\begin{equation}
+\frac{dS}{dt} = -\beta\frac{SI}{N}, \qquad
+\frac{dI}{dt} = \beta\frac{SI}{N} - \gamma I, \qquad
+\frac{dR}{dt} = \gamma I,
+\label{eq:sir}
+\end{equation}
+with $R(0)=0$ and $S(0)=N-I(0)$. Time is measured in weeks. In this model, $T = 7/\gamma$ is the mean time, in days, between one infection and the next. For dengue this time includes the passage through the mosquito, so it is not the human infectious period.
+
+The fit assumes that almost the entire population is susceptible at the start. If a fraction $\pi$ was already immune, $\beta/\gamma$ does not estimate $\Rz$ but the initial effective reproduction number, $\Rei = \Rz(1-\pi)$. We therefore report $\Rei$, and give $\Rz$ only under scenarios for $\pi$. The initial growth rate is
+\begin{equation}
+r = \gamma\,(\Rei-1).
+\label{eq:r}
+\end{equation}
+
+\subsection{Numerical Integration}
+
+System~(\ref{eq:sir}) is integrated with our own implementation of the classical fourth-order Runge--Kutta method. With $y=(S,I,R)$ and $y'=f(y)$, each step of size $h$ computes
+\begin{equation}
+\begin{aligned}
+k_1 &= f(y_n), & k_2 &= f\!\left(y_n+\tfrac{h}{2}k_1\right), \\
+k_3 &= f\!\left(y_n+\tfrac{h}{2}k_2\right), & k_4 &= f(y_n+hk_3), \\
+y_{n+1} &= y_n + \tfrac{h}{6}\,(k_1+2k_2+2k_3+k_4), &&
+\end{aligned}
+\label{eq:rk4}
+\end{equation}
+with $h=1/16$ of a week. The implementation was compared with the \texttt{solve\_ivp} routine of SciPy (relative tolerance $10^{-12}$) for seven step sizes and three values of $\Rei$: 1.2, 1.5 and 2.0.
+
+\subsection{Observation Model and Estimation}
+
+Let $C_w$ be the number of cases in week $w$ and $x_w = S(w-1)-S(w)$ the new infections of the model. We assume
+\begin{equation}
+C_w \sim \BinNeg(\mu_w, k), \qquad \mu_w = \rho\,x_w, \qquad \Var(C_w) = \mu_w + k\mu_w^2,
+\label{eq:obs}
+\end{equation}
+where $\rho$ combines reporting and prior immunity. The negative binomial distribution allows more variation than the Poisson distribution, which gave intervals that were too narrow in another study \citep{stocks2020model}.
+
+Cases carry very little information about $\gamma$. We therefore use prior information in each zone, $\ln T \sim \Normal(m, s^2)$, and minimize
+\begin{equation}
+Q = -2\log L\bigl(\beta,\gamma,\rho,k,I(0)\bigr) + \left(\frac{\ln T - m}{s}\right)^2 .
+\label{eq:q}
+\end{equation}
+This is penalized maximum likelihood, in which only $\gamma$ carries prior information. Its central 95~\% lies between 13 and 23 days in the low zone (center 17.3) and between 18 and 45 days in the middle zone (center 28.5). These ranges are our own proposal, not published values. They rest on a mean estimated from cases in Porto Alegre, Brazil \citep{guzzetta2018quantifying}, and on times that lengthen in cooler conditions \citep{siraj2017temperature, choo2026measuring}. At the temperature of the middle zone we had to extrapolate. The ranges were fixed before seeing the cases.
+
+Minimization uses the L-BFGS-B algorithm from 50 random starting points per zone; multiple starts solve most problems of this kind \citep{villaverde2019benchmarking}. The initial number infected, $I(0)$, may reach 10~\% of the population. The 95~\% confidence intervals are obtained from the profile of $Q$ \citep{raue2009profile}: they contain the values for which the minimum over the remaining parameters rises by 3.84 or less.
+
+\subsection{Prespecified Decision Rule}
+
+The rule was written and recorded with a date in the version control system of the project before the cases were downloaded. It was not registered externally.
+
+\begin{description}
+\item[Outbreak.] The series of the low and middle zones are added and smoothed with a five-week moving average. An outbreak runs from the last week below 20~\% of the peak before it to the first week below that level after it. It must have an interior peak and at least 100 cases in each zone, last 104 weeks or less, and not overlap the period from March 2020 to December 2021. If several qualify, we choose the one whose zone with fewer cases has the most cases.
+\item[Valid fit.] At least five of the 50 starts reach within 0.1 of the best $Q$, no parameter lies on its boundary, and at least 90~\% of the weeks fall within the 95~\% range of the model.
+\item[Difference between zones.] We measure the increase in the sum of $Q$, denoted $\dQ$, when both zones are forced to share the same value. A difference is declared if $\dQ > 3.84$ for $\Rei$ and if $\dQ > 6.63$ for $r$. The second threshold is higher because 3.84 gave 8 to 9~\% of false differences in simulations.
+\item[Robustness.] A difference is called robust only if it persists, in the same direction, when the outbreak is delimited at 10~\% and at 30~\% of the peak.
+\end{description}
+
+Other checks were also prespecified: a Poisson distribution instead of the negative binomial, a common $\gamma$ in both zones (12, 17.3, 23 and 30 days), and prior immunity scenarios of 0, 30 and 50~\%.
+
+Two details were missing from the written rule and were settled in the code before the download: the limit on $I(0)$, and the treatment of a smaller peak attached to a larger one as part of the larger outbreak. The second mattered. Without it, a longer window would have been chosen, from September 2023 to July 2025, which contains several waves.
+
+\subsection{Evaluation with Simulated Outbreaks}
+
+We simulated outbreaks of the observed size (1971 and 358 cases) for 36 parameter combinations, with 100 pairs of zones each. These simulations used 10 starting points instead of 50 to reduce computation. We recorded how often the intervals contained the true value and how often false differences were declared. Separately, the model was fitted to 41-week outbreaks made of two equal waves, 10 or 18 weeks apart, which this SIR model cannot generate, to see whether the validity criterion rejected them. Each wave had $\Rei=1.8$ and $T=17.3$ days, with $k$ equal to 0.05 or 0.2, and 100 series were generated per combination. Slower waves would merge into a single one and would be harder to detect.
+
+Before the real fit, but after seeing the case curves, we added a measure that is not part of the rule: the first-order autocorrelation of the Pearson residuals. It is called high when it exceeds the 95th percentile of the simulated one-wave outbreaks, which is 0.174 in the middle zone and 0.158 in the low zone.
+
+\subsection{Post Hoc Analyses}
+
+Three analyses were carried out after the result was known and are presented as exploratory: the influence of the first and last weeks, simulations with times between infections far from the center of the prior information, and simulations of zones with equal transmission but different waves (200 pairs per case).
+
+\subsection{Computation}
+
+Computations were run in Python 3.13 on a personal computer, with NumPy, SciPy and Numba. Random numbers come from the PCG64 generator of NumPy with seed 2026. Two runs of the real fit and of the robustness checks produced identical files.
+
+\section{Results}
+
+\subsection{Numerical Checks and Simulations}
+
+On a logarithmic scale, the integration error decreased with a slope of 3.91 to 3.96, close to the expected order of four. With $h=1/16$, the maximum relative error of weekly infections was $2.5\times10^{-6}$ in the tests and $7.2\times10^{-11}$ with the parameters estimated for the observed outbreak.
+
+In simulated one-wave outbreaks, the intervals contained the true $\Rei$ in 97.1~\% of cases in the middle zone and 99.4~\% in the low zone. For $r$ the figures were 93.7~\% and 94.6~\%. In seven of the 36 combinations some coverage fell between 86 and 89~\%. The frequency of false differences reached at most 5~\% for $r$ and 16~\% for $\Rei$.
+
+The validity criterion \textit{accepted 100~\% of the simulated two-wave outbreaks}. The dispersion $k$ grows and widens the range of the model until it covers both waves. Residual autocorrelation does distinguish them, though not always: it was high in 49 to 100~\% of the series with waves 18 weeks apart, and in 18 to 49~\% of those with waves 10 weeks apart.
+
+\subsection{Selected Outbreak}
+
+Of 24 outbreaks, two met the rule. The one selected ran from March 3 to December 8, 2024 (41 weeks), with 358 cases in the low zone and 1971 in the middle zone (Figure~\ref{fig:casos}). The other, from 2009 to 2010, had 332 and 1027 cases.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{cases_en.png}
+\caption{Weekly dengue cases by date of symptom onset in the three zones. The shaded band marks the selected outbreak. Each panel has its own scale.}
+\label{fig:casos}
+\end{figure}
+
+\subsection{Fit and Main Comparison}
+
+Both fits converged and met the validity criterion (Table~\ref{tab:ajuste}, Figure~\ref{fig:ajuste}). Forcing equal $\Rei$ raised $Q$ by 8.32 (threshold 3.84), and forcing equal $r$ raised it by 9.64 (threshold 6.63). According to the rule, the outbreak grew faster in the middle zone.
+
+\begin{table}[ht]
+\centering
+\caption{Parameter estimates with 95~\% confidence intervals.}
+\label{tab:ajuste}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Middle zone & Low zone \\
+\midrule
+$\Rei$ & 1.58 (1.34 to 1.97) & 1.19 (1.07 to 1.33) \\
+$r$, per week & 0.153 (0.124 to 0.181) & 0.077 (0.031 to 0.116) \\
+$T$, days (driven by the prior) & 26.5 & 17.4 \\
+$\rho$ & 0.0077 & 0.0126 \\
+$k$ & 0.091 & 0.057 \\
+\midrule
+Starts that agree, out of 50 & 49 & 50 \\
+Weeks within the 95~\% range & 92.7~\% & 97.6~\% \\
+Residual autocorrelation (threshold) & 0.619 (0.174) & 0.451 (0.158) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The autocorrelation is far above the thresholds, and also above the maximum found in the 3563 simulated one-wave pairs (0.461 and 0.421). In the middle zone, cases rise until May, fall, and rise again until September, whereas the model places a single maximum on June 30, between the two. The model does not reproduce the shape of the outbreak.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fit_en.png}
+\caption{Top: reported cases, expected curve and 95~\% range of the model. Bottom: Pearson residuals. Runs of residuals with the same sign show that the model does not follow the shape of the outbreak.}
+\label{fig:ajuste}
+\end{figure}
+
+\subsection{The Difference Is Not Robust}
+
+With the 30~\% threshold the difference disappears for both quantities (Table~\ref{tab:apoyo}). According to the rule, the difference is \textit{not robust}.
+
+\begin{table}[ht]
+\centering
+\caption{Prespecified checks. The thresholds for $\dQ$ are 3.84 for $\Rei$ and 6.63 for $r$. The Poisson fit is not valid in the middle zone.}
+\label{tab:apoyo}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{$\Rei$} & \multicolumn{3}{c}{$r$, per week} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Variant & Middle & Low & $\dQ$ & Middle & Low & $\dQ$ \\
+\midrule
+Main, threshold at 20~\% & 1.58 & 1.19 & 8.32 & 0.153 & 0.077 & 9.64 \\
+Threshold at 10~\% & 1.97 & 1.05 & 50.70 & 0.168 & 0.022 & 95.40 \\
+Threshold at 30~\% & 1.48 & 1.26 & 2.45 & 0.121 & 0.106 & 0.34 \\
+Poisson & 1.42 & 1.20 & 4.56 & 0.131 & 0.079 & 8.96 \\
+Common $T$, 12 days & 1.25 & 1.12 & 9.12 & -- & -- & -- \\
+Common $T$, 17.3 days & 1.36 & 1.19 & 8.71 & -- & -- & -- \\
+Common $T$, 23 days & 1.50 & 1.27 & 8.30 & -- & -- & -- \\
+Common $T$, 30 days & 1.66 & 1.37 & 7.90 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 10~\% threshold does preserve the difference, but its window gathers three rises in the low zone and is not independent support. With the Poisson distribution, only 56~\% of the weeks in the middle zone fall within the range. With a common $\gamma$ the order is maintained.
+
+If 30~\% of the population was already immune, $\Rz$ would be 2.25 (1.92 to 2.81) in the middle zone and 1.70 (1.53 to 1.90) in the low zone. With 50~\%, it would be 3.15 (2.68 to 3.94) and 2.38 (2.15 to 2.66). These are scenarios, not estimates.
+
+\subsection{Exploratory Analyses}
+
+\textit{Last weeks.} Removing only the last week lowers $\dQ$ for $r$ from 9.64 to 5.82, below the threshold. Without the last four weeks it is 0.76, and that of $\Rei$ is 3.20. Removing the first week barely changes the result (8.38 and 7.82). In those last four weeks the low zone had 6, 5, 9 and 11 cases, which could be the start of another wave.
+
+\textit{Prior information.} When the true time between infections in the low zone is 13 or 23 days instead of 17.3, the interval for $\Rei$ contains the true value only 65 to 78~\% of the time. False differences in $\Rei$ reach 80~\% in the worst case (40 days in the middle zone and 13 in the low zone). Coverage for $r$ remains between 90 and 97~\%.
+
+\textit{Several waves.} For simulated zones with equal transmission, with two waves in the middle zone and one in the low zone, the rule declared different growth rates in 100~\% of the pairs; with two waves in each zone, in 93~\%. Almost all of these fits were valid. In these simulations the low zone appeared faster, the opposite of 2024. They do not explain the observed result, but they show that the comparison is unreliable when the model does not describe the outbreak.
+
+\section{Discussion}
+
+With these data and this model, we cannot claim that dengue transmission differed between the low and middle zones of Caldas in 2024. Nor can we claim that it was equal. The main comparison indicates a difference, but it depends on where the outbreak is cut, and the model behind it does not describe the shape of the outbreak.
+
+The direction of the main result is striking. The cooler middle zone appears to have higher transmission, contrary to what the relationship between altitude and force of infection suggests \citep{rodriguez2019opportunities}. We offer no biological interpretation, because the difference is not robust. Even if it were, it could have other causes. One is greater prior immunity in the low zone, which has accumulated more cases relative to its population (4130 cases since 2007, against 5973 in a zone with four times as many people). Another is reporting, which varies between cities and years in Colombia \citep{carabali2021assessing}. A third is the mixture of outbreaks from several municipalities in a single curve.
+
+The methodological lesson is more general. Both fits met criteria that could easily be taken as sufficient: almost all starts agree, no parameter lies on its boundary, and more than 90~\% of the weeks fall within the range. With free dispersion, however, coverage is a weak test: lack of fit is absorbed by $k$, the range widens, and the criterion is met. Residual autocorrelation is easy to compute and exposed the problem here, although it does not detect every case. We recommend reporting it, with a threshold obtained by simulation, and plotting the residuals over time.
+
+Fixing the rule in advance was also useful. Had only the 20~\% threshold been reported, the conclusion would have been different. The rule did not prevent every problem: its validity criterion proved insufficient, and it did not anticipate attached peaks. But it obliged us to report the check that contradicts the main result.
+
+The study has several limitations. The model explains the decline of an outbreak only through the depletion of susceptibles; it does not include climate, mosquito control or imported cases. If nobody was immune, the values of $\rho$ imply about 255\,000 infections in the middle zone (59~\% of the population) and 28\,000 in the low zone (28~\%), which are a consequence of the model and not a reliable estimate. The parameter $\beta$ summarizes everything the mosquito does, and each zone is treated as a well-mixed population. Infection and symptom onset are assumed to occur in the same week, and a wrong assumption about when cases are observed can bias the reproduction number \citep{park2020note}. The value of $\Rei$ depends on the prior information about $\gamma$, which is an extrapolation in the middle zone. Because transmission is deterministic and the model does not describe the outbreak well, the intervals are likely to be narrower than they should be. Dengue and severe dengue are added, although they may be reported in different proportions. Finally, with one outbreak and two zones, nothing can be attributed to altitude, and the result cannot be extended to other outbreaks or departments.
+
+Future work could compare, over this and other outbreaks, models that allow several waves or changes in transmission over time, and treat municipalities separately. It should set its own rule, including from the outset a test of the shape of the outbreak.
+
+\section{Conclusions}
+
+In the 2024 outbreak in Caldas, the estimated difference in transmission between the middle and low zones is not robust: it disappears when the outbreak is delimited at 30~\% of the peak, and it depends on the final weeks. A one-wave SIR model does not describe the shape of the outbreak in either zone, even though the fits converge and meet the coverage criterion. With a negative binomial distribution of free dispersion, the coverage criterion did not detect simulated two-wave outbreaks. It should be accompanied by the autocorrelation of the residuals.
+
+\section*{Data and Code Availability}
+
+The code, the aggregated tables and the decision rule are kept in the project repository, whose link will be provided to the editor. Individual records are not redistributed; they can be downloaded from the portal of the Instituto Nacional de Salud. Population: Departamento Administrativo Nacional de Estadística, \url{www.dane.gov.co}. Temperature: IDEAM climatological normals, licensed CC BY-SA 4.0. Altitude: Copernicus DEM GLO-90, queried through Open-Meteo.
+
+\section*{Ethical Considerations}
+
+The study used secondary data that the portal describes as cleaned and free of personal identification. Only aggregated counts were analyzed.
+
+\section*{Use of Artificial Intelligence}
+
+The code, the simulations and the text were prepared with the assistance of Claude Code (Anthropic), under the direction of the author, who made the decisions of the study and is responsible for its content. A second review, also carried out with this tool, repeated the main fits with independent code.
+
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+
+\end{document}

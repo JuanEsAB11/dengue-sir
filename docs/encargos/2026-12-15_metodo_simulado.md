@@ -93,11 +93,11 @@ Son escenarios, no estimaciones de Caldas.
 - Ningún tamaño cumpla los cuatro criterios.
 
 ## Está hecho cuando
-- [ ] Los tres scripts corren de principio a fin desde cero y dan dos veces los mismos números.
-- [ ] Cada cifra del reporte sale de un archivo de `resultados/`.
-- [ ] Están contados los ajustes que no convergieron.
-- [ ] El reporte dice qué no se pudo comprobar.
-- [ ] `docs/TORRE_DE_CONTROL.md` dice cómo correr los scripts.
+- [x] Los tres scripts corren de principio a fin desde cero y dan dos veces los mismos números.
+- [x] Cada cifra del reporte sale de un archivo de `resultados/`.
+- [x] Están contados los ajustes que no convergieron.
+- [x] El reporte dice qué no se pudo comprobar.
+- [x] `docs/TORRE_DE_CONTROL.md` dice cómo correr los scripts.
 
 ## Qué entregas y dónde
 - `scripts/sir.py`, `03_error_rk4.py`, `04_ajuste_prueba.py` y `05_tamano_brote.py`. Los números 01 y 02 quedan

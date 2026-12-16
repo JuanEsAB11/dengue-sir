@@ -31,7 +31,7 @@ está en un PDF: https://revistas.unal.edu.co/public/journals/28/public/Informat
 ## Tipos de artículo, extensión e idiomas
 - **Tipos:** artículos originales, de divulgación y de revisión.
 - **Extensión:** no lo dicen las páginas leídas.
-- **Idiomas:** español e inglés.
+- **Idiomas:** la página dice español e inglés, pero la guía para autores dice «Only articles in English language are considered for publication».
 - **Formato:** PDF sin nombres ni afiliaciones para evaluar (aviso del 30 de marzo de 2023); plantilla
   LaTeX de la revista si se acepta.
 
@@ -52,8 +52,16 @@ Título o grado: no lo dicen las páginas leídas. El trabajo no puede estar pub
 - **Indexación:** Scopus, SciELO Colombia, Latindex, Dialnet, REDIB, zbMATH y Publindex.
 
 ## Por qué sirve a este proyecto
-Es una revista colombiana de estadística, de la misma universidad del autor, sin cobro, en español y
-que admite preprint previo.
+Es una revista colombiana de estadística, de la misma universidad del autor, sin cobro y que admite preprint previo.
+El artículo debe ir en inglés.
+
+## Guía para autores (PDF abierto el 2026-12-16)
+https://revistas.unal.edu.co/public/journals/28/public/InformationAuthors.pdf
+- Título y resumen en inglés y español; resumen de hasta 200 palabras, con la motivación y el aporte en las primeras 100; de 3 a 6 palabras clave.
+- Nombre completo, correo y afiliación. Dos versiones en PDF: con autor y ciega.
+- Plantilla `revcoles`, recomendada; las fuentes LaTeX se piden si se acepta. No se pudo descargar.
+- Sin extensión máxima; la mayoría de los aceptados tiene menos de 30 páginas a doble espacio. Pide describir algoritmos, programas, computador y
+  generador de números aleatorios.
 
 ## Dudas
 - Extensión, ética y datos podrían estar en la guía para autores que no se abrió: por confirmar.

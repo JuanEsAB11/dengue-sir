@@ -97,7 +97,9 @@ Evidencia: `resultados/calidad_fechas.csv`, de `scripts/01b_revisar_fechas.py`, 
 - **Versión:** los dos archivos tienen fecha del 2025-08-08 en el servidor
 - **Fecha de descarga:** 2026-12-15, por JuanEs. Tamaños: 1 600 037 y 3 948 350 bytes, iguales a los del servidor
 - **Comprobado:** 27 municipios, sin años faltantes, y el total coincide con la suma de cabecera y resto
-- **Licencia o condiciones de uso:** por confirmar
+- **Condiciones de uso:** autorizadas si se cita «Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co»
+  (<https://www.dane.gov.co/index.php/en/procedures-and-services/other-services/transparency-and-access-to-public-information/terminos-de-uso>,
+  leído el 2026-12-16)
 
 ## Altitud por municipio
 

@@ -6,7 +6,7 @@
 
 **Title:** Does dengue transmission change with altitude? A maximum likelihood SIR model in Caldas, Colombia
 
-**Autores:** Juan Esteban Agudelo Burgos [docente, si corresponde: por confirmar]
+**Autores:** Juan Esteban Agudelo Burgos
 
 **Afiliación:** Universidad Nacional de Colombia, sede Manizales
 
@@ -29,6 +29,5 @@ La altitud se asocia con la temperatura, que influye en la transmisión del deng
 | Dependencia de las últimas semanas (análisis posterior a ver el resultado) | `resultados/revision_2024.csv` |
 
 ## Por confirmar antes de enviar
-- Autores y su orden, y si el docente del curso figura.
 - Con los organizadores: si el resumen va también en inglés, la hora de cierre y si puede presentar un estudiante de pregrado.
 - El formato final es Times New Roman 12, en Word y en PDF. Se prepara cuando el texto esté aprobado.

@@ -1,0 +1,4 @@
+# Para abrir y ejecutar los cuadernos, además de requirements.txt. Instalado el 2026-12-16, solo dentro de .venv.
+ipykernel==7.4.0
+nbclient==0.11.0
+nbformat==5.11.1

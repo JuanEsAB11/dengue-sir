@@ -1,6 +1,6 @@
-"""Coteja las cifras de manuscrito/manuscrito.md con los archivos de resultados/, y las citas con bibliografia/referencias.bib.
+"""Coteja las cifras del artículo (manuscrito/latex/, en inglés y en español) con los archivos de resultados/, y revisa citas, figuras y estructura.
 
-Cada comprobación calcula la cifra desde su archivo, la escribe como en el texto y la busca allí. Calcula también el error del RK4 con los
+Cada comprobación calcula las cifras desde su archivo y busca los mismos números, seguidos y en el mismo orden, en el texto. Calcula también el error del RK4 con los
 parámetros del brote real (resultados/error_rk4_2024.json). Sale con código 1 si algo no coincide. No revisa la interpretación, ni las
 cifras que vienen de docs/DATOS.md o de otras fuentes.
 
@@ -129,20 +129,59 @@ def cifras():
     return e
 
 
+def numeros(t):
+    """Los números de un texto, en orden, sin importar el idioma: 1,58 y 1.58 son iguales, y 101\\,870 es 101870."""
+    t = re.sub(r"(?m)(?<!\\)%.*$", "", t)
+    for a, b in ((r"R_e\(0\)|R_0|\\Rei|\\Rz", " "), (r"\{([,.])\}", r"\1"), (r"(\d)(?:\\,| )(\d{3})(?!\d)", r"\1\2"), (r"\bseven\b", "7"), (r"\btwo met\b", "2 met"),
+                 (r"(\d),(\d)", r"\1.\2")):
+        t = re.sub(a, b, t)
+    return [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", t)]
+
+
+def estructura(t, carpeta):
+    """Errores que impedirían compilar o dejarían «??» en el texto. No reemplaza a compilarlo."""
+    s = re.sub(r"(?m)(?<!\\)%.*$", "", t)
+    mal, pila = [], []
+    if len(re.findall(r"(?<!\\)\{", s)) != len(re.findall(r"(?<!\\)\}", s)):
+        mal.append("llaves sin cerrar")
+    if len(re.findall(r"(?<!\\)\$", s)) % 2:
+        mal.append("un $ sin pareja")
+    for tipo, n_ in re.findall(r"\\(begin|end)\{([a-z*]+)\}", s):
+        if tipo == "begin":
+            pila.append(n_)
+        elif not pila or pila.pop() != n_:
+            mal.append(f"entorno {n_} mal cerrado")
+    etiquetas = re.findall(r"\\label\{([^}]+)\}", s)
+    mal += [f"entorno {x} sin cerrar" for x in pila] + [f"referencia a {x}, que no existe" for x in set(re.findall(r"\\ref\{([^}]+)\}", s)) - set(etiquetas)]
+    mal += [f"etiqueta repetida: {x}" for x in set(etiquetas) if etiquetas.count(x) > 1]
+    mal += [f"falta la figura {x}" for x in re.findall(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", s) if not (carpeta / "figuras" / x).exists()]
+    mal += [f"hay un carácter raro: {c!r}" for c in set(s) if ord(c) > 127 and c not in "áéíóúüñÁÉÍÓÚÑ¿¡«»°"]
+    return mal
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    texto = (RAIZ / "manuscrito" / "manuscrito.md").read_text(encoding="utf-8")
-    bib = (RAIZ / "bibliografia" / "referencias.bib").read_text(encoding="utf-8")
-    e = cifras()
-    mal = {k: v for k, v in e.items() if v not in texto}
-    claves = sorted(set(re.findall(r"@([a-z]+\d{4}[a-z]+)", texto)))
-    faltan = [k for k in claves if f"{{{k}," not in bib]
-    resumen = [k for k in claves if k not in faltan and "solo el resumen" in bib.split(f"{{{k},")[1].split("\n@")[0]]
-    print(f"{len(e) - len(mal)} de {len(e)} comprobaciones coinciden. {len(claves)} fuentes citadas.")
-    for k, v in mal.items():
-        print(f"  NO ESTÁ EN EL TEXTO  {k}: {v}")
-    print(f"Fuentes que faltan en el .bib: {faltan or 'ninguna'}. Citadas con solo el resumen leído: {resumen or 'ninguna'}.")
-    sys.exit(bool(mal or faltan))
+    carpeta, e, falla = RAIZ / "manuscrito" / "latex", cifras(), False
+    bib = (carpeta / "referencias.bib").read_text(encoding="utf-8")
+    for archivo in ("article_en.tex", "article_es.tex"):
+        t = (carpeta / archivo).read_text(encoding="utf-8")
+        lista = numeros(t)
+        mal = {}
+        for k, v in e.items():
+            b = numeros(v)
+            if not any(lista[i:i + len(b)] == b for i in range(len(lista))):
+                mal[k] = v
+        claves = {x.strip() for m in re.findall(r"\\cite[pt]\{([^}]+)\}", t) for x in m.split(",")}
+        problemas = estructura(t, carpeta) + [f"no está en referencias.bib: {k}" for k in claves if f"{{{k}," not in bib]
+        for r in re.findall(r"\\begin\{resumen\}\{(\w+)\}.*?\n(.*?)\\end\{resumen\}", t, re.S):
+            palabras = len(r[1].replace("~", " ").split())
+            print(f"  {archivo}, {r[0]}: {palabras} palabras (la revista admite 200)")
+            problemas += ["resumen de más de 200 palabras"] * (palabras > 200)
+        print(f"{archivo}: {len(e) - len(mal)} de {len(e)} cifras coinciden; {len(claves)} fuentes citadas; problemas: {problemas or 'ninguno'}")
+        for k, v in mal.items():
+            print(f"  NO ESTÁ EN EL TEXTO  {k}: {v}")
+        falla |= bool(mal or problemas)
+    sys.exit(falla)
 
 
 if __name__ == "__main__":

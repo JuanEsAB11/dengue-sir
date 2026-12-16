@@ -47,7 +47,7 @@ el de las demás, una.
 
 | Clave | Revista | Idioma | ¿Preprint previo? | Por qué encajaría | Qué vigilar |
 |-|-|-|-|-|-|
-| `rce2026destino` | Revista Colombiana de Estadística (UNAL) | español, inglés | sí, lo anima | Estadística aplicada con datos reales | Pide novedad: un método nuevo, adaptado o aplicado por primera vez en un campo. 20 semanas de revisión en promedio |
+| `rce2026destino` | Revista Colombiana de Estadística (UNAL) | **solo inglés** (guía para autores, leída el 2026-12-16) | sí, lo anima | Estadística aplicada con datos reales | Pide novedad: un método nuevo, adaptado o aplicado por primera vez en un campo. 20 semanas de revisión en promedio |
 | `biomedica2026destino` | Biomédica (INS) | español, inglés | **no** | La publica el instituto que publica los datos del SIVIGILA | Manuscrito en Word. Los autores consiguen la certificación del inglés. Ocho evaluadores propuestos. De seis meses a un año de proceso |
 | `rfnsp2026destino` | Rev. Facultad Nacional de Salud Pública (U. de Antioquia) | español, inglés, portugués | no los nombra, pero pide no ponerlo en internet antes de la decisión: preguntar | Incluye «Modelado matemático y simulación» entre sus temas | **La traducción al inglés corre por cuenta del autor**; pide carta del comité de ética |
 | `integracion2026destino` | Revista Integración (UIS) | español, inglés | sí | Matemáticas aplicadas | Prefiere inglés. De 4 a 6 meses de proceso. No nombra datos de salud |

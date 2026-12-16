@@ -64,11 +64,11 @@ manuscrito y la elección del destino de publicación.
 - Una búsqueda pida registrarse, pagar o aceptar términos en algún sitio.
 
 ## Está hecho cuando
-- [ ] Cada clave de `bibliografia/INDICE.md` tiene su ficha en `bibliografia/fichas/` y su
+- [x] Cada clave de `bibliografia/INDICE.md` tiene su ficha en `bibliografia/fichas/` y su
       entrada en `bibliografia/referencias.bib` (compruébalo con un script corto o con grep).
-- [ ] Cada ficha dice qué se verificó (resumen, texto completo o solo la página).
-- [ ] `docs/ESTADO_DEL_ARTE.md` y `docs/DESTINOS.md` existen y no deciden por mí.
-- [ ] La lista «por confirmar» está en el reporte.
+- [x] Cada ficha dice qué se verificó (resumen, texto completo o solo la página).
+- [x] `docs/ESTADO_DEL_ARTE.md` y `docs/DESTINOS.md` existen y no deciden por mí.
+- [x] La lista «por confirmar» está en el reporte.
 
 ## Qué entregas y dónde
 - `bibliografia/PLAN.md`, `bibliografia/INDICE.md`, `bibliografia/referencias.bib`,

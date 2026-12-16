@@ -62,9 +62,9 @@ datos/crudos/        datos tal como se descargaron (fuera de git)
 datos/procesados/    tablas agregadas que generan los scripts (fuera de git)
 scripts/             un script por paso, numerados
 resultados/          parámetros y métricas (.json, .csv) y figuras (.png)
-cuadernos/           exploración y cuaderno final
+cuadernos/           01_experimentacion (cómo se probó el método) y 02_generacion (de dónde sale cada resultado)
 bibliografia/        referencias y fichas de lectura (los PDF, fuera de git)
-manuscrito/          texto para el congreso y el preprint
+manuscrito/          latex/ (el artículo, en inglés y español) y el resumen del congreso
 docs/                modelo, datos, torre de control, encargos y traspasos
 ```
 
@@ -94,6 +94,9 @@ Repite una muestra de cada prueba y la compara con los resultados guardados, sin
 decisiones son iguales y los números difieren menos de una milésima en términos relativos. Para revisar una sola:
 `python scripts/replicar.py 07`.
 
+**Cuadernos.** Para ejecutarlos: `pip install -r requirements-cuadernos.txt`, y abrirlos con VS Code o Jupyter. Tardan menos de un minuto cada uno y no
+escriben en `resultados/`. Las salidas ya están guardadas.
+
 **Réplica completa.** Estos comandos escriben de nuevo en `resultados/`; con `git diff` se ve si algo cambió.
 
 | Comando | Qué responde | Tiempo medido |
@@ -109,7 +112,8 @@ decisiones son iguales y los números difieren menos de una milésima en términ
 | `python scripts/12_corte_brote.py` | ¿Y si el brote se corta y las zonas van desfasadas? | 9 min |
 | `python scripts/14_prueba_ajuste.py` | ¿Funciona el programa de ajuste con brotes del tamaño del real? | 17 min |
 | `python scripts/15_revision_testigo.py` | ¿De qué depende la diferencia entre zonas en 2024? | 9 min |
-| `python scripts/16_revisar_manuscrito.py` | ¿Las cifras del manuscrito salen de `resultados/`? | segundos |
+| `python scripts/16_revisar_manuscrito.py` | ¿Las cifras del artículo salen de `resultados/`? | segundos |
+| `python scripts/17_figuras_articulo.py` | Dibuja las figuras del artículo | segundos |
 
 Los tiempos son de un portátil con 8 hilos y 8 GB de memoria. La prueba 11 guarda su avance: si se corta, se lanza otra vez y sigue.
 

@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-16 01:34
+Última actualización: 2026-12-16 08:48
 
 ## Cómo se usa
 
@@ -48,13 +48,13 @@ forma del brote.
 
 ## En curso (qué, hasta dónde llegó, qué falta)
 
-* Nada corriendo. Encargo 05 (`docs/encargos/2026-12-15_datos.md`): terminado.
+* Nada corriendo. Los seis encargos están hechos, con un punto abierto del 05 (`docs/VERIFICACION_ENCARGOS.md`).
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. JuanEs revisa el borrador 1 del manuscrito (`manuscrito/manuscrito.md`) y elige la revista. Sus cifras se cotejan con
-   `python scripts/16_revisar_manuscrito.py`.
-2. JuanEs revisa el resumen del congreso (`manuscrito/resumen_congreso.md`): vence el 2027-02-05.
+1. Compilar el artículo (`manuscrito/latex/LEEME.md`) y revisar cómo se ve. No hay LaTeX en el computador.
+2. JuanEs lee el artículo y decide los vacíos de `docs/VERIFICACION_ENCARGOS.md`.
+3. JuanEs revisa el resumen del congreso (`manuscrito/resumen_congreso.md`): vence el 2027-02-05.
 
 ## Decisiones tomadas (fecha, quién, con sus palabras, y por qué)
 
@@ -124,6 +124,11 @@ del dengue fuera distinta entre las zonas baja y media de Caldas en 2024. Tampoc
 * 2026-12-16 · JuanEs: «por el momento olvida por completo el mensaje al INS, lo importante es lo demás y el manuscrito final con potencial de
 publicarlo». La consulta al INS queda aplazada; el borrador sigue en `manuscrito/mensaje_ins.md`.
 
+* 2026-12-16 · JuanEs: «deja así el manuscrito sin análisis posterior [...] producir los notebooks de experimentación y generación [...] La versión
+final del manuscrito elaborado debe estar escrita en LATEX y verse lo más profesional posible con la apariencia de un artículo que se publicaría en la
+revista objetivo [...] En autores no va mi docente (solo yo) hasta nueva confirmación». Claude Code lo entendió así: no se analiza el brote de 2009 a
+2010, y la revista objetivo es la Revista Colombiana de Estadística (decisión 13).
+
 ## Decisiones abiertas (las toma JuanEs)
 
 Lo que dice la literatura sobre cada una está en `docs/ESTADO_DEL_ARTE.md`; sobre la 13, en
@@ -138,7 +143,7 @@ o para ajustar algo con validación.
 11. Si la bibliografía usa un RAG con incrustaciones (requiere instalar paquetes y quizá
 una llave) o basta con fichas e índice.
 12. Licencia del repositorio (código y texto) y si el repositorio arranca privado.
-13. Destino del manuscrito: preprint (arXiv, medRxiv u otro) o revista sin cobro.
+13. Destino del manuscrito: **cerrada** el 2026-12-16, Revista Colombiana de Estadística. Queda abierto si antes va a un preprint.
 14 a 16. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
 17. **Cerrada** el 2026-12-15, y cambiada el mismo día: un γ por zona (ver «Decisiones tomadas»). Rangos por zona
 fijados el 2026-12-15 con la temperatura; la alta no se ajusta.
@@ -665,3 +670,11 @@ Borrador 1 del manuscrito en `manuscrito/manuscrito.md`, con `scripts/16_revisar
 con el `.bib`. Corrige un error del resumen del congreso: decía que la zona alta no se ajustó por tener pocos casos. Tuvo 166, más que el mínimo de
 100; no se ajustó por su temperatura, decidido antes de ver los casos. Sin comprobar: las fuentes citadas se leyeron en la web y falta cotejarlas
 con el PDF. No se envió nada.
+
+### 2026-12-16 08:48 · Claude Code · HECHO
+
+Artículo en LaTeX, en inglés (normal y versión ciega) y en español, en `manuscrito/latex/`. Las 51 cifras coinciden con `resultados/` en los dos idiomas.
+**Sin compilar:** no hay LaTeX, y se negó el permiso para un paso que incluía usar el compilador Tectonic y buscar la plantilla oficial. El estilo es
+propio. Cuadernos `01_experimentacion` y `02_generacion`, ejecutados completos. Verificación de los encargos en `docs/VERIFICACION_ENCARGOS.md`: 28 de
+29 puntos se cumplen. El borrador en Markdown se movió a `_papelera/manuscrito_borrador1.md`. En `.venv` se instalaron ipykernel, nbclient y nbformat, y
+también pymupdf, que no se usó.

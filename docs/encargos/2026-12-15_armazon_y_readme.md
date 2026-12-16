@@ -66,13 +66,13 @@ documentos base de datos y modelo, todavía sin datos y sin resultados.
 - Termines el README, antes de cerrar: quiero leerlo.
 
 ## Está hecho cuando
-- [ ] Existen todas las carpetas de «Dónde está cada cosa».
-- [ ] `requirements.txt` tiene versiones exactas y `python -c "import numpy, scipy, pandas, matplotlib, openpyxl"`
+- [x] Existen todas las carpetas de «Dónde está cada cosa».
+- [x] `requirements.txt` tiene versiones exactas y `python -c "import numpy, scipy, pandas, matplotlib, openpyxl"`
       corre sin error con el Python de `.venv`.
-- [ ] `README.md`, `docs/MODELO.md`, `docs/DATOS.md` y `docs/DESCRIPCION_GITHUB.md` existen.
-- [ ] `grep -nE "[0-9]{3,}" README.md` no muestra cifras sobre dengue (solo años de
+- [x] `README.md`, `docs/MODELO.md`, `docs/DATOS.md` y `docs/DESCRIPCION_GITHUB.md` existen.
+- [x] `grep -nE "[0-9]{3,}" README.md` no muestra cifras sobre dengue (solo años de
       fechas del congreso o del curso, si las hay).
-- [ ] `git status` no lista nada de `datos/`, ni `.env`, ni PDF.
+- [x] `git status` no lista nada de `datos/`, ni `.env`, ni PDF.
 
 ## Qué entregas y dónde
 - `requirements.txt`, `README.md`, `docs/MODELO.md`, `docs/DATOS.md`,
