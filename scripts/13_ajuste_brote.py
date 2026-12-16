@@ -205,7 +205,8 @@ def figura(ajustes, fechas, ruta):
         ax.legend(frameon=False, fontsize=8, loc="upper left")
         rx.vlines(fechas, 0, s["residuo"], color=COLOR[z], lw=2)
         rx.axhline(0, color="#191919", lw=0.8)
-        rx.set_ylabel("residuo", fontsize=9, color="#666666")
+        rx.set_ylabel("residuo\n(desv. estándar)", fontsize=9, color="#666666")
+        rx.set_xlabel("semana de inicio de síntomas", fontsize=9, color="#666666")
         for e in (ax, rx):
             e.grid(True, axis="y", color="#e6e6e6", lw=0.6)
             e.tick_params(colors="#666666", length=0, labelsize=8)

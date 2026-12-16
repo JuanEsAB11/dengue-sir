@@ -2,8 +2,9 @@
 
 *Título provisional.*
 
-> **Proyecto en curso.** El método está programado y probado con datos simulados. El primer ajuste
-> a los casos reales está en revisión; sus resultados todavía no deben citarse.
+> **Proyecto en curso.** El método está programado y probado con datos simulados. Con los casos
+> de 2024 no se pudo afirmar que la transmisión fuera distinta entre las zonas baja y media: la diferencia no es firme, y el modelo no sigue la forma
+> del brote. Detalle en el [reporte del ajuste](docs/encargos/2026-12-15_ajuste_REPORTE.md).
 
 Este proyecto ajusta un modelo SIR a los casos de dengue notificados en Caldas,
 Colombia, para comparar la transmisión entre zonas de distinta altitud.
@@ -107,6 +108,7 @@ decisiones son iguales y los números difieren menos de una milésima en términ
 | `python scripts/11_rangos_caldas.py` | ¿Funciona con los rangos de Caldas? | 23 min |
 | `python scripts/12_corte_brote.py` | ¿Y si el brote se corta y las zonas van desfasadas? | 9 min |
 | `python scripts/14_prueba_ajuste.py` | ¿Funciona el programa de ajuste con brotes del tamaño del real? | 17 min |
+| `python scripts/15_revision_testigo.py` | ¿De qué depende la diferencia entre zonas en 2024? | 9 min |
 
 Los tiempos son de un portátil con 8 hilos y 8 GB de memoria. La prueba 11 guarda su avance: si se corta, se lanza otra vez y sigue.
 

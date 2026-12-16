@@ -1,6 +1,6 @@
 # Datos
 
-**Estado: en construcción (encargo 05).** No se ha descargado ningún archivo de casos. Lo que no está confirmado dice
+**Estado:** los casos de 2007 a 2025 se descargaron el 2026-12-15 y están contados (encargo 05). Lo que no está confirmado dice
 «por confirmar».
 
 > **Advertencia.** Los microdatos del SIVIGILA son registros individuales de salud.
