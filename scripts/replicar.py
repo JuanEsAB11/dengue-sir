@@ -24,10 +24,11 @@ import pandas as pd
 GUARDADOS = Path(__file__).resolve().parents[1] / "resultados" / "simulado"
 TOLERANCIA, PROCESOS = 1e-3, 4
 MODULOS = {"03": "03_error_rk4", "04": "04_ajuste_prueba", "05": "05_tamano_brote", "06": "06_orden_zonas",
-           "07": "07_gamma_por_zona", "08": "08_crecimiento", "11": "11_rangos_caldas", "12": "12_corte_brote"}
+           "07": "07_gamma_por_zona", "08": "08_crecimiento", "11": "11_rangos_caldas", "12": "12_corte_brote", "14": "14_prueba_ajuste"}
 QUE_ES = {"03": "error del RK4 y verosimilitud", "04": "ajuste de un brote y sus perfiles", "05": "cuántos casos hacen falta",
           "06": "orden de las zonas con un γ común", "07": "Re(0) con un γ por zona", "08": "velocidad de crecimiento",
-          "11": "lo mismo con los rangos de Caldas", "12": "brote cortado en el 20 % del pico"}
+          "11": "lo mismo con los rangos de Caldas", "12": "brote cortado en el 20 % del pico",
+          "14": "el programa de ajuste, con brotes del tamaño del real"}
 # archivo guardado, columnas que identifican cada fila, números que se comparan, decisiones que se comparan
 TABLAS = {
     "05": ("05_series.csv", ["escenario", "gamma", "serie"], ["Re0"], ["converge", "contiene_verdad"]),
@@ -39,6 +40,8 @@ TABLAS = {
 }
 TABLAS["12"] = ("12_pares.csv", ["limite_I0", "escenario", "par"], ["Re_A_estimado", "Re_B_estimado", "r_A_estimada", "r_B_estimada", "aumento_Re", "aumento_r"],
                 ["acepta_la_regla", "converge", "dif_Re", "dif_r"])
+TABLAS["14"] = ("13_pares.csv", ["escenario", "par"], ["Re_A_estimado", "Re_B_estimado", "r_A_estimado", "r_B_estimado", "sube_Re", "sube_r"],
+                ["acepta_la_regla", "converge", "dif_Re", "dif_r", "valido_A", "valido_B"])
 TABLAS["11 Re"] = ("11_Re_pares.csv", *TABLAS["07"][1:])
 TABLAS["11 r"] = ("11_r_pares.csv", *TABLAS["08"][1:3], ["converge", "r_A_dentro", "r_B_dentro"])
 
@@ -70,7 +73,7 @@ def comparar_tabla(clave, filas):
     if len(t) != len(filas):
         return f"{len(filas) - len(t)} filas no están en {archivo}", False
     # «aumento» puede ser casi cero, así que el error se mide frente a 1 como mínimo
-    dif = max(float(((t[c] - t[f"{c}_guardado"]).abs() / t[f"{c}_guardado"].abs().clip(lower=1 if "aumento" in c else 1e-9)).max()) for c in numeros)
+    dif = max(float(((t[c] - t[f"{c}_guardado"]).abs() / t[f"{c}_guardado"].abs().clip(lower=1 if "aumento" in c or "sube" in c else 1e-9)).max()) for c in numeros)
     distintas = int(sum((t[c].astype(bool) != t[f"{c}_guardado"].astype(bool)).sum() for c in decisiones))
     return f"{len(t)} filas, {distintas} decisiones distintas, diferencia máxima {dif:.0e}", distintas == 0 and dif < TOLERANCIA
 

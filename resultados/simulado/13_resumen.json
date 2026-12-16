@@ -1,0 +1,36 @@
+{
+  "simulado": true,
+  "semilla": 2026,
+  "cuentas": {
+    "Q con scipy y la población real": true,
+    "intervalo de Re igual al de los programas 07 y 08": true,
+    "intervalo de r igual al de los programas 07 y 08": true,
+    "γ fijo igual a Nelder-Mead": true,
+    "Poisson igual a scipy": true,
+    "gradiente en modo Re": true,
+    "gradiente en modo r": true,
+    "una zona contra sí misma no sube Q": true,
+    "tabla de la sección 4": true,
+    "de principio a fin, dos veces lo mismo": true
+  },
+  "pares_por_caso": 100,
+  "pares_aceptados": 3563,
+  "no_convergen": 0,
+  "cobertura_%": {
+    "Re_A": 97.1,
+    "Re_B": 99.4,
+    "r_A": 93.7,
+    "r_B": 94.6
+  },
+  "casos_con_cobertura_menor_que_90": 7,
+  "casos": 36,
+  "peor_cobertura_%": 86.0,
+  "peor_falsa_Re_%": 16.0,
+  "peor_falsa_r_%": 5.0,
+  "peor_al_reves_Re_%": 0.0,
+  "peor_al_reves_r_%": 0.0,
+  "autocorrelacion_95%_de_una_ola": {
+    "media": 0.17356991244449882,
+    "baja": 0.15835435616545582
+  }
+}

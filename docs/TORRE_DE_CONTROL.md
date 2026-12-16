@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 23:37
+Última actualización: 2026-12-16 00:09
 
 ## Cómo se usa
 
@@ -21,7 +21,7 @@ avanza sobre ello.
 ## Estado en una frase
 
 Modelo, regla y programas están decididos y probados (encargos 01 a 05). Los casos de Caldas de 2007 a 2025 están contados, y la regla eligió el
-brote de marzo a diciembre de 2024. Falta ajustarlo: encargo 06, escrito y por aprobar.
+brote de marzo a diciembre de 2024. Falta ajustarlo: encargo 06, en la parada 1.
 
 ## Fechas que mandan
 
@@ -51,7 +51,8 @@ brote de marzo a diciembre de 2024. Falta ajustarlo: encargo 06, escrito y por a
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. JuanEs aprueba o corrige el encargo 06, el ajuste (`docs/encargos/2026-12-15_ajuste.md`).
+1. Encargo 06, parada 1: JuanEs revisa las pruebas (`docs/encargos/2026-12-15_ajuste_REPORTE.md`) y hace el commit. Después se corre
+`python scripts/13_ajuste_brote.py --real` una vez.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -596,3 +597,15 @@ julio de 2025. Se fijó antes de descargar los casos. JuanEs decide si la mantie
 
 «apruebo el brote de 2024 y mantener la interpretación». Cierra la parada 3 y el encargo 05. Claude Code escribió el borrador del encargo 06
 (`docs/encargos/2026-12-15_ajuste.md`), por aprobar. No se ha ajustado nada.
+
+### 2026-12-16 00:09 · Claude Code · RESULTADO
+
+JuanEs: «apruebo el encargo 06, empieza la parte A». Programa de ajuste probado con casos simulados del tamaño del brote de 2024: los intervalos
+aciertan del 94 al 99 % en conjunto, pero en 7 de 36 casos entre 86 y 89 %. Las diferencias falsas de Rₑ(0) llegan al 16 % si en la zona media
+pasan 40 días entre contagios (se pedía 10 %). Evidencia: `resultados/simulado/13_resumen.json`.
+
+### 2026-12-16 00:09 · Claude Code · AVISO
+
+La prueba de la regla «90 % de las semanas dentro del rango» aceptó todos los brotes simulados con dos picos. Pasarla no demuestra que el SIR
+describa el brote. La regla no se cambia; se propone reportar además la autocorrelación de los residuos, con límites fijados antes del ajuste
+real. Evidencia: `resultados/simulado/13_bondad_resumen.csv`.
