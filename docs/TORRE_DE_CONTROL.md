@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 18:52
+Última actualización: 2026-12-15 19:17
 
 ## Cómo se usa
 
@@ -54,8 +54,8 @@ zona con información previa, porque un γ común puede crear diferencias falsas
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Commit de `docs/MODELO.md` y esta torre. Luego se escribe `docs/REGLA_DE_DECISION.md`, que necesita commit antes de ver datos.
-El encargo de datos va después.
+1. Commit de `docs/REGLA_DE_DECISION.md` (aprobada), antes de ver datos. Luego, el encargo de datos. Para escribirlo, JuanEs mira
+en el portal, sin descargar: años disponibles, qué municipio trae cada registro y condiciones de uso.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -100,6 +100,8 @@ días (γ = 0,40 por semana) en todas las zonas, con 12, 23 y 30 días en la tab
 días (95 % entre 13 y 23); fresca, 23 días (95 % entre 15 y 35). Criterios en el encargo 04.
 * 2026-12-15 · JuanEs: «apruebo, cambia MODELO.md con un γ por zona». El análisis principal usa un γ por zona con
 información previa y la velocidad de crecimiento; los 17,3 días comunes (decisión 17) pasan a ser de apoyo.
+* 2026-12-15 · JuanEs: «apruebo la regla como está, dame los comandos del commit». Aprueba `docs/REGLA_DE_DECISION.md`
+completa, incluidos los puntos marcados con (P).
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -107,8 +109,8 @@ Lo que dice la literatura sobre cada una está en `docs/ESTADO_DEL_ARTE.md`; sob
 `docs/DESTINOS.md`.
 
 1. Departamento: **cerrada**, Caldas (ver «Decisiones tomadas»).
-2 a 8. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»). De la 3 quedó decidida la regla general; falta
-escribirla con números en `docs/REGLA_DE_DECISION.md`.
+2 a 8. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»). La 3 está escrita con
+números en `docs/REGLA_DE_DECISION.md`, aprobada el mismo día.
 9. Qué significa «parámetro RCR» en la guía de partida (por confirmar).
 10. Si se usa optimización bayesiana, y para qué: como otro optimizador de la verosimilitud
 o para ajustar algo con validación.
@@ -133,7 +135,10 @@ source .venv/bin/activate        (Windows: .venv\\Scripts\\activate)
 pip install -r requirements.txt
 python scripts/03_error_rk4.py      (simulado: error del RK4 y verosimilitud; escribe en resultados/simulado/)
 python scripts/04_ajuste_prueba.py  (simulado: ajuste de un brote y perfiles; cerca de medio minuto)
-python scripts/05_tamano_brote.py   (simulado: cuántos casos hacen falta; unos 47 minutos)
+python scripts/05_tamano_brote.py   (simulado: cuántos casos hacen falta; unos 47 minutos antes de compilar con numba)
+python scripts/06_orden_zonas.py    (simulado: orden entre zonas con un γ común; unos 18 minutos)
+python scripts/07_gamma_por_zona.py (simulado: un γ por zona; unos 25 minutos)
+python scripts/08_crecimiento.py    (simulado: velocidad de crecimiento; unos 15 minutos)
 
 ## Cómo retomar desde otra sesión, cuenta o herramienta
 
@@ -476,3 +481,15 @@ principal, lo que cambiaría `docs/MODELO.md` y la decisión 17.
 JuanEs aprobó que el análisis principal use un γ por zona con información previa. `docs/MODELO.md` cambiado: ecuaciones 8 (ajuste
 penalizado) y 9 (velocidad de crecimiento), qué se reporta y límites. Los rangos se revisan con la temperatura de cada
 zona antes de ver los casos. Falta la zona alta. Sigue: `docs/REGLA_DE_DECISION.md`.
+
+### 2026-12-15 19:13 · Claude Code · RESULTADO
+
+Velocidad de crecimiento probada con 2600 pares simulados (17 sin converger). **No cumple en todos los casos:** 22 de 26. En 4 el
+intervalo acierta entre 86 y 89 %, y se pedía 90 %. En conjunto acierta cerca del 94 %, y al juntar los casos con los mismos valores
+verdaderos ningún grupo baja de 90 %. Diferencias falsas: 8 y 9 %. Por eso el borrador de `docs/REGLA_DE_DECISION.md` pide un límite
+más alto para la velocidad (6,63). Evidencia: `resultados/simulado/08_resumen.csv` y `08_pares.csv`. Espera: que JuanEs apruebe o
+cambie la regla.
+
+### 2026-12-15 19:17 · Claude Code · DECISIÓN
+
+JuanEs aprobó `docs/REGLA_DE_DECISION.md` como está, antes de descargar datos. Falta su commit. Después sigue el encargo de datos.

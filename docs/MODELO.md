@@ -126,7 +126,8 @@ comparación. El intervalo del 95 % de $R_e(0)$ reúne los valores cuyo mínimo 
 
 $$r = \gamma\,(R_e(0) - 1) \tag{9}$$
 
-   Casi no depende de $\gamma$, porque es lo que muestran los casos. Sus intervalos aún no se han comprobado con simulaciones.
+   Casi no depende de $\gamma$, porque es lo que muestran los casos. En las
+   simulaciones, su intervalo del 95 % acierta cerca del 94 % de las veces (`resultados/simulado/08_pares.csv`).
 
 2. **Principal, $R_e(0)$ y $R_e(t)$ de cada zona,** con un $\gamma$ por zona. Hay diferencia entre dos zonas si obligarlas a tener el
    mismo $R_e(0)$, cada una con su $\gamma$, sube la suma de sus $Q_z$ en más de 3,84.

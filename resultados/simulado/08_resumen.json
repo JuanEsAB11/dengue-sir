@@ -1,0 +1,19 @@
+{
+  "simulado": true,
+  "semilla": 2026,
+  "pares_por_caso": 100,
+  "criterios": {
+    "cobertura_% >=": 90,
+    "diferencia_falsa_% <=": 10,
+    "al_reves_% <=": 5
+  },
+  "casos_que_cumplen": 22,
+  "casos": 26,
+  "no_convergen": 17,
+  "intervalos_que_llegan_al_borde": 0,
+  "r_estimada_sobre_verdadera_zona_B_mediana_segun_dias_fijados": {
+    "12.0": 0.9748289643062019,
+    "17.3": 1.0064904605352467,
+    "30.0": 1.050922788470156
+  }
+}
