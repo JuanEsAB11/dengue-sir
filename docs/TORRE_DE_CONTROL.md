@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-16 00:09
+Última actualización: 2026-12-16 00:15
 
 ## Cómo se usa
 
@@ -21,7 +21,7 @@ avanza sobre ello.
 ## Estado en una frase
 
 Modelo, regla y programas están decididos y probados (encargos 01 a 05). Los casos de Caldas de 2007 a 2025 están contados, y la regla eligió el
-brote de marzo a diciembre de 2024. Falta ajustarlo: encargo 06, en la parada 1.
+brote de marzo a diciembre de 2024. El modelo se ajustó una vez (encargo 06, parada 2), pero no sigue la forma del brote en ninguna zona.
 
 ## Fechas que mandan
 
@@ -51,8 +51,8 @@ brote de marzo a diciembre de 2024. Falta ajustarlo: encargo 06, en la parada 1.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Encargo 06, parada 1: JuanEs revisa las pruebas (`docs/encargos/2026-12-15_ajuste_REPORTE.md`) y hace el commit. Después se corre
-`python scripts/13_ajuste_brote.py --real` una vez.
+1. Encargo 06, parada 2: JuanEs revisa el resultado (`docs/encargos/2026-12-15_ajuste_REPORTE.md`). Después se corre la parte C con
+`python scripts/13_ajuste_brote.py --apoyo`.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -114,6 +114,9 @@ decidió después de ver los totales por año y antes de ver las curvas o los br
 * 2026-12-15 · JuanEs: «apruebo el brote de 2024 y mantener la interpretación». El brote va del 2024-03-03 al 2024-12-08. Un pico pegado a uno
 mayor es parte de él: se fijó antes de descargar los casos, y sin eso ganaría una ventana de septiembre de 2023 a julio de 2025. El
 manuscrito debe decirlo.
+
+* 2026-12-16 · JuanEs: «apruebo el dato adicional, corre el ajuste real». El dato es la autocorrelación de los residuos, con límites 0,174 (zona
+media) y 0,158 (baja), fijados antes del ajuste real. No cambia la regla.
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -609,3 +612,14 @@ pasan 40 días entre contagios (se pedía 10 %). Evidencia: `resultados/simulado
 La prueba de la regla «90 % de las semanas dentro del rango» aceptó todos los brotes simulados con dos picos. Pasarla no demuestra que el SIR
 describa el brote. La regla no se cambia; se propone reportar además la autocorrelación de los residuos, con límites fijados antes del ajuste
 real. Evidencia: `resultados/simulado/13_bondad_resumen.csv`.
+
+### 2026-12-16 00:15 · Claude Code · RESULTADO
+
+Ajuste real del brote de 2024, corrido una vez después del commit df61b3c. Rₑ(0): 1,58 (1,34 a 1,97) en la zona media y 1,19 (1,07 a 1,33) en la
+baja. Velocidad: 0,153 y 0,077 por semana. Según la regla los ajustes son válidos y hay diferencia en las dos cantidades. Evidencia:
+`resultados/ajuste_2024.json` y `resultados/comparacion_2024.json`.
+
+### 2026-12-16 00:15 · Claude Code · AVISO
+
+El modelo no sigue la forma del brote: la autocorrelación de los residuos es 0,619 en la zona media y 0,451 en la baja, mayor que en todos los
+brotes simulados de una ola. La diferencia entre zonas no debe presentarse como firme. Falta la parte C.

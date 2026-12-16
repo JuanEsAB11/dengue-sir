@@ -2,8 +2,8 @@
 
 *Título provisional.*
 
-> **Proyecto en curso.** El método está programado y probado con datos simulados. Los casos reales ya
-> están contados por zona, pero el modelo todavía no se ha ajustado a ellos.
+> **Proyecto en curso.** El método está programado y probado con datos simulados. El primer ajuste
+> a los casos reales está en revisión; sus resultados todavía no deben citarse.
 
 Este proyecto ajusta un modelo SIR a los casos de dengue notificados en Caldas,
 Colombia, para comparar la transmisión entre zonas de distinta altitud.
@@ -123,6 +123,7 @@ de salud: antes lee [`docs/DATOS.md`](docs/DATOS.md).
 python scripts/00_descargar.py 210 220
 python scripts/01_agregar.py          # unos 10 minutos; solo muestra conteos
 python scripts/09_elegir_brote.py
+python scripts/13_ajuste_brote.py --real   # no necesita los archivos del SIVIGILA: usa los casos por zona de resultados/
 ```
 
 ## Autor

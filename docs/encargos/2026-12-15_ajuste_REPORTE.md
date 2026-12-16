@@ -1,5 +1,5 @@
 # Reporte del encargo 06 · El ajuste
-Estado: parte A hecha, en la parada 1. El programa no se ha corrido con los casos reales.
+Estado: partes A y B hechas, en la parada 2. Falta la C.
 
 ## Parte A · Pruebas con casos simulados (`scripts/14_prueba_ajuste.py`, `resultados/simulado/13_*`)
 ### Las cuentas
@@ -37,3 +37,35 @@ resultado que el modelo no sigue la forma del brote.
 
 ## Diferencia entre las pruebas y el ajuste real
 Las simulaciones usan 10 arranques para ahorrar tiempo, y el ajuste real 50. En un piloto de 96 simulaciones las decisiones fueron las mismas.
+
+## Parte B · El ajuste real (`resultados/ajuste_2024.json`, `comparacion_2024.json`, `ajuste_2024.png`)
+Se corrió una vez después del commit df61b3c. Una segunda corrida en una carpeta temporal da archivos idénticos.
+
+### Parámetros, con su intervalo del 95 %
+| | Zona media | Zona baja |
+|-|-|-|
+| Rₑ(0) | 1,58 (1,34 a 1,97) | 1,19 (1,07 a 1,33) |
+| Velocidad r, por semana | 0,153 (0,124 a 0,181) | 0,077 (0,031 a 0,116) |
+| Días entre contagios (dependen de la información previa) | 26,5 | 17,4 |
+| Fracción efectiva ρ | 0,0077 | 0,0126 |
+| k | 0,091 | 0,057 |
+| Arranques que coinciden, de 50 | 49 | 50 |
+| Semanas dentro del rango | 92,7 % | 97,6 % |
+| **Autocorrelación de los residuos (límite)** | **0,619** (0,174) | **0,451** (0,158) |
+
+### Lo que dice la regla
+Los dos ajustes son válidos. Igualar la velocidad sube Q en 9,64 (límite 6,63), e igualar Rₑ(0), en 8,32 (límite 3,84). Frase de la regla: «El
+brote creció más rápido en la zona media, y la diferencia se mantiene al incluir la duda sobre γ».
+
+### Por qué ese resultado no es confiable
+**El modelo no sigue la forma del brote en ninguna zona.** La autocorrelación supera el límite, y también el valor más alto de los 3563 pares
+simulados de una sola ola (0,461 en la media y 0,421 en la baja).
+- **Media:** los casos van 8 semanas por encima de la curva, 14 por debajo, 10 por encima y 7 por debajo. El modelo pone el máximo el 30 de
+  junio, una semana después del valle entre los dos picos (47 casos por semana).
+- **Baja:** la curva empieza en 5,9 casos por semana y los casos, en 2 o 3. Luego suben mucho más rápido que la curva.
+
+La velocidad estimada no es la que se ve al comienzo. Cuenta simple, **no prevista en el encargo y hecha después de ver el resultado**: de las
+primeras 4 semanas a las 4 siguientes, los casos pasan de 74 a 220 en la media (3 veces) y de 11 a 44 en la baja (4 veces). Con números tan
+pequeños no prueba nada, pero no apoya que la zona media creciera más rápido.
+
+Los intervalos suponen que el modelo es correcto, así que son más estrechos de lo que deberían.

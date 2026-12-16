@@ -1,0 +1,57 @@
+{
+  "inicio": "2024-03-03",
+  "fin": "2024-12-08",
+  "semanas": 41,
+  "zonas": {
+    "media": {
+      "poblacion": 434723.0,
+      "casos": 1971,
+      "Re0": 1.5772511262937476,
+      "Re0_95": [
+        1.342161998473287,
+        1.967888690635629
+      ],
+      "r_por_semana": 0.1525851551907471,
+      "r_95": [
+        0.1242068691679153,
+        0.18079041000358947
+      ],
+      "dias_entre_contagios": 26.48198560996888,
+      "fraccion_efectiva_rho": 0.00773362862199033,
+      "k": 0.09055944848465927,
+      "I0": 5598.58375067463,
+      "Q": 335.69300277707345,
+      "arranques_que_coinciden": 49,
+      "converge": true,
+      "parametros_en_el_borde": [],
+      "semanas_dentro_del_rango": 0.926829268292683,
+      "autocorrelacion_de_residuos": 0.6188287677805191,
+      "ajuste_valido": true
+    },
+    "baja": {
+      "poblacion": 101870.0,
+      "casos": 358,
+      "Re0": 1.1915972487431223,
+      "Re0_95": [
+        1.073763773286592,
+        1.328140898270374
+      ],
+      "r_por_semana": 0.07697776795515505,
+      "r_95": [
+        0.030818952637380995,
+        0.11560440304850428
+      ],
+      "dias_entre_contagios": 17.42296219842576,
+      "fraccion_efectiva_rho": 0.012573487636007685,
+      "k": 0.056662266956949855,
+      "I0": 948.806696619496,
+      "Q": 218.2867397991059,
+      "arranques_que_coinciden": 50,
+      "converge": true,
+      "parametros_en_el_borde": [],
+      "semanas_dentro_del_rango": 0.975609756097561,
+      "autocorrelacion_de_residuos": 0.45134802339513874,
+      "ajuste_valido": true
+    }
+  }
+}
