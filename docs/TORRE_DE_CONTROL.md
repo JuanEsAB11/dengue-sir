@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-16 00:15
+Última actualización: 2026-12-16 00:18
 
 ## Cómo se usa
 
@@ -21,7 +21,8 @@ avanza sobre ello.
 ## Estado en una frase
 
 Modelo, regla y programas están decididos y probados (encargos 01 a 05). Los casos de Caldas de 2007 a 2025 están contados, y la regla eligió el
-brote de marzo a diciembre de 2024. El modelo se ajustó una vez (encargo 06, parada 2), pero no sigue la forma del brote en ninguna zona.
+brote de marzo a diciembre de 2024. El modelo ya se ajustó (encargo 06, parada 3): la diferencia entre zonas no es firme, y el SIR de una ola no sigue la
+forma del brote.
 
 ## Fechas que mandan
 
@@ -51,8 +52,7 @@ brote de marzo a diciembre de 2024. El modelo se ajustó una vez (encargo 06, pa
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Encargo 06, parada 2: JuanEs revisa el resultado (`docs/encargos/2026-12-15_ajuste_REPORTE.md`). Después se corre la parte C con
-`python scripts/13_ajuste_brote.py --apoyo`.
+1. Encargo 06, parada 3: JuanEs revisa la conclusión (`docs/encargos/2026-12-15_ajuste_REPORTE.md`) y el testigo revisa el encargo.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -623,3 +623,9 @@ baja. Velocidad: 0,153 y 0,077 por semana. Según la regla los ajustes son váli
 
 El modelo no sigue la forma del brote: la autocorrelación de los residuos es 0,619 en la zona media y 0,451 en la baja, mayor que en todos los
 brotes simulados de una ola. La diferencia entre zonas no debe presentarse como firme. Falta la parte C.
+
+### 2026-12-16 00:18 · Claude Code · RESULTADO
+
+Encargo 06, parte C. Con el corte en el 30 % del pico no hay diferencia entre zonas: sube Q 2,45 por Rₑ(0) y 0,34 por la velocidad. Según la sección 5
+de la regla, la diferencia del resultado principal **no es firme**. Se mantiene con el corte del 10 %, con Poisson y con el mismo γ en las dos
+zonas. Evidencia: `resultados/apoyo_2024.csv`. Nota: el commit 0c23ab0 dice «Encargo 05, parte B», pero es la parte B del encargo 06.

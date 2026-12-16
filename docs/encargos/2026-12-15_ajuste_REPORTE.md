@@ -1,5 +1,5 @@
 # Reporte del encargo 06 · El ajuste
-Estado: partes A y B hechas, en la parada 2. Falta la C.
+Estado: partes A, B y C hechas, en la parada 3. Falta la revisión del testigo.
 
 ## Parte A · Pruebas con casos simulados (`scripts/14_prueba_ajuste.py`, `resultados/simulado/13_*`)
 ### Las cuentas
@@ -69,3 +69,36 @@ primeras 4 semanas a las 4 siguientes, los casos pasan de 74 a 220 en la media (
 pequeños no prueba nada, pero no apoya que la zona media creciera más rápido.
 
 Los intervalos suponen que el modelo es correcto, así que son más estrechos de lo que deberían.
+
+## Parte C · Comprobaciones de apoyo (`resultados/apoyo_2024.csv`, `r0_escenarios_2024.csv`)
+Se corrieron con el programa del commit df61b3c, sin cambios. Dos corridas dan archivos idénticos. Todos los ajustes convergen.
+
+| Variante | Rₑ(0) media | Rₑ(0) baja | Sube Q por Rₑ(0) (límite 3,84) | r media | r baja | Sube Q por r (límite 6,63) |
+|-|-|-|-|-|-|-|
+| Principal, corte en el 20 % | 1,58 | 1,19 | 8,32 | 0,153 | 0,077 | 9,64 |
+| Corte en el 10 % (2023-12-17 a 2025-05-04) | 1,97 | 1,05 | 50,70 | 0,168 | 0,022 | 95,40 |
+| **Corte en el 30 %** (2024-03-10 a 2024-11-10) | 1,48 | 1,26 | **2,45** | 0,121 | 0,106 | **0,34** |
+| Poisson | 1,42 | 1,20 | 4,56 | 0,131 | 0,079 | 8,96 |
+| γ común, 12 días | 1,25 | 1,12 | 9,12 | | | |
+| γ común, 17,3 días | 1,36 | 1,19 | 8,71 | | | |
+| γ común, 23 días | 1,50 | 1,27 | 8,30 | | | |
+| γ común, 30 días | 1,66 | 1,37 | 7,90 | | | |
+
+- **La diferencia no es firme.** La regla (sección 5) pide que se mantenga con los cortes del 10 % y del 30 %. Con el del 30 % no hay diferencia en
+  ninguna de las dos cantidades. La zona media queda por encima en todas las variantes, pero eso no basta.
+- **Depende mucho del corte.** La velocidad de la zona baja va de 0,022 a 0,106 por semana según las fechas.
+- **El mismo γ en las dos zonas no la borra.** El orden solo se invertiría si el tiempo entre contagios de la zona baja fuera de 1,8 a 2 veces el de
+  la media. Se espera lo contrario, porque la baja es más cálida.
+- **Poisson no sirve para la zona media:** solo el 56 % de las semanas cae en su rango.
+
+### R₀ si una parte de la población ya era inmune (escenarios, no estimaciones)
+| Inmunidad previa | Zona media | Zona baja |
+|-|-|-|
+| 0 % | 1,58 (1,34 a 1,97) | 1,19 (1,07 a 1,33) |
+| 30 % | 2,25 (1,92 a 2,81) | 1,70 (1,53 a 1,90) |
+| 50 % | 3,15 (2,68 a 3,94) | 2,38 (2,15 a 2,66) |
+
+## Conclusión del encargo
+Con el corte fijado de antemano, la regla declara que el brote creció más rápido en la zona media. Esa diferencia **no es firme**, porque desaparece
+con el corte del 30 %, y **el SIR de una sola ola no sigue la forma del brote en ninguna zona**. Con estos datos y este modelo no se puede afirmar
+que la transmisión del dengue fuera distinta entre las zonas baja y media de Caldas en 2024. Tampoco que fuera igual.

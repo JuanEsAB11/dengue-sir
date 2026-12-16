@@ -124,6 +124,7 @@ python scripts/00_descargar.py 210 220
 python scripts/01_agregar.py          # unos 10 minutos; solo muestra conteos
 python scripts/09_elegir_brote.py
 python scripts/13_ajuste_brote.py --real   # no necesita los archivos del SIVIGILA: usa los casos por zona de resultados/
+python scripts/13_ajuste_brote.py --apoyo  # comprobaciones de apoyo
 ```
 
 ## Autor
