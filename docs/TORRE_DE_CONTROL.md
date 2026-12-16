@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-16 01:17
+Última actualización: 2026-12-16 01:21
 
 ## Cómo se usa
 
@@ -52,7 +52,8 @@ forma del brote.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. JuanEs decide si se explora otro modelo, como trabajo posterior a ver los datos, o si se pasa a escribir. El encargo 06 está terminado.
+1. JuanEs revisa y envía la consulta al INS (`manuscrito/mensaje_ins.md`), y revisa el resumen (`manuscrito/resumen_congreso.md`). No se publica ni se
+   envía nada con los datos hasta tener respuesta.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -649,3 +650,9 @@ extremos de los rangos Rₑ(0) da hasta 80 % de diferencias falsas. Evidencia: `
 Corrige la entrada sobre la parte C: con Poisson la diferencia aparece, pero ese ajuste no es válido en la zona media (56 % de las semanas dentro), así
 que no la apoya. El límite de infectados iniciales del 10 % está en esta torre y en el programa, no en `docs/MODELO.md`: falta que JuanEs decida si
 se anota allí.
+
+### 2026-12-16 01:21 · Claude Code · AVISO
+
+El INS sí tiene condiciones de uso para su sitio web, y limitan copiar, utilizar y publicar la información sin permiso. No se sabe si se aplican a los
+microdatos del SIVIGILA (detalle y enlace en `docs/DATOS.md`). El repositorio de GitHub ya tiene tablas agregadas por zona y semana. Quedaron
+los borradores del resumen del congreso y de la consulta al INS en `manuscrito/`. No se envió nada.

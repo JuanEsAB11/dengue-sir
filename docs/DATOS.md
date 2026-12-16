@@ -39,6 +39,13 @@ La elección es la decisión 2 de la torre, cerrada por JuanEs el 2026-12-15.
 quiere decir que no existan: antes de publicar hay que preguntarle al INS. Otros autores publicaron registros de Caldas de 2015 a 2024 tomados de este
 portal (<https://doi.org/10.17632/7wx8bkpsft.2>), pero eso no prueba cuáles son las condiciones del INS.
 
+**Encontrado el 2026-12-16:** el INS sí publica unas condiciones de uso de su sitio web (INT-D04.0000-002, versión 03, 2021-06-11):
+<https://www.ins.gov.co/Transparencia/Documents/POLITICAS%20Y%20CONDICIONES%20DE%20USO%20DEL%20SITIO%20WEB%20DEL%20INS.pdf>.
+- Dicen que los usuarios «no se encuentran autorizadas para modificar, copiar, distribuir, divulgar, transmitir, utilizar, reproducir, publicar» la
+  información del sitio (4.1), y que incumplirlas obliga a destruir lo descargado (5.1). El permiso se pide a contactenos@ins.gov.co (5.2).
+- **Por confirmar:** si se aplican a los microdatos del Portal SIVIGILA, que es otro sitio del INS. El documento no lo nombra. Consulta:
+  `manuscrito/mensaje_ins.md`.
+
 ### Diccionario de columnas
 
 Nombres del archivo de 2020, según el paquete `sivirep`
