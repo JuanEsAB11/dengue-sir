@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 21:51
+Última actualización: 2026-12-15 23:22
 
 ## Cómo se usa
 
@@ -53,8 +53,7 @@ zona con información previa, porque un γ común puede crear diferencias falsas
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Encargo 05, parte C: después del commit, JuanEs mira las condiciones de uso y descarga los 38 archivos (210 y 220, de 2007 a 2025) en
-`datos/crudos/sivigila/`. Luego se corre `scripts/01_agregar.py` y se miran solo los conteos.
+1. Encargo 05, parte C: JuanEs hace el commit de la decisión sobre 2013, y después se corre `scripts/09_elegir_brote.py` una vez.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -108,6 +107,10 @@ completa, incluidos los puntos marcados con (P).
 * 2026-12-15 · JuanEs: «apruebo las tres decisiones». Parada 2 del encargo 05: (1) los infectados iniciales pueden llegar al 10 % de la
 población, porque con el límite de 1000 el intervalo acertaba el 72 %; (2) cuentan los casos probables y confirmados, sin descartados ni
 errores de digitación, como hace el INS; (3) se acepta que el archivo traiga el número del certificado de defunción, sin usarlo.
+
+* 2026-12-15 · JuanEs: «apruebo usar la columna semana solo para 2013». En ese archivo la fecha de inicio de síntomas no es creíble: en la
+mitad de los registros es posterior a la notificación. Cambia cómo se aplica el punto 1.5 de `docs/REGLA_DE_DECISION.md` en ese año. Se
+decidió después de ver los totales por año y antes de ver las curvas o los brotes; el manuscrito debe decirlo.
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -560,3 +563,19 @@ defunción), sin leerla. Detalle: `docs/encargos/2026-12-15_datos_REPORTE.md`.
 
 «apruebo las tres decisiones». Responde a la PREGUNTA de la parada 2. Se decidió antes de descargar o ver casos reales. El límite nuevo de
 infectados iniciales se aplica en el encargo 06; `scripts/ajuste.py` no cambia, para que las pruebas anteriores se puedan repetir.
+
+### 2026-12-15 23:14 · Claude Code · RESULTADO
+
+JuanEs descargó los 38 archivos, completos. Primer conteo: el 28 % de Caldas quedó fuera por un error de `01_agregar.py`, que no leía los días
+escritos con una cifra. Corregido, con una prueba nueva (24 de 24 pasan). Segundo conteo: 10 777 contados y 542 sin municipio, de 11 319.
+En 2019, 2022 y 2024 coincide con el INS. No se ha corrido `09_elegir_brote.py` con datos reales.
+
+### 2026-12-15 23:14 · Claude Code · PREGUNTA
+
+En el archivo de 2013 la fecha de inicio de síntomas no es creíble (`resultados/calidad_fechas.csv`). JuanEs decide, antes de ver los brotes: usar
+la columna `semana` solo en ese archivo, o dejar 2013 sin dato. Se conocen los totales por año, no las curvas ni los brotes.
+
+### 2026-12-15 23:22 · JuanEs (anotado por Claude Code) · DECISIÓN
+
+«apruebo usar la columna semana solo para 2013». Responde a la última PREGUNTA. Razón: la fecha de síntomas de ese archivo no es creíble
+(`resultados/calidad_fechas.csv`). Tomada antes de ver las curvas o los brotes. Pendiente: la frase en el manuscrito.

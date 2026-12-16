@@ -15,12 +15,13 @@
 
 - **Fuente:** Portal SIVIGILA, Instituto Nacional de Salud (INS), buscador de microdatos:
   <https://portalsivigila.ins.gov.co/Paginas/Buscador.aspx>
-- **Fecha de descarga:** por confirmar
+- **Fecha de descarga:** 2026-12-15, por JuanEs: los de 210 a mano y los de 220 con `scripts/00_descargar.py`. Los 38 archivos tienen el
+  mismo tamaño que en el portal.
 - **Años publicados:** 2007 a 2025, los dos eventos, un archivo por año y evento (`Datos_2015_210.xlsx`). Leído en el listado del portal
   el 2026-12-15, sin descargar ninguno. En total, cerca de 1,2 GB. Los archivos tienen fecha del 2026-08-07 en el servidor.
 - **Qué dice el portal de ellos:** «bases de datos depuradas, nominales y sin datos de identificación personal».
 - **Departamento:** Caldas (decisión de JuanEs, 2026-12-15)
-- **Archivos descargados (nombre y tamaño):** por confirmar
+- **Archivos descargados:** 38, de `Datos_2007_210.xlsx` a `Datos_2025_220.xlsx`, en `datos/crudos/sivigila/`. Suman 1 755 705 filas
 
 ### Códigos de evento del INS
 
@@ -34,14 +35,14 @@ La elección es la decisión 2 de la torre, cerrada por JuanEs el 2026-12-15.
 
 ### Licencia o condiciones de uso
 
-**Por confirmar.** La página del buscador no muestra ninguna. Otros autores publicaron registros de Caldas de 2015 a 2024 tomados de este
+**Por confirmar.** La página del buscador no muestra ninguna, y JuanEs tampoco vio ninguna al descargar (2026-12-15). Que no aparezcan no
+quiere decir que no existan: antes de publicar hay que preguntarle al INS. Otros autores publicaron registros de Caldas de 2015 a 2024 tomados de este
 portal (<https://doi.org/10.17632/7wx8bkpsft.2>), pero eso no prueba cuáles son las condiciones del INS.
 
 ### Diccionario de columnas
 
 Nombres del archivo de 2020, según el paquete `sivirep`
-(<https://github.com/epiverse-trace/sivirep/blob/main/R/dengue2020.R>). Falta confirmarlos en los otros años: si cambian,
-`scripts/01_agregar.py` se detiene y dice qué columnas trae el archivo.
+(<https://github.com/epiverse-trace/sivirep/blob/main/R/dengue2020.R>). Los 38 archivos traen las que se usan.
 
 | Columna | Qué significa | ¿Se usa? |
 |-|-|-|
@@ -61,6 +62,23 @@ Los probables y los confirmados (`tip_cas` 2 a 5), sin los ajustes 6 y D. Es lo 
 (<https://www.saludcapital.gov.co/CTDLab/Publicaciones/2022/Prot_vigilancia_Dengue.pdf>) e informe de 2023
 (<https://www.ins.gov.co/buscador-eventos/Informesdeevento/DENGUE%20INFORME%20DE%20EVENTO%202023.pdf>). El INS quita además los registros de
 una misma persona con menos de 30 días de diferencia. Aquí no se puede, porque el archivo no identifica personas.
+
+### Qué se encontró al contar (2026-12-15)
+
+- **Caldas, 2007 a 2025:** 11 319 registros: 10 777 con municipio y 542 con un código terminado en 000, que no lo dice. Esos 542 no se pueden
+  asignar a una zona; 523 son de 2007 a 2010.
+- **Comparación con los informes anuales del INS** (dengue y dengue grave): 2019, 431 y 5; 2022, 180 y 2; 2024, 2668 en
+  total. Son iguales a los conteos. En el PDF de 2024 (anexo 4) las filas salen corridas al copiar el texto: se confirmó contando los otros
+  departamentos. En 2016
+  el INS da 847 de dengue y los archivos traen menos: 783 entre los dos eventos, sin explicación todavía.
+- **2013: la fecha de inicio de síntomas no es creíble.** En 384 de 758 registros la notificación es anterior a los síntomas, y en 291 es de más
+  de 30 días después. La columna `semana` sí casa con la notificación (749 de 758).
+  **Decisión de JuanEs, 2026-12-15:** solo en 2013 se usa `semana` en lugar de la fecha. Se decidió conociendo los totales por año, pero no las
+  curvas ni los brotes.
+- **En los otros años** solo un registro, de 2007, tiene la notificación antes de los síntomas. De 2009 a 2025, sin 2013, la columna `semana` es
+  la de los síntomas en casi todos. En 2007 y 2008 no casa, y se usa la fecha.
+
+Evidencia: `resultados/calidad_fechas.csv`, de `scripts/01b_revisar_fechas.py`, y la salida de `scripts/01_agregar.py`.
 
 ## Población por municipio
 

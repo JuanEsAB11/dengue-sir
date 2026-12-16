@@ -1,6 +1,8 @@
 prueba,pasa
 cuenta_por_municipio_semana_y_evento,True
 codigo_de_municipio_con_cinco_cifras,True
+fechas_como_las_escribe_el_portal,True
+en_2013_manda_la_semana_y_en_los_demas_la_fecha,True
 fuera_lo_que_no_se_cuenta,True
 repetidas_se_informan_y_no_se_quitan,True
 sin_archivo_queda_vacio_y_con_archivo_queda_cero,True

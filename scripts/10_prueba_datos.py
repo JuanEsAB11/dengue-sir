@@ -85,11 +85,37 @@ def codigo_de_municipio_con_cinco_cifras():
 
 
 @prueba
+def fechas_como_las_escribe_el_portal():
+    """Día sin cero, hora y «a. m.», también con el espacio especial de Windows. Se prueba cada día de un año."""
+    dias = [date(2014, 1, 5) + timedelta(days=i) for i in range(357)]
+    filas = [registro(i, inicio=f"{d.day}/{d.month:02d}/{d.year} 12:00:00 a.{chr(160)}m.") for i, d in enumerate(dias)]
+    t, c, _ = agregar({"210.xlsx": filas, "220.xlsx": VACIO_220})
+    otros = all(a01.fecha(x) == date(2014, 6, 3) for x in ("3/6/2014", "03/06/2014", "2014-06-03T00:00:00", "2014-06-03 00:00:00", "3/06/2014 0:00"))
+    s = t.groupby("semana_inicia")["casos_210"].sum()
+    return c["de Caldas, contadas"] == 357 and set(s[s > 0]) == {7} and otros and a01.fecha("31/02/2014") is None
+
+
+@prueba
+def en_2013_manda_la_semana_y_en_los_demas_la_fecha():
+    def fila(i, anio, semana, inicio):
+        f = registro(i, anio=anio, inicio=inicio)
+        f[COLS.index("SEMANA")] = semana
+        return f
+    t, c, _ = agregar({"210.xlsx": [fila(1, 2013, 1, "20/11/2013"), fila(2, 2013, "23", None), fila(3, 2013, 53, "3/06/2013"),
+                                    fila(4, 2013, None, "3/06/2013"), fila(5, 2014, 40, "3/06/2014"), fila(6, 2014, 23, None)],
+                       "220.xlsx": VACIO_220 + [registro(7, evento=220, anio=2013, dpto=5, mun=1)]})
+    # 2013 no tiene semana 53: no se inventa una fecha. La semana 1 empezó el 30 de diciembre de 2012.
+    con = t[t["casos_210"] > 0].groupby("semana_inicia")["casos_210"].sum().to_dict()
+    return con == {"2012-12-30": 1, "2013-06-02": 1, "2014-06-01": 1} and c["de Caldas, fuera por no tener fecha o semana"] == 3 \
+        and c["de Caldas, contadas por la columna semana"] == 2
+
+
+@prueba
 def fuera_lo_que_no_se_cuenta():
     t, c, _ = agregar({"210.xlsx": [registro(1), registro(2, dpto=5), registro(3, mun=None), registro(4, inicio=None), registro(5, ajuste=6),
                                     registro(6, ajuste="D"), registro(7, tipo=1), registro(8, evento=580)], "220.xlsx": VACIO_220})
     return suma(t) == (1, 0) and c["de otro departamento"] == 2 and c["de Caldas, fuera por tipo o ajuste"] == 3 and c["de otro evento"] == 1 \
-        and c["de Caldas, fuera por no tener municipio"] == 1 and c["de Caldas, fuera por no tener fecha de inicio de síntomas"] == 1
+        and c["de Caldas, fuera por no tener municipio"] == 1 and c["de Caldas, fuera por no tener fecha o semana"] == 1
 
 
 @prueba

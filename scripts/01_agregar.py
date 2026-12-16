@@ -28,7 +28,7 @@ ENTRADA, SALIDA = RAIZ / "datos" / "crudos" / "sivigila", RAIZ / "datos" / "proc
 EVENTOS, DEPARTAMENTO = ("210", "220"), "17"
 # Nombre propio -> nombres posibles en el archivo, sin tildes y en minúscula. Son los del archivo de 2020 (docs/DATOS.md); si otro año usa
 # otros, el programa se detiene y dice cuáles trae.
-COLUMNAS = {"evento": ("cod_eve",), "anio": ("ano",), "inicio_sintomas": ("ini_sin",), "dpto": ("cod_dpto_o",), "mun": ("cod_mun_o",),
+COLUMNAS = {"evento": ("cod_eve",), "anio": ("ano",), "semana": ("semana",), "inicio_sintomas": ("ini_sin",), "dpto": ("cod_dpto_o",), "mun": ("cod_mun_o",),
             "tipo": ("tip_cas",), "ajuste": ("ajuste",)}
 OPCIONALES = {"ajuste"}
 # Qué casos cuentan (aprobado por JuanEs el 2026-12-15). Lo que no esté en TIPOS no se cuenta, y se informa cuántos son.
@@ -39,6 +39,9 @@ PERSONALES = re.compile(r"^(pri|seg)(mer|undo)?_?(nom|ape)|apellid|num_?(ide|doc
 
 # Columnas de PERSONALES que JuanEs acepta que estén en el archivo, sin usarlas (2026-12-15: número del certificado de defunción).
 AUTORIZADAS = frozenset({"cer_def"})
+# Años en que se usa la columna `semana` y no la fecha de inicio de síntomas, que ahí no es creíble (aprobado por JuanEs el 2026-12-15,
+# antes de ver los brotes; resultados/calidad_fechas.csv).
+ANIOS_POR_SEMANA = frozenset({"2013"})
 TOPES = (65_535, 1_048_575)     # filas de datos que caben en una hoja de Excel antigua y en una actual
 
 
@@ -65,7 +68,7 @@ def fecha(v):
         return v.date()
     if isinstance(v, date):
         return v
-    s = str(v or "").strip()[:10]
+    s = (re.split(r"[\sT]", str(v or "").strip()) or [""])[0]      # sin la hora. El portal escribe «5/06/2019 12:00:00 a. m.»
     for f in ("%Y-%m-%d", "%d/%m/%Y"):
         try:
             return datetime.strptime(s, f).date()
@@ -83,6 +86,14 @@ def semana_epi(dom):
     """Año y número de la semana que empieza ese domingo: es del año que tiene al menos cuatro de sus días."""
     anio = (dom + timedelta(days=3)).year
     return anio, (dom - domingo(date(anio, 1, 4))).days // 7 + 1
+
+
+def domingo_de_semana(anio, semana):
+    """Domingo en que empieza esa semana epidemiológica. None si ese año no la tiene."""
+    if not (anio.isdigit() and semana.isdigit()):
+        return None
+    d = domingo(date(int(anio), 1, 4)) + timedelta(days=7 * (int(semana) - 1))
+    return d if semana_epi(d) == (int(anio), int(semana)) else None
 
 
 def municipio(dpto, mun):
@@ -177,15 +188,16 @@ def leer(carpeta):
                     if ajuste in AJUSTES_FUERA or tipo not in TIPOS:
                         cuenta["de Caldas, fuera por tipo o ajuste"] += 1
                         continue
-                    d = fecha(v["inicio_sintomas"])
+                    d = domingo_de_semana(anio, texto(v["semana"])) if anio in ANIOS_POR_SEMANA else fecha(v["inicio_sintomas"])
                     if mun is None or not mun.startswith(DEPARTAMENTO) or mun.endswith("000"):
                         cuenta["de Caldas, fuera por no tener municipio"] += 1
                         continue
                     if d is None or not 2000 <= d.year <= date.today().year:
-                        cuenta["de Caldas, fuera por no tener fecha de inicio de síntomas"] += 1
+                        cuenta["de Caldas, fuera por no tener fecha o semana"] += 1
                         continue
                     casos[mun, domingo(d), evento] += 1
                     cuenta["de Caldas, contadas"] += 1
+                    cuenta["de Caldas, contadas por la columna semana"] += anio in ANIOS_POR_SEMANA
                     por_anio[semana_epi(domingo(d))[0], evento] += 1
                 if utiles - antes in TOPES:
                     print(f"AVISO: {ruta.name}, hoja {hoja}, llega justo al tope de filas de Excel. Puede estar cortado.")
