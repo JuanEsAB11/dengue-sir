@@ -1,0 +1,34 @@
+{
+  "simulado": true,
+  "semilla": 2026,
+  "pares_por_caso": 100,
+  "semanas": 208,
+  "rangos_dias_95%": {
+    "A": [
+      18.0,
+      45.0
+    ],
+    "B": [
+      13.0,
+      23.0
+    ]
+  },
+  "limite_velocidad": 6.63,
+  "fraccion_del_brote_mas_lento_dentro": 0.9997096836503288,
+  "Re": {
+    "casos_que_cumplen": 36,
+    "casos": 36,
+    "no_convergen": 21,
+    "peor_cobertura_%": 90.0,
+    "peor_al_reves_%": 4.0,
+    "peor_diferencia_falsa_%": 2.0
+  },
+  "r": {
+    "casos_que_cumplen": 32,
+    "casos": 36,
+    "no_convergen": 21,
+    "peor_cobertura_%": 86.0,
+    "peor_al_reves_%": 4.0,
+    "peor_diferencia_falsa_%": 4.0
+  }
+}

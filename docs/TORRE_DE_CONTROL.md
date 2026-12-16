@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 19:36
+Última actualización: 2026-12-15 21:19
 
 ## Cómo se usa
 
@@ -54,8 +54,8 @@ zona con información previa, porque un γ común puede crear diferencias falsas
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Encargo 05, parada 1: JuanEs decide los rangos de γ por zona (final de `docs/GAMMA.md`), y se cambia `docs/MODELO.md`. Para la parte B
-hacen falta las respuestas de la tabla del encargo sobre el portal.
+1. Encargo 05, parte B: programas con casos inventados. Antes, JuanEs mira en el portal, sin descargar, las respuestas de la tabla de
+`docs/encargos/2026-12-15_datos.md`.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -142,6 +142,8 @@ python scripts/05_tamano_brote.py   (simulado: cuántos casos hacen falta; unos 
 python scripts/06_orden_zonas.py    (simulado: orden entre zonas con un γ común; unos 18 minutos)
 python scripts/07_gamma_por_zona.py (simulado: un γ por zona; unos 25 minutos)
 python scripts/08_crecimiento.py    (simulado: velocidad de crecimiento; unos 15 minutos)
+python scripts/11_rangos_caldas.py  (simulado: las dos anteriores con los rangos de Caldas; unos 23 minutos; guarda su avance)
+python scripts/replicar.py          (comprobación corta de todo lo simulado; unos minutos)
 
 ## Cómo retomar desde otra sesión, cuenta o herramienta
 
@@ -516,3 +518,23 @@ Encargo 05, parte A terminada. Temperatura por zona, pesada por población: baja
 2015: 99 605, 416 434 y 468 321. Propuesta de γ: baja sin cambio; media, de 18 a 45 días en vez de 15 a 35; alta, no
 ajustarla. Evidencia: `resultados/zonas_previa_gamma.json`, `resultados/poblacion_zona.csv` y `docs/GAMMA.md`. Espera: decisión de
 JuanEs (parada 1).
+
+### 2026-12-15 20:43 · Claude Code · HECHO
+
+Rangos de γ de las zonas baja y media escritos en `docs/MODELO.md`. La prueba con esos rangos (`scripts/11_rangos_caldas.py`) se
+detuvo hacia las 20:30 por falta de memoria, sin resultados. JuanEs pidió guardar el avance y relanzarla con 4 procesos: corriendo,
+comprobado a esta hora. El avance queda en `datos/procesados/11_parcial.jsonl`; si se corta, se lanza el mismo comando.
+
+### 2026-12-15 20:54 · Claude Code · HECHO
+
+JuanEs preguntó si la prueba podía demorar mucho menos. Se compiló el cálculo completo del ajuste (`scripts/rapido.py`) y se relanzó
+`scripts/11_rangos_caldas.py` desde cero con 4 procesos: corriendo, comprobado a esta hora. En 60 tareas comparadas con la versión
+anterior, diferencias de millonésimas en Re(0) y ninguna decisión distinta. Lo calculado antes quedó en `_papelera/encargo05_prueba/`.
+
+### 2026-12-15 21:19 · Claude Code · RESULTADO
+
+Prueba con los rangos de Caldas terminada (3600 pares simulados por cantidad, 21 sin converger, 23 minutos). Rₑ(0): 36 de 36 casos
+cumplen. Velocidad: 32 de 36; en 4 el intervalo acierta entre 86 y 89 %, y se pedía 90 %. El límite de 6,63, probado con series
+nuevas, da como máximo 4 % de diferencias falsas. Las 880 tareas hechas con la versión lenta dan las mismas decisiones.
+A pedido de JuanEs: `scripts/replicar.py` (7 de 7 pruebas coinciden) e instrucciones de réplica en `README.md`. Evidencia:
+`resultados/simulado/11_resumen.json`. Parada 1 del encargo 05 cerrada.

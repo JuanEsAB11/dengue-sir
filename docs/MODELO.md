@@ -98,7 +98,9 @@ para que el 95 % quede en el rango:
 
 Los rangos son una propuesta del proyecto a partir de `docs/GAMMA.md`, no valores publicados. JuanEs los fijó el 2026-12-15 con la
 temperatura de cada zona (27,6 °C la baja y 19,5 la media, `resultados/zonas_previa_gamma.json`), **antes de ver los casos**. Ya no se
-cambian. Las simulaciones de `07_resumen.csv` usaron de 15 a 35 días en la zona fresca.
+cambian. Con estos rangos, y tiempos verdaderos de 23, 30 y 40 días en la zona media, las simulaciones cumplen
+los criterios en 36 de 36 casos para $R_e(0)$ y en 32 de 36 para la velocidad (`resultados/simulado/11_resumen.json`). Las de
+`07_resumen.csv` usaron de 15 a 35 días.
 
 ## Casos observados
 
