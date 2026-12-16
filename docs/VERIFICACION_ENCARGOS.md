@@ -19,6 +19,7 @@ Hecha por Claude Code el 2026-12-16, a pedido de JuanEs. No es una revisión ind
   artículos en inglés. Corregido en la ficha y en `docs/DESTINOS.md`.
 - Condiciones de uso del DANE: estaban por confirmar. Autoriza el uso citando la fuente; el artículo la cita.
 - El artículo no decía con qué olas se probó el criterio de validez. Ya lo dice, y que unas olas más lentas serían más difíciles de detectar.
+- El artículo ya se compiló con Tectonic, con autorización de JuanEs: tres PDF de 13 páginas, revisados a la vista.
 
 ## Vacíos que siguen abiertos
 | Qué | Por qué sigue abierto |
@@ -30,4 +31,3 @@ Hecha por Claude Code el 2026-12-16, a pedido de JuanEs. No es una revisión ind
 | La regla dice «Fuente de la temperatura: por confirmar» | Ya se sabe: IDEAM (`docs/DATOS.md`). La regla está congelada y no se toca |
 | La diferencia con el INS en 2016 (783 frente a 847 casos) | Sin explicación. El artículo lo dice; no afecta a 2024 |
 | Decisiones 9 (parámetro «RCR») y 12 (licencia del repositorio), fecha y requisitos del curso | Son de JuanEs |
-| Compilar el artículo | No hay LaTeX en el computador |

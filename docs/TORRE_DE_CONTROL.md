@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-16 08:48
+Última actualización: 2026-12-16 09:16
 
 ## Cómo se usa
 
@@ -52,8 +52,8 @@ forma del brote.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Compilar el artículo (`manuscrito/latex/LEEME.md`) y revisar cómo se ve. No hay LaTeX en el computador.
-2. JuanEs lee el artículo y decide los vacíos de `docs/VERIFICACION_ENCARGOS.md`.
+1. JuanEs lee el artículo (`manuscrito/latex/article_es.pdf` y `article_en.pdf`) y da el correo para la versión en inglés.
+2. JuanEs decide los vacíos de `docs/VERIFICACION_ENCARGOS.md`.
 3. JuanEs revisa el resumen del congreso (`manuscrito/resumen_congreso.md`): vence el 2027-02-05.
 
 ## Decisiones tomadas (fecha, quién, con sus palabras, y por qué)
@@ -678,3 +678,9 @@ Artículo en LaTeX, en inglés (normal y versión ciega) y en español, en `manu
 propio. Cuadernos `01_experimentacion` y `02_generacion`, ejecutados completos. Verificación de los encargos en `docs/VERIFICACION_ENCARGOS.md`: 28 de
 29 puntos se cumplen. El borrador en Markdown se movió a `_papelera/manuscrito_borrador1.md`. En `.venv` se instalaron ipykernel, nbclient y nbformat, y
 también pymupdf, que no se usó.
+
+### 2026-12-16 09:16 · Claude Code · HECHO
+
+JuanEs: «Autorizo» (descomprimir Tectonic en `.venv` y compilar). Los tres artículos compilan sin errores: 13 páginas cada uno, en `manuscrito/latex/`.
+Al verlos se corrigieron el signo «¿» y el símbolo de grados, que salían cambiados, una tabla que se salía del margen, los espacios y los enlaces de las
+referencias. El contenido y las cifras no cambiaron (51 de 51 en los dos idiomas).
