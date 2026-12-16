@@ -2,8 +2,8 @@
 
 *Título provisional.*
 
-> **Proyecto en curso.** El método está programado y probado con datos simulados. Todavía no hay resultados
-> con casos reales de dengue.
+> **Proyecto en curso.** El método está programado y probado con datos simulados. Los casos reales ya
+> están contados por zona, pero el modelo todavía no se ha ajustado a ellos.
 
 Este proyecto ajusta un modelo SIR a los casos de dengue notificados en Caldas,
 Colombia, para comparar la transmisión entre zonas de distinta altitud.
@@ -114,6 +114,15 @@ aunque no lo hemos probado en otra máquina.
 
 **Zonas, altitud y temperatura:** `python scripts/02_altitud.py` necesita internet. `python scripts/02_zonas.py` necesita además los
 dos archivos de población del DANE que indica [`docs/DATOS.md`](docs/DATOS.md).
+
+**Casos por zona y elección del brote:** hay que descargar del Portal SIVIGILA los 38 archivos (cerca de 1,2 GB). Son registros individuales
+de salud: antes lee [`docs/DATOS.md`](docs/DATOS.md).
+
+```bash
+python scripts/00_descargar.py 210 220
+python scripts/01_agregar.py          # unos 10 minutos; solo muestra conteos
+python scripts/09_elegir_brote.py
+```
 
 ## Autor
 

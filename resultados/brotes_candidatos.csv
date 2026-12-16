@@ -1,0 +1,25 @@
+inicio,pico,fin,semanas,casos_baja,casos_media,casos_alta,cumple,razones_para_quedar_fuera,elegido
+2024-03-03,2024-09-01,2024-12-08,41,358.0,1971.0,166.0,True,,True
+2009-12-06,2010-02-21,2010-09-12,41,332.0,1027.0,109.0,True,,False
+2013-01-06,2015-08-09,2016-09-11,193,1522.0,1778.0,268.0,False,dura más de 104 semanas,False
+2007-01-14,2007-04-01,2007-08-12,31,111.0,230.0,12.0,False,la serie se corta o falta una semana antes de que el brote empiece o termine,False
+2019-03-31,2019-06-23,2020-09-27,79,503.0,337.0,31.0,False,toca la pandemia,False
+2009-04-26,2009-10-18,2009-12-06,33,207.0,47.0,1.0,False,es parte de la subida o la bajada de un brote mayor; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo,False
+2023-09-10,2024-02-04,2024-02-25,25,158.0,75.0,11.0,False,es parte de la subida o la bajada de un brote mayor; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo,False
+2024-12-29,2025-02-02,2025-07-06,28,148.0,99.0,7.0,False,es parte de la subida o la bajada de un brote mayor; el pico de la zona baja está a menos de 4 semanas de un extremo; la zona media tiene menos de 100 casos,False
+2010-09-19,2010-09-26,2011-06-05,38,181.0,70.0,3.0,False,es parte de la subida o la bajada de un brote mayor; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo,False
+2022-02-20,2022-07-31,2023-02-19,53,179.0,13.0,2.0,False,la zona media tiene menos de 100 casos,False
+2019-01-06,2019-03-17,2019-03-31,13,25.0,15.0,1.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; el pico de la zona baja está a menos de 4 semanas de un extremo; la zona media tiene menos de 100 casos,False
+2007-08-12,2007-09-02,2008-04-13,36,86.0,15.0,7.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo,False
+2016-10-02,2016-11-20,2017-11-05,58,28.0,91.0,21.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos,False
+2011-11-20,2012-02-12,2012-07-15,35,32.0,31.0,5.0,False,la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos,False
+2011-06-05,2011-07-10,2011-11-20,25,30.0,18.0,2.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos,False
+2023-03-26,2023-07-23,2023-09-10,25,48.0,5.0,3.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo,False
+2025-07-06,2025-07-27,2025-12-14,24,16.0,28.0,0.0,False,la serie se corta o falta una semana antes de que el brote empiece o termine; es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo,False
+2020-10-18,2020-11-01,2021-09-12,48,39.0,30.0,7.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo; toca la pandemia,False
+2008-04-13,2008-05-18,2009-04-19,54,52.0,25.0,5.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos,False
+2021-09-19,2021-11-14,2022-02-20,23,25.0,7.0,1.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo; toca la pandemia,False
+2017-11-12,2018-01-28,2018-05-27,29,13.0,15.0,0.0,False,la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos,False
+2018-09-16,2018-11-25,2019-01-06,17,11.0,4.0,2.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos,False
+2012-07-15,2012-08-05,2012-11-25,20,11.0,3.0,1.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos; el pico de la zona media está a menos de 4 semanas de un extremo,False
+2018-05-27,2018-07-01,2018-09-16,17,4.0,2.0,1.0,False,es parte de la subida o la bajada de un brote mayor; la zona baja tiene menos de 100 casos; la zona media tiene menos de 100 casos,False

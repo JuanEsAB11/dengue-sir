@@ -1,5 +1,5 @@
 # Reporte del encargo 05 · Datos
-Estado: partes A y B hechas. Falta la C, con los casos reales. Ningún dato real de casos se ha descargado.
+Estado: partes A, B y C hechas. Parada 3 cerrada: «apruebo el brote de 2024 y mantener la interpretación» (JuanEs, 2026-12-15).
 
 ## Parte A
 Zonas, población, temperatura e información previa de γ: `resultados/zonas_municipios.csv`, `docs/GAMMA.md` y `docs/MODELO.md`.
@@ -7,7 +7,7 @@ Zonas, población, temperatura e información previa de γ: `resultados/zonas_mu
 ## Parte B
 ### Programas
 - `scripts/01_agregar.py` cuenta casos por municipio y semana. `scripts/09_elegir_brote.py` aplica la sección 2 de la regla.
-- `scripts/10_prueba_datos.py`: 23 de 23 pruebas con registros inventados pasan, dos veces con el mismo resultado
+- `scripts/10_prueba_datos.py`: las pruebas con registros inventados pasan (23 en la parada 2, 25 hoy)
   (`resultados/simulado/10_pruebas.csv`). Encontraron dos errores, ya corregidos: la cola de un brote salía como otro brote, y el
   archivo de casos quedaba abierto al detenerse.
 
@@ -32,7 +32,6 @@ tienen 40 días entre contagios en la zona media.
   adelante ya gastó susceptibles.
 
 ## No comprobado
-- El programa con un archivo real, ni las columnas de años distintos de 2020.
 - Las condiciones de uso del portal.
 - Un nivel de casos constante entre brotes, los límites para tres zonas y zonas con más de 10 semanas de separación.
 
@@ -45,3 +44,30 @@ tienen 40 días entre contagios en la zona media.
 ## Interpretación de la regla que conviene conocer
 Si un pico menor está pegado a uno mayor, sin que la serie baje antes del 20 % del menor, el programa lo anota como parte del brote mayor y no
 como candidato. La regla no lo decía.
+
+## Parte C
+### Conteo
+38 archivos, 1 755 705 filas, 11 319 registros de Caldas: 10 777 contados y 542 sin municipio. Coincide con el INS en 2019, 2022 y 2024.
+Detalle, errores corregidos y la decisión sobre 2013: `docs/DATOS.md`.
+
+### Brotes (`resultados/brotes_candidatos.csv`, `resultados/casos_por_zona.png`)
+La regla se corrió una vez, después del commit 1a2e671, sin cambiar ningún número. De 24 brotes cumplen 2:
+
+| Brote | Semanas | Casos baja | Casos media | Casos alta | |
+|-|-|-|-|-|-|
+| 2024-03-03 a 2024-12-08 | 41 | 358 | 1971 | 166 | **elegido** |
+| 2009-12-06 a 2010-09-12 | 41 | 332 | 1027 | 109 | cumple |
+
+Se elige el que tiene más casos en la zona con menos: 358 contra 332. Un cálculo aparte, sin las funciones del programa, da las mismas fechas y
+casos en los dos.
+
+### La interpretación de los picos pegados sí influyó
+Leída al pie de la letra, la regla también admite los picos menores pegados al brote de 2024. Su ventana iría de septiembre de 2023 a julio de
+2025 (95 a 97 semanas, unos 670 casos en la zona baja) y **ganaría**. Contiene el brote elegido y las olas de antes y después. La interpretación
+quedó en el programa y en este reporte antes de descargar los casos (commit 1b2141b). Esta comparación se hizo después de ver el resultado.
+
+### Lo que puede dar problemas en el ajuste
+- **Zona media, dos picos:** mayo (67 casos por semana, suavizados) y septiembre (78). Un SIR da uno solo.
+- **Zona baja, sin bajada completa:** al final quedan 6,4 casos por semana, el 44 % de su propio pico. El 20 % se mide sobre la suma de las zonas,
+  donde manda la media.
+- Si el SIR no describe el brote, la regla ya dice qué hacer (sección 3): se reporta y no se comparan las zonas. No se cambia de brote.

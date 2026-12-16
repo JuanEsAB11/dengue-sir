@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 23:22
+Última actualización: 2026-12-15 23:37
 
 ## Cómo se usa
 
@@ -20,10 +20,8 @@ avanza sobre ello.
 
 ## Estado en una frase
 
-Encargo 02 terminado, revisado por el testigo y con commit. El departamento es Caldas. No hay datos
-reales. El modelo está decidido (decisiones 1 a 8 y 14 a 16). El RK4 y la verosimilitud
-ya están programados y comprobados con datos simulados (encargo 03, terminado). Se usa un γ por
-zona con información previa, porque un γ común puede crear diferencias falsas entre zonas (encargo 04, terminado).
+Modelo, regla y programas están decididos y probados (encargos 01 a 05). Los casos de Caldas de 2007 a 2025 están contados, y la regla eligió el
+brote de marzo a diciembre de 2024. Falta ajustarlo: encargo 06, escrito y por aprobar.
 
 ## Fechas que mandan
 
@@ -49,11 +47,11 @@ zona con información previa, porque un γ común puede crear diferencias falsas
 
 ## En curso (qué, hasta dónde llegó, qué falta)
 
-* Nada corriendo. Encargo 05 (`docs/encargos/2026-12-15_datos.md`): partes A y B hechas; falta la C, con casos reales.
+* Nada corriendo. Encargo 05 (`docs/encargos/2026-12-15_datos.md`): terminado.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Encargo 05, parte C: JuanEs hace el commit de la decisión sobre 2013, y después se corre `scripts/09_elegir_brote.py` una vez.
+1. JuanEs aprueba o corrige el encargo 06, el ajuste (`docs/encargos/2026-12-15_ajuste.md`).
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -111,6 +109,10 @@ errores de digitación, como hace el INS; (3) se acepta que el archivo traiga el
 * 2026-12-15 · JuanEs: «apruebo usar la columna semana solo para 2013». En ese archivo la fecha de inicio de síntomas no es creíble: en la
 mitad de los registros es posterior a la notificación. Cambia cómo se aplica el punto 1.5 de `docs/REGLA_DE_DECISION.md` en ese año. Se
 decidió después de ver los totales por año y antes de ver las curvas o los brotes; el manuscrito debe decirlo.
+
+* 2026-12-15 · JuanEs: «apruebo el brote de 2024 y mantener la interpretación». El brote va del 2024-03-03 al 2024-12-08. Un pico pegado a uno
+mayor es parte de él: se fijó antes de descargar los casos, y sin eso ganaría una ventana de septiembre de 2023 a julio de 2025. El
+manuscrito debe decirlo.
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -579,3 +581,18 @@ la columna `semana` solo en ese archivo, o dejar 2013 sin dato. Se conocen los t
 
 «apruebo usar la columna semana solo para 2013». Responde a la última PREGUNTA. Razón: la fecha de síntomas de ese archivo no es creíble
 (`resultados/calidad_fechas.csv`). Tomada antes de ver las curvas o los brotes. Pendiente: la frase en el manuscrito.
+
+### 2026-12-15 23:34 · Claude Code · RESULTADO
+
+`scripts/09_elegir_brote.py`, corrido una vez después del commit 1a2e671: 24 brotes, 2 cumplen. Elegido: 2024-03-03 a 2024-12-08, 41 semanas,
+358 casos en la zona baja y 1971 en la media. Evidencia: `resultados/brotes_candidatos.csv`.
+
+### 2026-12-15 23:34 · Claude Code · PREGUNTA
+
+Parada 3. La interpretación de que un pico pegado a otro mayor es parte de él influyó: sin ella ganaría una ventana de septiembre de 2023 a
+julio de 2025. Se fijó antes de descargar los casos. JuanEs decide si la mantiene. No se ha ajustado nada.
+
+### 2026-12-15 23:37 · JuanEs (anotado por Claude Code) · DECISIÓN
+
+«apruebo el brote de 2024 y mantener la interpretación». Cierra la parada 3 y el encargo 05. Claude Code escribió el borrador del encargo 06
+(`docs/encargos/2026-12-15_ajuste.md`), por aprobar. No se ha ajustado nada.
