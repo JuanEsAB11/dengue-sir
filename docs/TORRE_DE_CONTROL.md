@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-16 01:21
+Última actualización: 2026-12-16 01:34
 
 ## Cómo se usa
 
@@ -52,10 +52,9 @@ forma del brote.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. JuanEs revisa y envía la consulta al INS (`manuscrito/mensaje_ins.md`), y revisa el resumen (`manuscrito/resumen_congreso.md`). No se publica ni se
-   envía nada con los datos hasta tener respuesta.
-2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
-2027-02-05.
+1. JuanEs revisa el borrador 1 del manuscrito (`manuscrito/manuscrito.md`) y elige la revista. Sus cifras se cotejan con
+   `python scripts/16_revisar_manuscrito.py`.
+2. JuanEs revisa el resumen del congreso (`manuscrito/resumen_congreso.md`): vence el 2027-02-05.
 
 ## Decisiones tomadas (fecha, quién, con sus palabras, y por qué)
 
@@ -121,6 +120,9 @@ media) y 0,158 (baja), fijados antes del ajuste real. No cambia la regla.
 
 * 2026-12-16 · JuanEs: «apruebo la conclusión, lanza al testigo». Conclusión: con estos datos y este modelo no se puede afirmar que la transmisión
 del dengue fuera distinta entre las zonas baja y media de Caldas en 2024. Tampoco que fuera igual.
+
+* 2026-12-16 · JuanEs: «por el momento olvida por completo el mensaje al INS, lo importante es lo demás y el manuscrito final con potencial de
+publicarlo». La consulta al INS queda aplazada; el borrador sigue en `manuscrito/mensaje_ins.md`.
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -656,3 +658,10 @@ se anota allí.
 El INS sí tiene condiciones de uso para su sitio web, y limitan copiar, utilizar y publicar la información sin permiso. No se sabe si se aplican a los
 microdatos del SIVIGILA (detalle y enlace en `docs/DATOS.md`). El repositorio de GitHub ya tiene tablas agregadas por zona y semana. Quedaron
 los borradores del resumen del congreso y de la consulta al INS en `manuscrito/`. No se envió nada.
+
+### 2026-12-16 01:34 · Claude Code · HECHO
+
+Borrador 1 del manuscrito en `manuscrito/manuscrito.md`, con `scripts/16_revisar_manuscrito.py`, que coteja sus cifras con `resultados/` y sus citas
+con el `.bib`. Corrige un error del resumen del congreso: decía que la zona alta no se ajustó por tener pocos casos. Tuvo 166, más que el mínimo de
+100; no se ajustó por su temperatura, decidido antes de ver los casos. Sin comprobar: las fuentes citadas se leyeron en la web y falta cotejarlas
+con el PDF. No se envió nada.

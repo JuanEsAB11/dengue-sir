@@ -109,6 +109,7 @@ decisiones son iguales y los números difieren menos de una milésima en términ
 | `python scripts/12_corte_brote.py` | ¿Y si el brote se corta y las zonas van desfasadas? | 9 min |
 | `python scripts/14_prueba_ajuste.py` | ¿Funciona el programa de ajuste con brotes del tamaño del real? | 17 min |
 | `python scripts/15_revision_testigo.py` | ¿De qué depende la diferencia entre zonas en 2024? | 9 min |
+| `python scripts/16_revisar_manuscrito.py` | ¿Las cifras del manuscrito salen de `resultados/`? | segundos |
 
 Los tiempos son de un portátil con 8 hilos y 8 GB de memoria. La prueba 11 guarda su avance: si se corta, se lanza otra vez y sigue.
 
