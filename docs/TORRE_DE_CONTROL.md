@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 21:19
+Última actualización: 2026-12-15 21:51
 
 ## Cómo se usa
 
@@ -49,13 +49,12 @@ zona con información previa, porque un γ común puede crear diferencias falsas
 
 ## En curso (qué, hasta dónde llegó, qué falta)
 
-* Nada corriendo. El encargo 03 está terminado (commit: 8672cc9). Encargo 04
-(`docs/encargos/2026-12-15_gamma_y_orden.md`): terminado (commit: d010a1e).
+* Nada corriendo. Encargo 05 (`docs/encargos/2026-12-15_datos.md`): partes A y B hechas; falta la C, con casos reales.
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Encargo 05, parte B: programas con casos inventados. Antes, JuanEs mira en el portal, sin descargar, las respuestas de la tabla de
-`docs/encargos/2026-12-15_datos.md`.
+1. Encargo 05, parte C: después del commit, JuanEs mira las condiciones de uso y descarga los 38 archivos (210 y 220, de 2007 a 2025) en
+`datos/crudos/sivigila/`. Luego se corre `scripts/01_agregar.py` y se miran solo los conteos.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -106,6 +105,10 @@ completa, incluidos los puntos marcados con (P).
 * 2026-12-15 · JuanEs: «apruebo los rangos, no ajustes la alta y repite la prueba». Información previa de γ: zona baja, de 13 a
 23 días; zona media, de 18 a 45. La zona alta se describe sin ajustar.
 
+* 2026-12-15 · JuanEs: «apruebo las tres decisiones». Parada 2 del encargo 05: (1) los infectados iniciales pueden llegar al 10 % de la
+población, porque con el límite de 1000 el intervalo acertaba el 72 %; (2) cuentan los casos probables y confirmados, sin descartados ni
+errores de digitación, como hace el INS; (3) se acepta que el archivo traiga el número del certificado de defunción, sin usarlo.
+
 ## Decisiones abiertas (las toma JuanEs)
 
 Lo que dice la literatura sobre cada una está en `docs/ESTADO_DEL_ARTE.md`; sobre la 13, en
@@ -143,6 +146,8 @@ python scripts/06_orden_zonas.py    (simulado: orden entre zonas con un γ comú
 python scripts/07_gamma_por_zona.py (simulado: un γ por zona; unos 25 minutos)
 python scripts/08_crecimiento.py    (simulado: velocidad de crecimiento; unos 15 minutos)
 python scripts/11_rangos_caldas.py  (simulado: las dos anteriores con los rangos de Caldas; unos 23 minutos; guarda su avance)
+python scripts/10_prueba_datos.py   (registros inventados: prueba 01_agregar.py y 09_elegir_brote.py; menos de un minuto)
+python scripts/12_corte_brote.py    (simulado: brote cortado en el 20 % del pico; unos 9 minutos)
 python scripts/replicar.py          (comprobación corta de todo lo simulado; unos minutos)
 
 ## Cómo retomar desde otra sesión, cuenta o herramienta
@@ -538,3 +543,20 @@ cumplen. Velocidad: 32 de 36; en 4 el intervalo acierta entre 86 y 89 %, y se pe
 nuevas, da como máximo 4 % de diferencias falsas. Las 880 tareas hechas con la versión lenta dan las mismas decisiones.
 A pedido de JuanEs: `scripts/replicar.py` (7 de 7 pruebas coinciden) e instrucciones de réplica en `README.md`. Evidencia:
 `resultados/simulado/11_resumen.json`. Parada 1 del encargo 05 cerrada.
+
+### 2026-12-15 21:47 · Claude Code · RESULTADO
+
+Encargo 05, parte B: `01_agregar.py` y `09_elegir_brote.py` pasan 23 de 23 pruebas con registros inventados. Con el brote cortado en el
+20 % del pico, el límite de 1000 infectados iniciales hace que el intervalo de Rₑ(0) en la zona media acierte el 71,6 % (se pedía 90 %).
+Con un límite del 10 % de la población acierta el 96,2 %, y cumplen 64 de 72 casos. Evidencia: `resultados/simulado/12_resumen.json`.
+
+### 2026-12-15 21:47 · Claude Code · PREGUNTA
+
+Parada 2. JuanEs decide: (1) subir el límite de infectados iniciales al 10 % de la población; (2) contar probables y confirmados, sin
+descartados ni errores de digitación, como el INS; (3) si acepta que el archivo traiga `cer_def` (número del certificado de
+defunción), sin leerla. Detalle: `docs/encargos/2026-12-15_datos_REPORTE.md`.
+
+### 2026-12-15 21:51 · JuanEs (anotado por Claude Code) · DECISIÓN
+
+«apruebo las tres decisiones». Responde a la PREGUNTA de la parada 2. Se decidió antes de descargar o ver casos reales. El límite nuevo de
+infectados iniciales se aplica en el encargo 06; `scripts/ajuste.py` no cambia, para que las pruebas anteriores se puedan repetir.

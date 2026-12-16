@@ -83,7 +83,7 @@ pip install -r requirements.txt
 
 Todo lo de `resultados/simulado/` sale de datos inventados por los propios scripts, con semilla 2026. No hace falta descargar nada.
 
-**Comprobación corta, unos 3 minutos:**
+**Comprobación corta, de 3 a 8 minutos según lo ocupado que esté el computador:**
 
 ```bash
 python scripts/replicar.py
@@ -103,7 +103,9 @@ decisiones son iguales y los números difieren menos de una milésima en términ
 | `python scripts/06_orden_zonas.py` | ¿Un mismo γ permite comparar zonas? | 18 min |
 | `python scripts/07_gamma_por_zona.py` | ¿Y un γ por zona? | 25 min |
 | `python scripts/08_crecimiento.py` | ¿Es confiable la velocidad de crecimiento? | 15 min |
+| `python scripts/10_prueba_datos.py` | ¿Los programas de datos cuentan y eligen bien? | menos de 1 min |
 | `python scripts/11_rangos_caldas.py` | ¿Funciona con los rangos de Caldas? | 23 min |
+| `python scripts/12_corte_brote.py` | ¿Y si el brote se corta y las zonas van desfasadas? | 9 min |
 
 Los tiempos son de un portátil con 8 hilos y 8 GB de memoria. La prueba 11 guarda su avance: si se corta, se lanza otra vez y sigue.
 

@@ -24,10 +24,10 @@ import pandas as pd
 GUARDADOS = Path(__file__).resolve().parents[1] / "resultados" / "simulado"
 TOLERANCIA, PROCESOS = 1e-3, 4
 MODULOS = {"03": "03_error_rk4", "04": "04_ajuste_prueba", "05": "05_tamano_brote", "06": "06_orden_zonas",
-           "07": "07_gamma_por_zona", "08": "08_crecimiento", "11": "11_rangos_caldas"}
+           "07": "07_gamma_por_zona", "08": "08_crecimiento", "11": "11_rangos_caldas", "12": "12_corte_brote"}
 QUE_ES = {"03": "error del RK4 y verosimilitud", "04": "ajuste de un brote y sus perfiles", "05": "cuántos casos hacen falta",
           "06": "orden de las zonas con un γ común", "07": "Re(0) con un γ por zona", "08": "velocidad de crecimiento",
-          "11": "lo mismo con los rangos de Caldas"}
+          "11": "lo mismo con los rangos de Caldas", "12": "brote cortado en el 20 % del pico"}
 # archivo guardado, columnas que identifican cada fila, números que se comparan, decisiones que se comparan
 TABLAS = {
     "05": ("05_series.csv", ["escenario", "gamma", "serie"], ["Re0"], ["converge", "contiene_verdad"]),
@@ -37,6 +37,8 @@ TABLAS = {
     "08": ("08_pares.csv", ["escenario", "par"], ["r_A_estimada", "r_A_bajo", "r_A_alto", "r_B_estimada", "r_B_bajo", "r_B_alto", "aumento"],
            ["converge", "hay_diferencia", "r_A_dentro", "r_B_dentro"]),
 }
+TABLAS["12"] = ("12_pares.csv", ["limite_I0", "escenario", "par"], ["Re_A_estimado", "Re_B_estimado", "r_A_estimada", "r_B_estimada", "aumento_Re", "aumento_r"],
+                ["acepta_la_regla", "converge", "dif_Re", "dif_r"])
 TABLAS["11 Re"] = ("11_Re_pares.csv", *TABLAS["07"][1:])
 TABLAS["11 r"] = ("11_r_pares.csv", *TABLAS["08"][1:3], ["converge", "r_A_dentro", "r_B_dentro"])
 
@@ -56,6 +58,8 @@ def muestra(cual):
     m = importlib.import_module(MODULOS[cual])
     if cual == "11":
         return [(cual, (c, e, m.PRIMER_PAR + 7 * e % 100)) for e in range(len(m.z07.ESCENARIOS)) for c in ("Re", "r")]
+    if cual == "12":
+        return [(cual, ("10 % de N", e, 7 * e % 100)) for e in range(len(m.ESCENARIOS))]
     return [(cual, (e, 7 * e % 100)) for e in range(len(m.ESCENARIOS))]
 
 

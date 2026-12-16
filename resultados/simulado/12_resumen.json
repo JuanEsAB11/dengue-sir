@@ -1,0 +1,23 @@
+{
+  "simulado": true,
+  "semilla": 2026,
+  "pares_por_caso": 100,
+  "pares_por_caso_con_limite_1000": 20,
+  "diferencia_al_comprobar_el_corte": 3.034239526300553e-13,
+  "I0 hasta 10 % de N": {
+    "pares_aceptados": 6960,
+    "no_convergen": 0,
+    "cobertura_Re_A_%": 96.2,
+    "cobertura_Re_B_%": 99.4,
+    "cobertura_r_A_%": 94.2,
+    "cobertura_r_B_%": 94.2
+  },
+  "I0 hasta 1000": {
+    "pares_aceptados": 1399,
+    "no_convergen": 59,
+    "cobertura_Re_A_%": 71.6,
+    "cobertura_Re_B_%": 94.9,
+    "cobertura_r_A_%": 72.9,
+    "cobertura_r_B_%": 87.6
+  }
+}
