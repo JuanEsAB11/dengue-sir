@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-16 09:16
+Última actualización: 2026-12-16 09:22
 
 ## Cómo se usa
 
@@ -684,3 +684,8 @@ también pymupdf, que no se usó.
 JuanEs: «Autorizo» (descomprimir Tectonic en `.venv` y compilar). Los tres artículos compilan sin errores: 13 páginas cada uno, en `manuscrito/latex/`.
 Al verlos se corrigieron el signo «¿» y el símbolo de grados, que salían cambiados, una tabla que se salía del margen, los espacios y los enlaces de las
 referencias. El contenido y las cifras no cambiaron (51 de 51 en los dos idiomas).
+
+### 2026-12-16 09:22 · Claude Code · HECHO
+
+JuanEs: «autorizo, agrega los dos datos a MODELO.md». Agregados el límite de $I(0)$, 10 % de la población de la zona, y los escenarios de inmunidad
+previa, 0, 30 y 50 %. Los dos estaban decididos desde el 2026-12-15 y el programa ya los usaba: no cambia ninguna ecuación ni ningún resultado.

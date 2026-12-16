@@ -44,7 +44,9 @@ $$\frac{dR}{dt} = \gamma I \tag{3}$$
 
 Se cumple $S + I + R = N$ en todo momento, lo que sirve para comprobar el integrador.
 
-**Condiciones iniciales:** $I(0)$ se estima, $R(0) = 0$ y $S(0) = N - I(0)$.
+**Condiciones iniciales:** $I(0)$ se estima, $R(0) = 0$ y $S(0) = N - I(0)$. En el ajuste, $I(0)$ puede llegar como máximo al 10 % de la
+población de la zona (JuanEs, 2026-12-15). Con el límite anterior, de 1000 personas, el intervalo de $R_e(0)$ de la zona media acertaba el
+72 % de las veces en las simulaciones; con el 10 %, el 96 % (`resultados/simulado/12_resumen.json`).
 
 **Integración:** RK4 propio, con paso de 1/16 de semana, escogido por su error frente a
 `scipy.integrate.solve_ivp` (`resultados/simulado/03_resumen.json`).
@@ -70,7 +72,7 @@ $$\hat\beta = \beta(1-\pi), \qquad \hat\rho = \rho(1-\pi), \qquad \frac{\hat\bet
   inmunidad previa.
 - **$R_0$ sí depende de $\pi$.** Se obtiene después, y solo suponiendo un valor:
   $R_0 = R_e(0)/(1-\pi)$. Se reporta como una tabla de escenarios de $\pi$, no como una estimación.
-  Los valores de $\pi$ están por decidir.
+  Los valores de $\pi$ son 0, 30 y 50 %, fijados en `docs/REGLA_DE_DECISION.md` antes de ver los casos.
 - **$\hat\rho$ se llama «fracción efectiva»**, porque mezcla notificación e inmunidad.
 
 Fuente: `bergstrom2025identifiability`, teorema 1, que supone $\gamma$ conocida.

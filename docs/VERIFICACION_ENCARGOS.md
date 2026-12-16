@@ -20,14 +20,13 @@ Hecha por Claude Code el 2026-12-16, a pedido de JuanEs. No es una revisión ind
 - Condiciones de uso del DANE: estaban por confirmar. Autoriza el uso citando la fuente; el artículo la cita.
 - El artículo no decía con qué olas se probó el criterio de validez. Ya lo dice, y que unas olas más lentas serían más difíciles de detectar.
 - El artículo ya se compiló con Tectonic, con autorización de JuanEs: tres PDF de 13 páginas, revisados a la vista.
+- `docs/MODELO.md` ya dice el límite del 10 % de infectados iniciales y los valores de inmunidad previa (0, 30 y 50 %), con autorización de JuanEs.
 
 ## Vacíos que siguen abiertos
 | Qué | Por qué sigue abierto |
 |-|-|
 | Condiciones de uso de los microdatos del INS (encargo 05) | JuanEs aplazó la consulta el 2026-12-16 |
 | Cotejar con el PDF las fuentes citadas (encargo 02) | Casi todas se leyeron en la web, varias en preprint o sin suplementos. Solo `raue2009profile` se cotejó con el PDF |
-| El límite del 10 % de infectados iniciales no está en `docs/MODELO.md` | La regla 11 pide la palabra de JuanEs. Está en la torre, en el programa y en el artículo |
-| `docs/MODELO.md` dice que los valores de inmunidad previa «están por decidir» | Ya se decidieron (0, 30 y 50 %, en la regla). Mismo motivo |
 | La regla dice «Fuente de la temperatura: por confirmar» | Ya se sabe: IDEAM (`docs/DATOS.md`). La regla está congelada y no se toca |
 | La diferencia con el INS en 2016 (783 frente a 847 casos) | Sin explicación. El artículo lo dice; no afecta a 2024 |
 | Decisiones 9 (parámetro «RCR») y 12 (licencia del repositorio), fecha y requisitos del curso | Son de JuanEs |
