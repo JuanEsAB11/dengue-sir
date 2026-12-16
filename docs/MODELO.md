@@ -1,8 +1,7 @@
 # Modelo SIR
 
 Las ecuaciones del proyecto viven en este archivo, y el código debe coincidir con él. Si hay
-que cambiar una ecuación, se cambia primero aquí, con la palabra de JuanEs (regla 11 de
-`AGENTS.md`).
+que cambiar una ecuación, se cambia primero aquí, con la palabra de JuanEs.
 
 **Estado: decidido y programado** en `scripts/sir.py` y `scripts/ajuste.py`. JuanEs cerró las decisiones 4 a 8, 14 a
 19 el 2026-12-15. El $\gamma$ por zona está en `scripts/07_gamma_por_zona.py`.

@@ -9,7 +9,7 @@
 \titulocorto{Transmisión del dengue entre zonas de altitud}
 \autor{Juan Esteban Agudelo Burgos}
 \afiliacion{Universidad Nacional de Colombia, Manizales, Colombia}
-\nota{Estudiante de pregrado.}
+\nota{Estudiante de pregrado. Correo: \href{mailto:juagudelobu@unal.edu.co}{juagudelobu@unal.edu.co}}
 \aviso{Versión en español del manuscrito preparado para la Revista Colombiana de Estadística}
 \anonimo{Versión sin autor, para evaluación}
 \hypersetup{pdftitle={¿Difiere la transmisión del dengue entre zonas de altitud?}}
@@ -114,7 +114,7 @@ Q = -2\log L(\beta,\gamma,\rho,k,I(0)) + \left(\frac{\ln T - m}{s}\right)^2.
 
 Es, por tanto, máxima verosimilitud penalizada: solo $\gamma$ lleva información previa. El 95~\% de esa información está entre 13 y 23 días en la zona baja (centro 17,3) y entre 18 y 45 en la media (centro 28,5). Son rangos propuestos por este trabajo, no valores publicados. Se apoyan en una media estimada con casos en Porto Alegre \citep{guzzetta2018quantifying} y en tiempos que se alargan con el frío \citep{siraj2017temperature, choo2026measuring}. A la temperatura de la zona media hubo que extrapolar. Se fijaron antes de ver los casos.
 
-La minimización usa L-BFGS-B desde 50 puntos de partida por zona, con semilla fija; los arranques múltiples resuelven la mayoría de los problemas de este tipo \citep{villaverde2019benchmarking}. $I(0)$ puede llegar al 10~\% de la población. Los intervalos del 95~\% salen del perfil de $Q$ \citep{raue2009profile}: reúnen los valores cuyo mínimo, al ajustar los demás parámetros, sube 3,84 o menos.
+La minimización usa L-BFGS-B desde 50 puntos de partida por zona, con semilla fija; los arranques múltiples son a menudo una estrategia exitosa \citep{villaverde2019benchmarking}. $I(0)$ puede llegar al 10~\% de la población. Los intervalos del 95~\% salen del perfil de $Q$ \citep{raue2009profile}: reúnen los valores cuyo mínimo, al ajustar los demás parámetros, sube 3,84 o menos.
 
 \subsection{Regla de decisión fijada de antemano}
 
@@ -275,7 +275,7 @@ Un trabajo posterior podría comparar, sobre este y otros brotes, modelos que ad
 
 \section*{Disponibilidad de datos y código}
 
-El código, las tablas agregadas y la regla de decisión están en el repositorio del proyecto, cuyo enlace se dará al editor. Los registros individuales no se redistribuyen: se descargan del portal del Instituto Nacional de Salud. Población: Departamento Administrativo Nacional de Estadística, \url{www.dane.gov.co}. Temperatura: normales climatológicas del IDEAM, con licencia CC BY-SA 4.0. Altitud: Copernicus DEM GLO-90, consultado con Open-Meteo.
+El código, las tablas agregadas y la regla de decisión están en el repositorio del proyecto, cuyo enlace se dará al editor. Los registros individuales no se redistribuyen: se descargan del portal del Instituto Nacional de Salud. El Instituto también publica los casos ya contados por municipio y semana como datos abiertos (\url{https://www.datos.gov.co/d/4hyg-wa9d}, CC BY-SA 4.0, y \url{https://www.datos.gov.co/d/wns8-p38i}, CC BY 4.0), de modo que el estudio se puede repetir sin registros individuales: en las 41 semanas analizadas, las dos fuentes dan los mismos conteos en todas las zonas (2495 casos en total). Población: Departamento Administrativo Nacional de Estadística, \url{www.dane.gov.co}. Temperatura: normales climatológicas del IDEAM, con licencia CC BY-SA 4.0. Altitud: Copernicus DEM GLO-90, consultado con Open-Meteo.
 
 \section*{Consideraciones éticas}
 

@@ -1,0 +1,50 @@
+{
+  "fuentes": [
+    "https://www.datos.gov.co/d/4hyg-wa9d",
+    "https://www.datos.gov.co/d/wns8-p38i"
+  ],
+  "consulta": "2026-12-16",
+  "anos_en_las_dos_fuentes": [
+    2022
+  ],
+  "casos_abiertos_sin_municipio": 542,
+  "brote_elegido": {
+    "semanas": 41,
+    "semanas_iguales_en_las_tres_zonas": 41,
+    "mayor_diferencia_en_una_semana": 0,
+    "casos_nuestros": {
+      "baja": 358,
+      "media": 1971,
+      "alta": 166
+    },
+    "casos_abiertos": {
+      "baja": 358,
+      "media": 1971,
+      "alta": 166
+    }
+  },
+  "toda_la_serie": {
+    "semanas": 939,
+    "semanas_iguales_en_las_tres_zonas": 788,
+    "mayor_diferencia_en_una_semana": 18,
+    "casos_nuestros": {
+      "baja": 3966,
+      "media": 5845,
+      "alta": 666
+    },
+    "casos_abiertos": {
+      "baja": 3967,
+      "media": 5845,
+      "alta": 666
+    }
+  },
+  "anos_con_semanas_distintas": {
+    "2007": 50,
+    "2008": 45,
+    "2009": 20,
+    "2010": 24,
+    "2011": 1,
+    "2014": 8,
+    "2015": 3
+  }
+}

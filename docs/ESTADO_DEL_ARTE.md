@@ -1,10 +1,9 @@
 # Estado del arte
 
-Encargo: `docs/encargos/2026-12-15_bibliografia.md` · Escrito: 2026-12-15
+Escrito: 2026-12-15
 
 Este documento expone lo que dice la literatura y **no decide**: las decisiones son de JuanEs. Cada
-clave tiene su ficha en `bibliografia/fichas/`. Los destinos de publicación y el congreso (once
-fichas más) están en `docs/DESTINOS.md`.
+clave tiene su ficha en `bibliografia/fichas/`. Once fichas más son de revistas, repositorios y un congreso.
 
 ## Cómo leerlo
 
@@ -86,7 +85,7 @@ fichas más) están en `docs/DESTINOS.md`.
 
 ## Qué dice la literatura para cada decisión abierta
 
-La numeración es la de `docs/TORRE_DE_CONTROL.md`.
+La numeración es la del registro interno de decisiones.
 
 ### 1. Departamento
 
@@ -254,7 +253,7 @@ No se encontró una comparación entre las dos.
 
 La 3 (años y temporada), la 9 (parámetro RCR), la 11 (RAG) y la 12 (licencia). Para la 3 hay una sola
 pista: los datos deberían pasar del pico del brote (`case2023accurately`, `chen2024practical`,
-`piazzola2021note`). La 13 está en `docs/DESTINOS.md`.
+`piazzola2021note`). La 13 es el destino del manuscrito.
 
 ## Cinco riesgos para la pregunta del proyecto
 

@@ -1,9 +1,9 @@
 # Qué valor de γ fijar
 
-Encargo: `docs/encargos/2026-12-15_gamma_y_orden.md`, parte A · Escrito: 2026-12-15
+Escrito: 2026-12-15
 
-Este documento expone opciones y **no decide**: es la decisión 17 de la torre. Los valores pasaron por el testigo
-(`docs/encargos/2026-12-15_gamma_TESTIGO.md`). «Deducción» marca lo que no dice una fuente.
+Este documento expone opciones y **no decide**: es la decisión 17 del proyecto. Los valores pasaron por una segunda
+revisión. «Deducción» marca lo que no dice una fuente.
 
 ## Qué representa γ aquí
 

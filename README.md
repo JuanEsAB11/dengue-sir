@@ -4,7 +4,7 @@
 
 > **Proyecto en curso.** El método está programado y probado con datos simulados. Con los casos
 > de 2024 no se pudo afirmar que la transmisión fuera distinta entre las zonas baja y media: la diferencia no es firme, y el modelo no sigue la forma
-> del brote. Detalle en el [reporte del ajuste](docs/encargos/2026-12-15_ajuste_REPORTE.md).
+> del brote. Detalle en el [artículo](manuscrito/latex/article_es.pdf).
 
 Este proyecto ajusta un modelo SIR a los casos de dengue notificados en Caldas,
 Colombia, para comparar la transmisión entre zonas de distinta altitud.
@@ -64,8 +64,8 @@ scripts/             un script por paso, numerados
 resultados/          parámetros y métricas (.json, .csv) y figuras (.png)
 cuadernos/           01_experimentacion (cómo se probó el método) y 02_generacion (de dónde sale cada resultado)
 bibliografia/        referencias y fichas de lectura (los PDF, fuera de git)
-manuscrito/          latex/ (el artículo, en inglés y español) y el resumen del congreso
-docs/                modelo, datos, torre de control, encargos y traspasos
+manuscrito/          latex/ (el artículo, en inglés y español)
+docs/                modelo, datos, regla de decisión, estado del arte y elección de γ
 ```
 
 ## Cómo correr
@@ -114,6 +114,7 @@ escriben en `resultados/`. Las salidas ya están guardadas.
 | `python scripts/15_revision_testigo.py` | ¿De qué depende la diferencia entre zonas en 2024? | 9 min |
 | `python scripts/16_revisar_manuscrito.py` | ¿Las cifras del artículo salen de `resultados/`? | segundos |
 | `python scripts/17_figuras_articulo.py` | Dibuja las figuras del artículo | segundos |
+| `python scripts/18_datos_abiertos.py` | ¿Nuestros conteos son los que el INS publica como datos abiertos? (necesita internet) | segundos |
 
 Los tiempos son de un portátil con 8 hilos y 8 GB de memoria. La prueba 11 guarda su avance: si se corta, se lanza otra vez y sigue.
 

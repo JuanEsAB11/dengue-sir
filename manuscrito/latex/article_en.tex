@@ -9,7 +9,7 @@
 \titulocorto{Dengue Transmission Between Altitude Zones}
 \autor{Juan Esteban Agudelo Burgos}
 \afiliacion{Universidad Nacional de Colombia, Manizales, Colombia}
-\nota{Undergraduate student.}
+\nota{Undergraduate student. E-mail: \href{mailto:juagudelobu@unal.edu.co}{juagudelobu@unal.edu.co}}
 \aviso{Manuscript prepared for submission to the Revista Colombiana de Estadística}
 \anonimo{Blinded version for review}
 \hypersetup{pdftitle={Does Dengue Transmission Differ Between Altitude Zones?}}
@@ -115,7 +115,7 @@ Q = -2\log L\bigl(\beta,\gamma,\rho,k,I(0)\bigr) + \left(\frac{\ln T - m}{s}\rig
 \end{equation}
 This is penalized maximum likelihood, in which only $\gamma$ carries prior information. Its central 95~\% lies between 13 and 23 days in the low zone (center 17.3) and between 18 and 45 days in the middle zone (center 28.5). These ranges are our own proposal, not published values. They rest on a mean estimated from cases in Porto Alegre, Brazil \citep{guzzetta2018quantifying}, and on times that lengthen in cooler conditions \citep{siraj2017temperature, choo2026measuring}. At the temperature of the middle zone we had to extrapolate. The ranges were fixed before seeing the cases.
 
-Minimization uses the L-BFGS-B algorithm from 50 random starting points per zone; multiple starts solve most problems of this kind \citep{villaverde2019benchmarking}. The initial number infected, $I(0)$, may reach 10~\% of the population. The 95~\% confidence intervals are obtained from the profile of $Q$ \citep{raue2009profile}: they contain the values for which the minimum over the remaining parameters rises by 3.84 or less.
+Minimization uses the L-BFGS-B algorithm from 50 random starting points per zone; multiple starts are often a successful strategy \citep{villaverde2019benchmarking}. The initial number infected, $I(0)$, may reach 10~\% of the population. The 95~\% confidence intervals are obtained from the profile of $Q$ \citep{raue2009profile}: they contain the values for which the minimum over the remaining parameters rises by 3.84 or less.
 
 \subsection{Prespecified Decision Rule}
 
@@ -262,7 +262,7 @@ In the 2024 outbreak in Caldas, the estimated difference in transmission between
 
 \section*{Data and Code Availability}
 
-The code, the aggregated tables and the decision rule are kept in the project repository, whose link will be provided to the editor. Individual records are not redistributed; they can be downloaded from the portal of the Instituto Nacional de Salud. Population: Departamento Administrativo Nacional de Estadística, \url{www.dane.gov.co}. Temperature: IDEAM climatological normals, licensed CC BY-SA 4.0. Altitude: Copernicus DEM GLO-90, queried through Open-Meteo.
+The code, the aggregated tables and the decision rule are kept in the project repository, whose link will be provided to the editor. Individual records are not redistributed; they can be downloaded from the portal of the Instituto Nacional de Salud. The Institute also publishes the cases already aggregated by municipality and week as open data (\url{https://www.datos.gov.co/d/4hyg-wa9d}, CC BY-SA 4.0, and \url{https://www.datos.gov.co/d/wns8-p38i}, CC BY 4.0), so the study can be repeated without individual records: in the 41 weeks analyzed, both sources give the same counts in every zone (2495 cases in total). Population: Departamento Administrativo Nacional de Estadística, \url{www.dane.gov.co}. Temperature: IDEAM climatological normals, licensed CC BY-SA 4.0. Altitude: Copernicus DEM GLO-90, queried through Open-Meteo.
 
 \section*{Ethical Considerations}
 

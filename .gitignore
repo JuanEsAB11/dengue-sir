@@ -11,14 +11,26 @@ _papelera/
 # PDF de artículos (derechos de autor)
 bibliografia/pdfs/
 
+# Organización interna del trabajo y borradores: se quedan en el computador
+CLAUDE.md
+AGENTS.md
+.claude/
+docs/TORRE_DE_CONTROL.md
+docs/VERIFICACION_ENCARGOS.md
+docs/DESCRIPCION_GITHUB.md
+docs/DESTINOS.md
+docs/encargos/
+docs/traspasos/
+docs/referencia/
+bibliografia/PLAN.md
+manuscrito/mensaje_ins.md
+manuscrito/resumen_congreso.md
+
 # Entorno y cachés
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-
-# Permisos personales de Claude Code
-.claude/settings.local.json
 
 # Sistema
 .DS_Store

@@ -5,7 +5,7 @@
 - DOI: 10.1371/journal.pntd.0005568
 - Enlace abierto: https://pmc.ncbi.nlm.nih.gov/articles/PMC5423694 (2026-12-15)
 - Tipo: artículo de revista. **Tiene una corrección publicada en 2022** (10.1371/journal.pntd.0010514): cambia el suplemento S1, no el texto principal ni las temperaturas de esta ficha. Usar la versión corregida.
-- **Qué se verificó:** texto en HTML, salvo el último tramo de la página y los suplementos, leído mediante el extracto automático de la herramienta. Las temperaturas óptima y límite se devolvieron como cita literal. La ecuación de R₀ y las dos funciones salieron con símbolos dañados y hay que cotejarlas con el PDF.
+- **Qué se verificó:** texto en HTML, salvo el último tramo de la página y los suplementos, leído mediante el extracto automático de la herramienta. Las temperaturas óptima y límite se devolvieron como cita literal. La ecuación de R₀ y las dos funciones salieron con símbolos dañados. El 2026-12-16 se cotejaron con el PDF todas las temperaturas de esta ficha (p. 3) y la ecuación de R₀ (p. 10): coinciden. Faltan las dos funciones y los suplementos.
 
 ## Resumen propio
 

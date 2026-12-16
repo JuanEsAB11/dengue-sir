@@ -123,6 +123,9 @@ def cifras():
         x = f["casos"] / f["fraccion_efectiva_rho"]
         e[f"contagios, {q}"] = f"{x / 1000:.0f} 000 {frase} ({100 * x / f['poblacion']:.0f} %"
     e["dos olas aceptadas"] = f"aceptó el {100 * bo[bo['semanas_entre_picos'] > 0]['acepta'].min():.0f} % de los brotes simulados de dos olas"
+    ab = leer(R / "datos_abiertos_comparacion.json")["brote_elegido"]
+    assert ab["semanas"] == ab["semanas_iguales_en_las_tres_zonas"], "los datos abiertos difieren de los nuestros en el brote"
+    e["datos abiertos"] = f"en las {ab['semanas']} semanas, los mismos conteos ({sum(ab['casos_abiertos'].values())} casos"
     for sep in (18, 10):
         v = 100 * bo[bo["semanas_entre_picos"] == sep]["autocorrelacion_alta"]
         e[f"autocorrelación alta, {sep} semanas"] = f"entre el {v.min():.0f} y el {v.max():.0f} %"

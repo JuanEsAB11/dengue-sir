@@ -43,8 +43,12 @@ portal (<https://doi.org/10.17632/7wx8bkpsft.2>), pero eso no prueba cuáles son
 <https://www.ins.gov.co/Transparencia/Documents/POLITICAS%20Y%20CONDICIONES%20DE%20USO%20DEL%20SITIO%20WEB%20DEL%20INS.pdf>.
 - Dicen que los usuarios «no se encuentran autorizadas para modificar, copiar, distribuir, divulgar, transmitir, utilizar, reproducir, publicar» la
   información del sitio (4.1), y que incumplirlas obliga a destruir lo descargado (5.1). El permiso se pide a contactenos@ins.gov.co (5.2).
-- **Por confirmar:** si se aplican a los microdatos del Portal SIVIGILA, que es otro sitio del INS. El documento no lo nombra. Consulta:
-  `manuscrito/mensaje_ins.md`.
+- **Por confirmar:** si se aplican a los microdatos del Portal SIVIGILA, que es otro sitio del INS. El documento no lo nombra.
+
+**Los mismos casos, como datos abiertos (2026-12-16).** El INS los publica ya contados por municipio y semana, sin registros de personas:
+<https://www.datos.gov.co/d/4hyg-wa9d> (2007 a 2022, CC BY-SA 4.0) y <https://www.datos.gov.co/d/wns8-p38i> (2022 a 2024, CC BY 4.0). El año 2022 está en
+los dos. `scripts/18_datos_abiertos.py` los compara con los nuestros (`resultados/datos_abiertos_comparacion.json`): en las 41 semanas del brote de 2024 son
+iguales en las tres zonas. En toda la serie hay un caso de diferencia, y en 2007 a 2011, 2014 y 2015 algunos están en otra semana. No incluyen 2025.
 
 ### Diccionario de columnas
 
