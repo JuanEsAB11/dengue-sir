@@ -1,0 +1,125 @@
+{
+  "anios": [
+    2005,
+    2026
+  ],
+  "zonas": {
+    "baja": {
+      "temperatura_C_pesada_por_poblacion": 27.6,
+      "cambio_entre_anios_C": 0.13,
+      "cabecera_mas_fria_y_mas_calida_C": [
+        24.0,
+        28.8
+      ],
+      "poblacion_2015": 99605,
+      "poblacion_2025": 101643,
+      "dias_entre_contagios_segun_fuente": {
+        "siraj, sin descontar mosquitos muertos": 24.2,
+        "siraj, descontándolos": 22.6,
+        "maduración de huber (Brière) con las etapas de siraj": 22.4,
+        "maduración de huber (Brière) con las etapas de choo": 15.4,
+        "choo, según su código": 17.0
+      }
+    },
+    "media": {
+      "temperatura_C_pesada_por_poblacion": 19.5,
+      "cambio_entre_anios_C": 0.02,
+      "cabecera_mas_fria_y_mas_calida_C": [
+        17.6,
+        22.8
+      ],
+      "poblacion_2015": 416434,
+      "poblacion_2025": 435053,
+      "dias_entre_contagios_segun_fuente": {
+        "siraj, sin descontar mosquitos muertos": 75.0,
+        "siraj, descontándolos": 44.4,
+        "maduración de huber (Brière) con las etapas de siraj": 31.9,
+        "maduración de huber (Brière) con las etapas de choo": 24.9,
+        "choo, según su código": 24.3
+      }
+    },
+    "alta": {
+      "temperatura_C_pesada_por_poblacion": 16.7,
+      "cambio_entre_anios_C": 0.01,
+      "cabecera_mas_fria_y_mas_calida_C": [
+        12.1,
+        17.0
+      ],
+      "poblacion_2015": 468321,
+      "poblacion_2025": 517754,
+      "dias_entre_contagios_segun_fuente": {
+        "siraj, sin descontar mosquitos muertos": 173.5,
+        "siraj, descontándolos": 64.1,
+        "maduración de huber (Brière) con las etapas de siraj": 42.7,
+        "maduración de huber (Brière) con las etapas de choo": 35.7,
+        "choo, según su código": 26.8
+      }
+    }
+  },
+  "referencia_por_temperatura_dias": {
+    "16": {
+      "siraj, sin descontar mosquitos muertos": 222.0,
+      "siraj, descontándolos": 70.4,
+      "maduración de huber (Brière) con las etapas de siraj": 47.2,
+      "maduración de huber (Brière) con las etapas de choo": 40.2,
+      "choo, según su código": 27.4
+    },
+    "18": {
+      "siraj, sin descontar mosquitos muertos": 112.7,
+      "siraj, descontándolos": 53.6,
+      "maduración de huber (Brière) con las etapas de siraj": 36.5,
+      "maduración de huber (Brière) con las etapas de choo": 29.5,
+      "choo, según su código": 25.6
+    },
+    "20": {
+      "siraj, sin descontar mosquitos muertos": 66.3,
+      "siraj, descontándolos": 41.8,
+      "maduración de huber (Brière) con las etapas de siraj": 30.8,
+      "maduración de huber (Brière) con las etapas de choo": 23.8,
+      "choo, según su código": 23.8
+    },
+    "22": {
+      "siraj, sin descontar mosquitos muertos": 44.6,
+      "siraj, descontándolos": 33.7,
+      "maduración de huber (Brière) con las etapas de siraj": 27.3,
+      "maduración de huber (Brière) con las etapas de choo": 20.3,
+      "choo, según su código": 22.0
+    },
+    "24": {
+      "siraj, sin descontar mosquitos muertos": 33.4,
+      "siraj, descontándolos": 28.2,
+      "maduración de huber (Brière) con las etapas de siraj": 25.0,
+      "maduración de huber (Brière) con las etapas de choo": 18.0,
+      "choo, según su código": 20.2
+    },
+    "25": {
+      "siraj, sin descontar mosquitos muertos": 29.9,
+      "siraj, descontándolos": 26.3,
+      "maduración de huber (Brière) con las etapas de siraj": 24.1,
+      "maduración de huber (Brière) con las etapas de choo": 17.1,
+      "choo, según su código": 19.3
+    },
+    "26": {
+      "siraj, sin descontar mosquitos muertos": 27.3,
+      "siraj, descontándolos": 24.6,
+      "maduración de huber (Brière) con las etapas de siraj": 23.4,
+      "maduración de huber (Brière) con las etapas de choo": 16.4,
+      "choo, según su código": 18.4
+    },
+    "28": {
+      "siraj, sin descontar mosquitos muertos": 23.6,
+      "siraj, descontándolos": 22.2,
+      "maduración de huber (Brière) con las etapas de siraj": 22.2,
+      "maduración de huber (Brière) con las etapas de choo": 15.2,
+      "choo, según su código": 16.6
+    },
+    "30": {
+      "siraj, sin descontar mosquitos muertos": 21.4,
+      "siraj, descontándolos": 20.6,
+      "maduración de huber (Brière) con las etapas de siraj": 21.4,
+      "maduración de huber (Brière) con las etapas de choo": 14.4,
+      "choo, según su código": 14.8
+    }
+  },
+  "nota": "Por debajo de 22 °C los tiempos son extrapolaciones: no hay medias publicadas."
+}

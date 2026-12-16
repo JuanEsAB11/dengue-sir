@@ -1,6 +1,6 @@
 # Datos
 
-**Estado: esqueleto.** No se ha descargado ningún archivo. Lo que no está confirmado dice
+**Estado: en construcción (encargo 05).** No se ha descargado ningún archivo de casos. Lo que no está confirmado dice
 «por confirmar».
 
 > **Advertencia.** Los microdatos del SIVIGILA son registros individuales de salud.
@@ -45,18 +45,32 @@ oficial, sin suponer ninguno.
 
 ## Población por municipio
 
-- **Fuente:** DANE, proyecciones de población
-- **Archivo exacto y enlace:** por confirmar
-- **Fecha de descarga:** por confirmar
-- **Años que cubre:** por confirmar
+- **Fuente:** DANE, proyecciones de población municipal con base en el censo de 2018:
+  <https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion>
+- **Archivos,** que JuanEs guarda en `datos/crudos/municipios/` con su nombre original:
+  - 2018 a 2042: <https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/PPED-AreaMun-2018-2042_VP.xlsx> (3,9 MB)
+  - 2005 a 2017: <https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/DCD-area-proypoblacion-Mun-2005-2017_VP.xlsx> (1,6 MB)
+- **Versión:** los dos archivos tienen fecha del 2025-08-08 en el servidor
+- **Fecha de descarga:** 2026-12-15, por JuanEs. Tamaños: 1 600 037 y 3 948 350 bytes, iguales a los del servidor
+- **Comprobado:** 27 municipios, sin años faltantes, y el total coincide con la suma de cabecera y resto
 - **Licencia o condiciones de uso:** por confirmar
 
 ## Altitud por municipio
 
-- **Fuente y enlace:** por confirmar
-- **Fecha de descarga:** por confirmar
-- **Qué altitud es (cabecera municipal o promedio del municipio):** por confirmar
-- **Licencia o condiciones de uso:** por confirmar
+- **No se encontró una tabla oficial** con la altitud de las 27 cabeceras. Se lee en un modelo de elevación, en las coordenadas
+  oficiales de cada cabecera, con `scripts/02_altitud.py`. Resultado: `resultados/altitud_municipios.csv`.
+- **Coordenadas y códigos:** DIVIPOLA, DANE, <https://www.datos.gov.co/d/gdxc-w37w>, licencia CC BY-SA 4.0.
+- **Altitud:** Copernicus DEM GLO-90, con Open-Meteo (<https://open-meteo.com/en/docs/elevation-api>); pide dar crédito a
+  Copernicus y a Open-Meteo.
+- **Contraste:** SRTM y ASTER de 30 m, con Open Topo Data (<https://www.opentopodata.org/>).
+- **Contraste con fichas de la Gobernación de Caldas (2014):** Viterbo, 998 m; Neira, 1970; Villamaría, 1920; Pensilvania, 2050 o 2100;
+  Manizales, 2150. Las cinco quedan en la misma zona que con el modelo. Las otras no se cotejaron.
+
+## Temperatura
+
+- **Fuente:** IDEAM, normales climatológicas 1991-2020, <https://www.datos.gov.co/d/nsz2-kzcq>, licencia CC BY-SA 4.0.
+- **Cómo se usa:** pocas cabeceras tienen estación, así que se estima con una recta temperatura-altitud de las estaciones cercanas
+  (`resultados/temperatura_altitud.json`).
 
 ## Cómo bajar los datos
 

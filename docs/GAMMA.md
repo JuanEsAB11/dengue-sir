@@ -80,3 +80,34 @@ Las opciones no se excluyen: la 1 puede ser el análisis principal, la 2 una com
   texto completo es de pago.
 - Codeço y otros (2018, DOI 10.1016/j.epidem.2018.05.011), sobre el tiempo entre contagios según la temperatura en Brasil: de
   pago, sin ficha. Sería la fuente más útil que falta.
+
+## Propuesta por zona, con la temperatura de Caldas (2026-12-15, aprobada por JuanEs)
+
+Encargo 05, parada 1. Hecha antes de ver ningún caso. Los valores salen de `resultados/zonas_previa_gamma.json`
+(`scripts/02_zonas.py`), con la temperatura de cada cabecera pesada por su población.
+
+| Días entre contagios, según | Baja, 27,6 °C | Media, 19,5 °C | Alta, 16,7 °C |
+|-|-|-|-|
+| Siraj, descontando los mosquitos que mueren | 22,6 | 44,4 | 64,1 |
+| Siraj, sin descontarlos | 24,2 | 75,0 | 173,5 |
+| Maduración de Huber, etapas de Siraj | 22,4 | 31,9 | 42,7 |
+| Maduración de Huber, etapas de Choo | 15,4 | 24,9 | 35,7 |
+| Choo, según su código | 17,0 | 24,3 | 26,8 |
+| Guzzetta, estimado con casos; no da temperatura | 17,3 | no aplica | no aplica |
+
+Por debajo de 22 °C todo es extrapolación. Sin descontar los mosquitos que mueren, los tiempos en frío no son creíbles: superan por
+mucho la vida del mosquito. Las combinaciones de etapas de fuentes distintas son nuestras, no están publicadas.
+
+| Zona | Rango del 95 % aprobado | Propuesta | Centro | Por qué |
+|-|-|-|-|-|
+| Baja | 13 a 23 | **13 a 23, sin cambio** | 17,3 | Cubre cinco de los seis valores; el otro es 24,2 |
+| Media | 15 a 35 | **18 a 45** | 28,5 | Cubre los valores de 24 a 44, y deja lugar a contagios en partes más cálidas que la cabecera |
+| Alta | por decidir | **no ajustar, solo describir** | no aplica | A 16,7 °C la transmisión local es dudosa |
+
+**Sobre la zona alta:** `mordecai2017detecting` pone el límite frío de la transmisión cerca de 17,8 °C (intervalo de 14,6 a 21,2). Si la
+cabecera de Manizales está por debajo, muchos casos pudieron contagiarse en sectores más bajos o en otro municipio (deducción).
+Un SIR local no describiría eso.
+
+**En contra:** la misma fuente baja ese límite a 13,5 °C si la temperatura varía 8 °C en el día, así que no se descarta que haya
+transmisión local. Además, la zona alta tiene casi la mitad de la población de Caldas, y sin ella el ajuste compara solo dos zonas. Si
+se quiere ajustar, el rango tendría que ser muy ancho, por ejemplo de 20 a 65 días, y habría que probarlo antes con simulaciones.

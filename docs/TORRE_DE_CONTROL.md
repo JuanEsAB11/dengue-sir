@@ -1,6 +1,6 @@
 # Torre de control · Dengue, altitud y modelo SIR (dengue-sir-altitud)
 
-Última actualización: 2026-12-15 19:17
+Última actualización: 2026-12-15 19:36
 
 ## Cómo se usa
 
@@ -54,8 +54,8 @@ zona con información previa, porque un γ común puede crear diferencias falsas
 
 ## Siguiente paso exacto (el comando o el archivo por donde seguir)
 
-1. Commit de `docs/REGLA_DE_DECISION.md` (aprobada), antes de ver datos. Luego, el encargo de datos. Para escribirlo, JuanEs mira
-en el portal, sin descargar: años disponibles, qué municipio trae cada registro y condiciones de uso.
+1. Encargo 05, parada 1: JuanEs decide los rangos de γ por zona (final de `docs/GAMMA.md`), y se cambia `docs/MODELO.md`. Para la parte B
+hacen falta las respuestas de la tabla del encargo sobre el portal.
 2. JuanEs prepara el resumen del congreso, de hasta 300 palabras (ver `docs/DESTINOS.md`): vence el
 2027-02-05.
 
@@ -102,6 +102,9 @@ días (95 % entre 13 y 23); fresca, 23 días (95 % entre 15 y 35). Criterios en 
 información previa y la velocidad de crecimiento; los 17,3 días comunes (decisión 17) pasan a ser de apoyo.
 * 2026-12-15 · JuanEs: «apruebo la regla como está, dame los comandos del commit». Aprueba `docs/REGLA_DE_DECISION.md`
 completa, incluidos los puntos marcados con (P).
+* 2026-12-15 · JuanEs: «apruebo el encargo 05, empieza la parte A».
+* 2026-12-15 · JuanEs: «apruebo los rangos, no ajustes la alta y repite la prueba». Información previa de γ: zona baja, de 13 a
+23 días; zona media, de 18 a 45. La zona alta se describe sin ajustar.
 
 ## Decisiones abiertas (las toma JuanEs)
 
@@ -119,8 +122,8 @@ una llave) o basta con fichas e índice.
 12. Licencia del repositorio (código y texto) y si el repositorio arranca privado.
 13. Destino del manuscrito: preprint (arXiv, medRxiv u otro) o revista sin cobro.
 14 a 16. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
-17. **Cerrada** el 2026-12-15, y cambiada el mismo día: un γ por zona (ver «Decisiones tomadas»). Falta la información
-previa de la zona alta y revisar las otras dos con la temperatura de cada zona.
+17. **Cerrada** el 2026-12-15, y cambiada el mismo día: un γ por zona (ver «Decisiones tomadas»). Rangos por zona
+fijados el 2026-12-15 con la temperatura; la alta no se ajusta.
 18 y 19. **Cerradas** el 2026-12-15 (ver «Decisiones tomadas»).
 
 ## Lo que no sirvió (para no repetirlo)
@@ -493,3 +496,23 @@ cambie la regla.
 ### 2026-12-15 19:17 · Claude Code · DECISIÓN
 
 JuanEs aprobó `docs/REGLA_DE_DECISION.md` como está, antes de descargar datos. Falta su commit. Después sigue el encargo de datos.
+
+### 2026-12-15 19:24 · Claude Code · HECHO
+
+Regla de decisión con commit (303601c), antes de descargar datos. Escrito el borrador del encargo 05,
+`docs/encargos/2026-12-15_datos.md`: zonas y γ primero, programas con casos inventados después, y casos reales al final.
+Espera: que JuanEs lo apruebe.
+
+### 2026-12-15 19:31 · Claude Code · RESULTADO
+
+Encargo 05, parte A, a medias. Los 27 municipios tienen altitud y zona (`resultados/altitud_municipios.csv`): tres modelos de
+elevación dan la misma zona en todos. No se encontró una tabla oficial de altitudes; cinco fichas de la Gobernación coinciden en
+la zona. Falta la población del DANE para pesar la temperatura. Necesita: que JuanEs descargue los dos archivos del DANE que dice
+`docs/DATOS.md`.
+
+### 2026-12-15 19:36 · Claude Code · RESULTADO
+
+Encargo 05, parte A terminada. Temperatura por zona, pesada por población: baja 27,6 °C, media 19,5 y alta 16,7. Población en
+2015: 99 605, 416 434 y 468 321. Propuesta de γ: baja sin cambio; media, de 18 a 45 días en vez de 15 a 35; alta, no
+ajustarla. Evidencia: `resultados/zonas_previa_gamma.json`, `resultados/poblacion_zona.csv` y `docs/GAMMA.md`. Espera: decisión de
+JuanEs (parada 1).

@@ -1,0 +1,33 @@
+{
+  "consultado": "2026-12-15",
+  "estaciones": 49,
+  "estaciones_en_Caldas": 6,
+  "altitud_estaciones_m": [
+    172.0,
+    2817.0
+  ],
+  "periodo": "1991-2020",
+  "T_a_0_m_C": 30.07708111916483,
+  "cambio_C_por_100_m": -0.6325579542900431,
+  "desviacion_C": 0.6566848720141402,
+  "temperatura_por_zona_sin_pesar_C": {
+    "alta": {
+      "min": 12.1,
+      "mean": 15.6,
+      "max": 17.0,
+      "count": 4
+    },
+    "baja": {
+      "min": 24.0,
+      "mean": 25.9,
+      "max": 28.8,
+      "count": 4
+    },
+    "media": {
+      "min": 17.6,
+      "mean": 19.5,
+      "max": 22.8,
+      "count": 19
+    }
+  }
+}

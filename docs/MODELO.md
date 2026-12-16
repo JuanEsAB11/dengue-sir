@@ -17,9 +17,9 @@ Un SIR solo en humanos por cada zona de altitud de Caldas, sin paso de personas 
 | Media | de 1000 a 2000 m s. n. m. |
 | Alta | más de 2000 m s. n. m. |
 
-La zona alta se describe, y solo se ajusta si tiene casos suficientes. **Una zona se ajusta si su brote tiene al
-menos 100 casos** (eventos 210 y 220 sumados). Si no llega, se describe sin ajustar. Qué altitud se usa (cabecera o
-promedio del municipio) está por confirmar.
+La zona alta **se describe y no se ajusta**: con 16,7 °C de media, la transmisión local es dudosa, y no hay tiempos entre contagios
+publicados por debajo de 22 °C (`docs/GAMMA.md`). Las zonas baja y media se ajustan si su brote tiene **al menos 100 casos** (eventos
+210 y 220 sumados). La altitud es la de la cabecera del municipio (`resultados/altitud_municipios.csv`).
 
 ## Variables y parámetros
 
@@ -93,11 +93,12 @@ para que el 95 % quede en el rango:
 | Zona | Centro | Rango del 95 % | $s_z$ |
 |-|-|-|-|
 | Baja (cálida) | 17,3 días | 13 a 23 | 0,146 |
-| Media (fresca) | 22,9 días | 15 a 35 | 0,216 |
-| Alta | por decidir: no hay medias publicadas por debajo de 22 °C | por decidir | por decidir |
+| Media (fresca) | 28,5 días | 18 a 45 | 0,234 |
+| Alta | no se ajusta | no aplica | no aplica |
 
-Los rangos son una propuesta del proyecto a partir de `docs/GAMMA.md`, no valores publicados. **Se revisan con la temperatura de
-cada zona antes de ver los casos**, y después no se cambian.
+Los rangos son una propuesta del proyecto a partir de `docs/GAMMA.md`, no valores publicados. JuanEs los fijó el 2026-12-15 con la
+temperatura de cada zona (27,6 °C la baja y 19,5 la media, `resultados/zonas_previa_gamma.json`), **antes de ver los casos**. Ya no se
+cambian. Las simulaciones de `07_resumen.csv` usaron de 15 a 35 días en la zona fresca.
 
 ## Casos observados
 
