@@ -18,36 +18,38 @@
 \encabezado
 
 \begin{resumen}{Resumen}{Palabras clave:}{Autocorrelación de residuos; Bondad de ajuste; Dengue; Distribución binomial negativa; Máxima verosimilitud penalizada; Modelo SIR}
-La convergencia y la cobertura de los intervalos pueden usarse para juzgar modelos epidémicos ajustados a conteos de casos, pero quizá no revelen un modelo que no sigue la forma del brote. Examinamos este problema al preguntar si la transmisión del dengue difiere entre dos zonas de altitud de Caldas, Colombia. La regla de decisión se escribió antes de descargar los casos. Se ajustó un modelo SIR a los casos semanales de 2024 en cada zona, por máxima verosimilitud penalizada con distribución binomial negativa. El número de reproducción efectivo inicial fue 1,58 (IC 95~\%: 1,34 a 1,97) en la zona media (1000 a 2000~m) y 1,19 (1,07 a 1,33) en la baja (menos de 1000~m). La comparación principal señaló una diferencia, pero desapareció con un cambio de ventana fijado de antemano. Los dos ajustes cumplieron el criterio de validez, aunque sus residuos tenían una autocorrelación alta. En simulaciones, ese criterio aceptó todos los brotes de dos olas. Con estos datos y este modelo no se puede afirmar que la transmisión difiera entre las zonas, ni que sea igual. Con dispersión libre, la cobertura debe acompañarse de la autocorrelación de los residuos.
+Cuando ajustamos un modelo epidémico a los casos semanales de un brote, solemos confiar en él si el optimizador converge y si la mayoría de los datos cae dentro del rango esperado. En este trabajo mostramos que eso puede no ser suficiente. Partimos de una pregunta concreta: ¿difiere la transmisión del dengue entre dos zonas de altitud de Caldas, Colombia? Ajustamos un modelo SIR a los casos de 2024 de cada zona, resuelto con un Runge--Kutta de cuarto orden propio y estimado por máxima verosimilitud penalizada, con un marco de trabajo definido antes de descargar los casos. El número de reproducción efectivo inicial fue 1,58 (IC 95~\%: 1,34 a 1,97) en la zona media y 1,19 (1,07 a 1,33) en la baja. La diferencia parecía clara, pero desapareció al delimitar el brote de otra manera. Además, los residuos de ambos ajustes mostraron una autocorrelación alta, y en simulaciones nuestro criterio de validez aceptó todos los brotes de dos olas, que un SIR no puede reproducir. Por tanto, no podemos afirmar que la transmisión difiera entre las zonas, ni que sea igual. Recomendamos revisar siempre la autocorrelación de los residuos.
 \end{resumen}
 
 \begin{otherlanguage}{english}
 \begin{resumen}{Abstract}{Keywords:}{Dengue; Goodness of fit; Negative binomial distribution; Penalized maximum likelihood; Residual autocorrelation; SIR model}
-Convergence and interval coverage can be used to judge epidemic models fitted to case counts, but they may not reveal a model that misses the shape of an outbreak. We examine this problem while asking whether dengue transmission differs between two altitude zones of Caldas, Colombia. The decision rule (outbreak selection, validity criteria, comparisons and robustness checks) was written before the case data were downloaded. An SIR model was fitted to the weekly cases of 2024 in each zone by penalized maximum likelihood with a negative binomial distribution. The initial effective reproduction number was 1.58 (95~\% CI: 1.34 to 1.97) in the middle zone (1000 to 2000~m) and 1.19 (1.07 to 1.33) in the low zone (below 1000~m). The main comparison indicated a difference, but it vanished under a prespecified change of the outbreak window. Both fits met the validity criterion, yet their residuals were highly autocorrelated. In simulations, the criterion accepted every two-wave outbreak. With these data and this model we cannot claim that transmission differs between the zones, nor that it is equal. When dispersion is free, coverage should be accompanied by a check of residual autocorrelation.
+When we fit an epidemic model to the weekly cases of an outbreak, we tend to trust it if the optimizer converges and most of the data fall within the expected range. In this paper we show that this may not be enough. We start from a concrete question: does dengue transmission differ between two altitude zones of Caldas, Colombia? We fitted an SIR model to the 2024 cases of each zone, solved with our own fourth-order Runge--Kutta method and estimated by penalized maximum likelihood, following an analysis framework defined before the cases were downloaded. The initial effective reproduction number was 1.58 (95~\% CI: 1.34 to 1.97) in the middle zone and 1.19 (1.07 to 1.33) in the low zone. The difference seemed clear, but it vanished when the outbreak was delimited in another way. Moreover, the residuals of both fits were highly autocorrelated, and in simulations our validity criterion accepted every two-wave outbreak, which an SIR model cannot reproduce. Therefore, we cannot claim that transmission differs between the zones, nor that it is equal. We recommend always checking the autocorrelation of the residuals.
 \end{resumen}
 \end{otherlanguage}
 
 \section{Introducción}
 
-El dengue se transmite por mosquitos del género \textit{Aedes}, y su transmisión depende de la temperatura: tiene un máximo en temperaturas cálidas y se anula en los extremos frío y caliente \citep{mordecai2017detecting}. La altitud suele usarse como sustituto de la temperatura, sin que se le conozca un efecto directo \citep{watts2017elevation}. En Colombia, la fuerza de infección estimada en 211 municipios baja con la altitud \citep{rodriguez2019opportunities}.
+El dengue es una enfermedad que transmiten los mosquitos del género \textit{Aedes}, y por eso depende mucho de la temperatura: la transmisión es mayor en climas cálidos y se anula cuando hace demasiado frío o demasiado calor \citep{mordecai2017detecting}. Como la temperatura baja a medida que subimos, es común usar la altitud en su lugar, aunque no se le conoce un efecto directo \citep{watts2017elevation}. En Colombia ya se ha visto esta relación: en 211 municipios, la fuerza de infección estimada disminuye con la altitud \citep{rodriguez2019opportunities}.
 
-Caldas permite estudiar esa relación en poco espacio, porque las cabeceras de sus 27 municipios están entre 194 y 2845~m. Ya existe un modelo del departamento, con movilidad entre municipios y temperatura, calibrado con casos anuales \citep{ospina2023mobility}. En una búsqueda acotada no encontramos trabajos que estimaran los parámetros de un modelo epidémico por zonas de altitud en Colombia a partir de la curva semanal de casos.
+Caldas es un buen lugar para estudiar el tema, porque reúne climas muy distintos en poco espacio: las cabeceras de sus 27 municipios están entre 194 y 2845~m. Ya existe un modelo del departamento que incluye la temperatura y la movilidad entre municipios, calibrado con casos anuales \citep{ospina2023mobility}. Sin embargo, en una búsqueda acotada no encontramos trabajos que estimaran los parámetros de un modelo epidémico por zonas de altitud en Colombia a partir de la curva semanal de casos.
 
-Ajustar un modelo de este tipo tiene dificultades conocidas. Con solo casos notificados no se pueden separar la transmisión, la notificación y la inmunidad previa \citep{bergstrom2025identifiability}. En dengue, los parámetros se confunden entre sí en la práctica \citep{kao2018unidentifiability}, y en un municipio colombiano la tasa de recuperación quedó en el tope de su intervalo de búsqueda \citep{lizarralde2020sensitivity}. Además, los modelos sin azar dan intervalos demasiado estrechos \citep{king2015avoidable}. A esto se suma la libertad del analista: qué brote se usa, dónde empieza y termina, y qué se llama «diferencia».
+Ajustar un modelo así parece sencillo, pero tiene varias dificultades conocidas. La primera es que, si solo tenemos casos notificados, no podemos separar cuánto se debe a la transmisión, cuánto a la notificación y cuánto a la inmunidad previa \citep{bergstrom2025identifiability}. En el caso del dengue, los parámetros se confunden entre sí en la práctica \citep{kao2018unidentifiability}; en un municipio colombiano, por ejemplo, la tasa de recuperación quedó en el tope de su intervalo de búsqueda \citep{lizarralde2020sensitivity}. La segunda es que los modelos sin azar dan intervalos demasiado estrechos \citep{king2015avoidable}. La tercera tiene que ver con nosotros mismos: quien analiza decide qué brote usar, dónde empieza y termina, y qué diferencia es suficientemente grande, y esas decisiones pueden cambiar la conclusión.
 
-Este trabajo tiene dos propósitos. El primero es comparar la transmisión entre las zonas baja y media de Caldas con una regla de decisión escrita antes de descargar los casos. El segundo es examinar, con brotes simulados y con el brote real, si los criterios de convergencia y cobertura detectan un modelo que no describe los datos.
+Con esto en mente, nos propusimos dos objetivos. El primero es comparar la transmisión del dengue entre las zonas baja y media de Caldas, siguiendo un marco de trabajo que definimos antes de descargar los casos. El segundo es averiguar, con brotes simulados y con el brote real, si los criterios que se suelen revisar, como la convergencia y la cobertura, bastan para darse cuenta de que un modelo no describe bien los datos.
+
+El resto del artículo se organiza así. Primero presentamos los datos y las zonas. Luego, en Métodos, explicamos el modelo, la manera en que lo resolvimos numéricamente, cómo estimamos sus parámetros y el marco de trabajo que seguimos. Después mostramos los resultados, los discutimos junto con sus limitaciones y cerramos con las conclusiones.
 
 \section{Datos}
 
 \subsection{Casos}
 
-Se usaron los casos de dengue (evento 210) y dengue grave (evento 220) notificados al Sistema Nacional de Vigilancia en Salud Pública (SIVIGILA) de 2007 a 2025, descargados del portal del Instituto Nacional de Salud el 15 de diciembre de 2026 (\url{https://portalsivigila.ins.gov.co/Paginas/Buscador.aspx}). Se contaron los casos probables y confirmados, y se excluyeron los descartados y los errores de digitación. Cada caso se asignó al municipio de ocurrencia y a la semana epidemiológica de inicio de síntomas. El análisis usa solo casos agregados por zona y semana: 10\,776 en total.
+Usamos los casos de dengue (evento 210) y dengue grave (evento 220) notificados al Sistema Nacional de Vigilancia en Salud Pública (SIVIGILA) entre 2007 y 2025. Los descargamos del portal del Instituto Nacional de Salud el 15 de diciembre de 2026 (\url{https://portalsivigila.ins.gov.co/Paginas/Buscador.aspx}). Contamos los casos probables y confirmados, y dejamos por fuera los descartados y los errores de digitación. Cada caso se asignó al municipio donde ocurrió y a la semana epidemiológica en que empezaron los síntomas. Para el análisis solo necesitamos los casos sumados por zona y semana, que son 10\,776 en total.
 
-Hay tres salvedades. Primera, 542 registros de Caldas no indican el municipio y no se pudieron asignar a una zona; 523 son de 2007 a 2010 y ninguno de 2024. Segunda, en 2013 las fechas de inicio de síntomas no eran creíbles, y solo en ese año se usó la semana que trae el archivo. Tercera, los conteos coinciden con los informes anuales del Instituto en 2019, 2022 y 2024, pero en 2016 son menores (783 frente a 847), sin explicación conocida. Las tres afectan sobre todo a años distintos del brote analizado.
+Conviene mencionar tres detalles sobre estos datos. Primero, 542 registros de Caldas no indican el municipio, así que no pudimos asignarlos a una zona; 523 son de 2007 a 2010 y ninguno es de 2024. Segundo, en 2013 las fechas de inicio de síntomas no eran creíbles, y solo para ese año usamos la semana que trae el archivo. Tercero, nuestros conteos coinciden con los informes anuales del Instituto en 2019, 2022 y 2024, pero en 2016 son menores (783 frente a 847) y no pudimos establecer la razón. Por fortuna, los tres detalles afectan sobre todo a años distintos del brote que analizamos.
 
 \subsection{Zonas, población y temperatura}
 
-Cada municipio se asignó a una zona por la altitud de su cabecera, leída en un modelo digital de elevación (Copernicus GLO-90). La población es la de las proyecciones del DANE. La temperatura se estimó con una recta entre temperatura y altitud, ajustada a 49 estaciones del IDEAM (normales de 1991 a 2020), y se promedió con el peso de la población.
+Asignamos cada municipio a una zona según la altitud de su cabecera, que leímos en un modelo digital de elevación (Copernicus GLO-90). La población proviene de las proyecciones del DANE. Para la temperatura ajustamos una recta entre temperatura y altitud con los datos de 49 estaciones del IDEAM (normales de 1991 a 2020), y luego promediamos dándole más peso a los municipios más poblados. La tabla~\ref{tab:zonas} resume el resultado.
 
 \begin{table}[ht]
 \centering
@@ -65,28 +67,36 @@ Alta & más de 2000 m & 4 & 513\,533 & 16,7 & 166 \\
 \end{tabular}
 \end{table}
 
-La zona alta se describe y no se ajusta. Se decidió antes de ver los casos: a su temperatura la transmisión local es dudosa, y no se encontraron tiempos entre contagios publicados por debajo de 22~°C.
+Como se observa, la zona alta está en la tabla, pero no le ajustamos el modelo. Esta decisión la tomamos antes de ver los casos y por dos razones: a su temperatura es dudoso que haya transmisión local, y no encontramos tiempos entre contagios publicados por debajo de 22~°C, un dato que el ajuste necesita.
 
 \section{Métodos}
 
-\subsection{Modelo}
+\subsection{Modelo y supuestos}
 
-En cada zona, por separado, se usa un modelo SIR con población constante $N$:
+Para describir el brote usamos el modelo SIR, que reparte a la población en tres grupos: los susceptibles ($S$), que pueden contagiarse; los infectados ($I$), que contagian a otros; y los recuperados ($R$), que ya no participan en la transmisión. En cada zona, por separado, los tres grupos cambian en el tiempo según
 \begin{equation}
 \frac{dS}{dt} = -\beta\frac{SI}{N}, \qquad \frac{dI}{dt} = \beta\frac{SI}{N} - \gamma I, \qquad \frac{dR}{dt} = \gamma I,
 \label{eq:sir}
 \end{equation}
-con $R(0)=0$ y $S(0)=N-I(0)$. El tiempo se mide en semanas. En este modelo $T = 7/\gamma$ es el tiempo medio, en días, entre un contagio y el siguiente. En dengue ese tiempo incluye el paso por el mosquito, de modo que no equivale al periodo infeccioso humano.
+con $R(0)=0$ y $S(0)=N-I(0)$, y con el tiempo medido en semanas. El término $\beta SI/N$ representa los contagios nuevos y $\gamma I$, las personas que dejan de contagiar.
 
-El ajuste supone que casi toda la población es susceptible al comienzo. Si una fracción $\pi$ ya era inmune, $\beta/\gamma$ no estima $\Rz$ sino el número de reproducción efectivo inicial, $\Rei = \Rz(1-\pi)$. Por eso se reporta $\Rei$, y $\Rz$ solo en escenarios de $\pi$. La velocidad de crecimiento inicial es
+Trabajar con un modelo tan simple implica aceptar varios supuestos, que es mejor dejar claros desde el comienzo:
+\begin{itemize}
+\item La población $N$ es constante y está bien mezclada, es decir, cualquier persona puede contagiar a cualquier otra de su zona.
+\item El mosquito no aparece de forma explícita: su efecto queda resumido en $\beta$ y $\gamma$. Por eso $T = 7/\gamma$ es el tiempo medio, en días, entre un contagio y el siguiente, que incluye el paso por el mosquito y no equivale al periodo infeccioso de una persona.
+\item Casi toda la población es susceptible cuando empieza el brote.
+\item El contagio y el inicio de los síntomas ocurren en la misma semana.
+\end{itemize}
+
+El tercer supuesto merece una aclaración. Como en Caldas ha habido dengue antes, es probable que una fracción $\pi$ de la población ya fuera inmune. En ese caso, $\beta/\gamma$ no estima el número básico de reproducción $\Rz$, sino el número de reproducción efectivo inicial, $\Rei = \Rz(1-\pi)$: cuántos contagios produce, en promedio, cada infectado al empezar el brote. Por esta razón reportamos $\Rei$ y dejamos $\Rz$ solo para algunos escenarios de $\pi$. También nos interesa qué tan rápido crece el brote al comienzo, que se obtiene con
 \begin{equation}
 r = \gamma\,(\Rei-1).
 \label{eq:r}
 \end{equation}
 
-\subsection{Integración numérica}
+\subsection{Solución numérica}
 
-El sistema~(\ref{eq:sir}) se integra con una implementación propia del método clásico de Runge--Kutta de cuarto orden. Con $y=(S,I,R)$ e $y'=f(y)$, cada paso de tamaño $h$ calcula
+El sistema~(\ref{eq:sir}) no tiene una solución sencilla en función del tiempo, así que lo resolvimos numéricamente. Para ello programamos nuestra propia versión del método clásico de Runge--Kutta de cuarto orden (RK4). La idea es avanzar en pasos pequeños de tamaño $h$; pero, en lugar de usar solo la pendiente del comienzo del paso, como hace el método de Euler, se calculan cuatro pendientes y se promedian. Si llamamos $y=(S,I,R)$ e $y'=f(y)$, cada paso es
 \begin{equation}
 \begin{aligned}
 k_1 &= f(y_n), & k_2 &= f\!\left(y_n+\tfrac{h}{2}k_1\right), \\
@@ -95,69 +105,72 @@ y_{n+1} &= y_n + \tfrac{h}{6}\,(k_1+2k_2+2k_3+k_4), &&
 \end{aligned}
 \label{eq:rk4}
 \end{equation}
-con $h=1/16$ de semana. Se comparó con \texttt{solve\_ivp} de SciPy (tolerancia relativa de $10^{-12}$) para siete tamaños de paso y tres valores de $\Rei$: 1,2, 1,5 y 2,0.
+En nuestro caso tomamos $h=1/16$ de semana.
 
-\subsection{Observación y estimación}
+Antes de usarlo con datos reales quisimos comprobar que estuviera bien programado. Para esto lo comparamos con la función \texttt{solve\_ivp} de SciPy, con una tolerancia relativa muy exigente ($10^{-12}$), para siete tamaños de paso y tres valores de $\Rei$: 1,2, 1,5 y 2,0. Como el método es de cuarto orden, esperábamos que al reducir el paso a la mitad el error fuera unas 16 veces menor.
 
-Sea $C_w$ el número de casos de la semana $w$ y $x_w = S(w-1)-S(w)$ los contagios nuevos del modelo. Se supone
+\subsection{Estimación de los parámetros}
+
+El modelo habla de contagios, pero lo que observamos son casos notificados, de modo que necesitamos una conexión entre los dos. Llamemos $C_w$ al número de casos de la semana $w$ y $x_w = S(w-1)-S(w)$ a los contagios nuevos que da el modelo en esa semana. Suponemos que
 \begin{equation}
 C_w \sim \BinNeg(\mu_w, k), \qquad \mu_w = \rho\,x_w, \qquad \Var(C_w) = \mu_w + k\mu_w^2,
 \label{eq:obs}
 \end{equation}
-donde $\rho$ reúne la notificación y la inmunidad previa. La binomial negativa admite más variación que la Poisson, que en otro trabajo dio intervalos demasiado estrechos \citep{stocks2020model}.
+donde $\rho$ indica cuántos casos se notifican por cada contagio del modelo y reúne el efecto de la notificación y el de la inmunidad previa. Escogimos la distribución binomial negativa porque permite que los casos varíen más que con una Poisson, que en otro trabajo dio intervalos demasiado estrechos \citep{stocks2020model}. Esa variación adicional la controla la dispersión $k$: entre más grande sea, más ancho es el rango de casos que el modelo considera normal.
 
-Los casos informan muy poco sobre $\gamma$. Por eso se usa información previa en cada zona, $\ln T \sim \Normal(m, s^2)$, y se minimiza
+Estimar $\gamma$ fue lo más delicado, porque los casos informan muy poco sobre este parámetro. Para resolverlo incluimos lo que ya se conoce sobre el tiempo entre contagios como información previa, $\ln T \sim \Normal(m, s^2)$, y buscamos los parámetros que minimizan
 \begin{equation}
 Q = -2\log L(\beta,\gamma,\rho,k,I(0)) + \left(\frac{\ln T - m}{s}\right)^2.
 \label{eq:q}
 \end{equation}
+El primer término mide qué tan mal explica el modelo los casos, y el segundo castiga los valores de $T$ que se alejan de lo esperado. Este procedimiento se conoce como máxima verosimilitud penalizada, y en nuestro caso la penalización solo afecta a $\gamma$. El 95~\% de la información previa está entre 13 y 23 días en la zona baja (centro 17,3) y entre 18 y 45 en la media (centro 28,5). Estos rangos son una propuesta nuestra y no valores publicados: los construimos a partir de una media estimada con casos en Porto Alegre \citep{guzzetta2018quantifying} y de trabajos que muestran que los tiempos se alargan con el frío \citep{siraj2017temperature, choo2026measuring}. Para la zona media tuvimos que extrapolar. Fijamos los dos rangos antes de ver los casos.
 
-Es, por tanto, máxima verosimilitud penalizada: solo $\gamma$ lleva información previa. El 95~\% de esa información está entre 13 y 23 días en la zona baja (centro 17,3) y entre 18 y 45 en la media (centro 28,5). Son rangos propuestos por este trabajo, no valores publicados. Se apoyan en una media estimada con casos en Porto Alegre \citep{guzzetta2018quantifying} y en tiempos que se alargan con el frío \citep{siraj2017temperature, choo2026measuring}. A la temperatura de la zona media hubo que extrapolar. Se fijaron antes de ver los casos.
+Para minimizar $Q$ usamos el algoritmo L-BFGS-B, que se guía por la pendiente de la función y permite poner límites a los parámetros; por ejemplo, $I(0)$ puede llegar como máximo al 10~\% de la población. Un riesgo de estos métodos es quedarse en un mínimo local, así que repetimos la búsqueda desde 50 puntos de partida al azar por zona, algo que a menudo resulta ser una estrategia exitosa \citep{villaverde2019benchmarking}. Por último, los intervalos de confianza del 95~\% los obtuvimos con el perfil de $Q$ \citep{raue2009profile}: fijamos el parámetro que nos interesa en un valor, volvemos a ajustar los demás y miramos cuánto sube $Q$. El intervalo reúne los valores para los que sube 3,84 o menos, el límite que corresponde a una distribución $\chi^2$ con un grado de libertad.
 
-La minimización usa L-BFGS-B desde 50 puntos de partida por zona, con semilla fija; los arranques múltiples son a menudo una estrategia exitosa \citep{villaverde2019benchmarking}. $I(0)$ puede llegar al 10~\% de la población. Los intervalos del 95~\% salen del perfil de $Q$ \citep{raue2009profile}: reúnen los valores cuyo mínimo, al ajustar los demás parámetros, sube 3,84 o menos.
+\subsection{Marco de trabajo}
 
-\subsection{Regla de decisión fijada de antemano}
-
-La regla se escribió y quedó registrada con fecha en el control de versiones del proyecto antes de descargar los casos. No se registró en un sitio externo.
+En un análisis como este es fácil escoger, incluso sin darse cuenta, el brote o las fechas que hacen ver mejor el resultado. Para evitarlo definimos un marco de trabajo antes de descargar los casos, y lo dejamos guardado con fecha en el repositorio del proyecto, aunque no lo registramos en un sitio externo. Este marco responde cuatro preguntas:
 
 \begin{description}
-\item[Brote.] Se suma la serie de las zonas baja y media y se suaviza con una media de 5 semanas. Un brote va desde que la serie está por debajo del 20~\% del pico, antes de él, hasta que vuelve a estarlo después. Debe tener un pico interior en cada zona, 100 casos o más en cada una, 104 semanas o menos, y no caer entre marzo de 2020 y diciembre de 2021. Si varios cumplen, se elige aquel en que la zona con menos casos tiene más.
-\item[Ajuste válido.] Al menos 5 de los 50 arranques llegan a menos de 0,1 del mejor $Q$, ningún parámetro queda en el borde, y al menos el 90~\% de las semanas cae en el rango del 95~\% del modelo.
-\item[Diferencia entre zonas.] Se mide cuánto sube la suma de $Q$ al obligar a las zonas a tener el mismo valor ($\dQ$). Hay diferencia si $\dQ > 3{,}84$ para $\Rei$ y si $\dQ > 6{,}63$ para $r$. El segundo límite es más alto porque con 3,84 las simulaciones daban de 8 a 9~\% de diferencias falsas.
-\item[Firmeza.] Una diferencia es firme solo si se mantiene, en el mismo sentido, al delimitar el brote en el 10~\% y en el 30~\% del pico.
+\item[¿Qué brote analizar?] Sumamos los casos de las zonas baja y media y suavizamos la serie con una media de 5 semanas. Un brote va desde la última semana en que la serie está por debajo del 20~\% del pico, antes de él, hasta la primera en que vuelve a estarlo después. Para usarlo, pedimos que cada zona tenga un pico interior y al menos 100 casos, que dure 104 semanas o menos y que no caiga entre marzo de 2020 y diciembre de 2021, por la pandemia. Si varios brotes cumplen, elegimos aquel en que la zona con menos casos tiene más.
+\item[¿Cuándo aceptar un ajuste?] Llamamos válido a un ajuste si al menos 5 de los 50 puntos de partida llegan a menos de 0,1 del mejor $Q$, si ningún parámetro queda en el borde de su rango y si al menos el 90~\% de las semanas cae dentro del rango del 95~\% del modelo. A esta última condición la llamamos criterio de cobertura.
+\item[¿Cuándo hay una diferencia entre zonas?] Obligamos a las dos zonas a tener el mismo valor del parámetro y medimos cuánto empeora el ajuste, es decir, cuánto sube la suma de $Q$ ($\dQ$). Decimos que hay diferencia si $\dQ > 3{,}84$ para $\Rei$ y si $\dQ > 6{,}63$ para $r$. El segundo límite es más exigente porque con 3,84 las simulaciones daban de 8 a 9~\% de diferencias falsas.
+\item[¿Cuándo es firme esa diferencia?] Solo cuando se mantiene, en el mismo sentido, al delimitar el brote en el 10~\% y en el 30~\% del pico en lugar del 20~\%.
 \end{description}
 
-También se fijaron otras comprobaciones: Poisson en vez de binomial negativa, un mismo $\gamma$ en las dos zonas (12, 17,3, 23 y 30 días) y escenarios de inmunidad previa de 0, 30 y 50~\%.
+También dejamos previstas otras comprobaciones: usar una Poisson en vez de la binomial negativa, usar el mismo $\gamma$ en las dos zonas (12, 17,3, 23 y 30 días) y considerar escenarios de inmunidad previa de 0, 30 y 50~\%.
 
-Dos detalles no estaban en la regla escrita y se resolvieron en el programa antes de la descarga: el límite de $I(0)$, y que un pico menor pegado a uno mayor se trata como parte del brote mayor. El segundo influyó. Sin él se habría elegido una ventana más larga, de septiembre de 2023 a julio de 2025, que contiene varias olas.
+Debemos reconocer que el marco no lo contemplaba todo. Dos detalles no estaban escritos y los resolvimos al programar, también antes de la descarga: el límite de $I(0)$, y que un pico menor pegado a uno mayor se trate como parte del brote mayor. El segundo sí influyó en el resultado, pues sin él habríamos elegido una ventana más larga, de septiembre de 2023 a julio de 2025, que contiene varias olas.
 
-\subsection{Evaluación con brotes simulados}
+\subsection{Pruebas con brotes simulados}
 
-Se simularon brotes del tamaño del real (1971 y 358 casos) en 36 combinaciones de parámetros, con 100 pares de zonas por combinación. En estas simulaciones se usaron 10 puntos de partida en lugar de 50, para reducir el cálculo. Se midió la frecuencia con que los intervalos contienen el valor verdadero y con que se declaran diferencias falsas. Aparte, se ajustó el modelo a brotes de 41 semanas formados por dos olas iguales, separadas 10 o 18 semanas, que este SIR no puede generar, para ver si el criterio de validez los rechaza. Cada ola tenía $\Rei=1{,}8$ y $T=17{,}3$ días, con $k$ de 0,05 o 0,2, y se generaron 100 series por combinación. Unas olas más lentas se fundirían en una sola y serían más difíciles de detectar.
+Una ventaja de los brotes simulados es que conocemos los valores verdaderos y podemos revisar si el método los recupera. Simulamos brotes del tamaño del real (1971 y 358 casos) con 36 combinaciones de parámetros y 100 pares de zonas por combinación. Para reducir el tiempo de cálculo, aquí usamos 10 puntos de partida en lugar de 50. Con ellos medimos con qué frecuencia los intervalos contienen el valor verdadero y con qué frecuencia aparecen diferencias que no existen.
 
-Antes del ajuste real, pero después de ver las curvas de casos, se añadió una medida que no forma parte de la regla: la autocorrelación de primer orden de los residuos de Pearson. Se llama alta si supera el percentil 95 de los brotes simulados de una ola: 0,174 en la zona media y 0,158 en la baja.
+También quisimos poner a prueba el propio criterio de validez. Para ello ajustamos el modelo a brotes de 41 semanas formados por dos olas iguales, separadas 10 o 18 semanas. Como este SIR solo puede producir una ola, lo deseable sería que el criterio los rechazara. Cada ola tenía $\Rei=1{,}8$ y $T=17{,}3$ días, con $k$ de 0,05 o 0,2, y generamos 100 series por combinación. Olas más lentas se fundirían en una sola y serían más difíciles de detectar.
 
-\subsection{Análisis posteriores}
+Por último, añadimos una medida que no hacía parte del marco de trabajo: la autocorrelación de primer orden de los residuos de Pearson. Un residuo de Pearson es la diferencia entre los casos observados y los esperados, dividida entre la desviación que espera el modelo. Si el modelo es adecuado, el residuo de una semana no debería parecerse al de la anterior; si se parecen mucho, hay un patrón que el modelo no está captando. La incluimos después de ver las curvas de casos, pero antes del ajuste real. Decimos que es alta cuando supera el percentil 95 de los brotes simulados de una ola: 0,174 en la zona media y 0,158 en la baja.
 
-Después de conocer el resultado se hicieron tres análisis, que se presentan como exploratorios: la influencia de las primeras y últimas semanas, simulaciones con tiempos entre contagios alejados del centro de la información previa, y simulaciones de zonas que transmiten igual pero en olas distintas (200 pares por caso).
+\subsection{Análisis exploratorios}
+
+Cuando ya conocíamos el resultado nos surgieron nuevas preguntas, que dieron lugar a tres análisis: cuánto influyen las primeras y las últimas semanas, qué pasa en simulaciones si el tiempo entre contagios está lejos del que supusimos, y qué pasa si dos zonas transmiten igual pero en olas distintas (200 pares por caso). Como los hicimos después, los presentamos solo como exploratorios.
 
 \subsection{Cómputo}
 
-Los cálculos se hicieron en Python 3.13, en un computador personal, con NumPy, SciPy y Numba. Los números aleatorios salen del generador PCG64 de NumPy, con semilla 2026. Dos corridas del ajuste real y de las comprobaciones dieron archivos idénticos.
+Hicimos los cálculos en Python 3.13, en un computador personal, con las librerías NumPy, SciPy y Numba. Para que los resultados se puedan reproducir, todos los números aleatorios salen del generador PCG64 de NumPy con una semilla fija (2026). De hecho, corrimos dos veces el ajuste real y sus comprobaciones, y los archivos resultantes fueron idénticos.
 
 \section{Resultados}
 
 \subsection{Comprobaciones numéricas y simulaciones}
 
-El error del integrador disminuye con una pendiente de 3,91 a 3,96 en escala logarítmica, cerca del orden 4 esperado. Con $h = 1/16$ el error relativo máximo de los contagios semanales fue de $2{,}5\times10^{-6}$ en las pruebas. Con los parámetros estimados del brote real fue de $7{,}2\times10^{-11}$.
+Empecemos por el método numérico. Al graficar el error contra el tamaño del paso en escala logarítmica obtuvimos pendientes de 3,91 a 3,96, muy cerca del orden 4 que esperábamos. Con $h = 1/16$, el error relativo máximo de los contagios semanales fue de $2{,}5\times10^{-6}$ en las pruebas. Con los parámetros estimados del brote real fue de $7{,}2\times10^{-11}$. En otras palabras, el error de integración es insignificante frente a la variación de los casos.
 
-En los brotes simulados de una ola, los intervalos contienen el valor verdadero de $\Rei$ en el 97,1~\% de los casos en la zona media y en el 99,4~\% en la baja. Para $r$ son 93,7~\% y 94,6~\%. En 7 de las 36 combinaciones alguna cobertura quedó entre 86 y 89~\%. La frecuencia de diferencias falsas llegó como máximo a 5~\% para $r$ y a 16~\% para $\Rei$.
+El método de estimación también se comportó bien en los brotes simulados de una sola ola. Los intervalos de $\Rei$ contienen el valor verdadero en el 97,1~\% de los casos en la zona media y en el 99,4~\% en la baja, cerca o por encima del 95~\% que se busca. Para $r$ son 93,7~\% y 94,6~\%. No todo fue perfecto: en 7 de las 36 combinaciones alguna cobertura quedó entre 86 y 89~\%, y la frecuencia de diferencias falsas llegó como máximo a 5~\% para $r$ y a 16~\% para $\Rei$.
 
-El criterio de validez \textit{aceptó el 100~\% de los brotes simulados de dos olas}. La dispersión $k$ crece y ensancha el rango del modelo hasta cubrir las dos. La autocorrelación de los residuos sí los distingue, aunque no siempre: con olas separadas 18 semanas fue alta entre el 49 y el 100~\% de las veces, y con 10 semanas, entre el 18 y el 49~\%.
+Lo que más nos llamó la atención ocurrió con los brotes de dos olas: el criterio de validez \textit{aceptó el 100~\% de los brotes simulados de dos olas}, aunque el modelo no puede reproducirlos. La explicación está en la dispersión $k$, que crece y ensancha el rango del modelo hasta cubrir las dos olas. La autocorrelación de los residuos sí los distingue, aunque no siempre: con olas separadas 18 semanas fue alta entre el 49 y el 100~\% de las veces, y con 10 semanas, entre el 18 y el 49~\%.
 
 \subsection{Brote elegido}
 
-De 24 brotes, 2 cumplieron la regla. Se eligió el del 3 de marzo al 8 de diciembre de 2024 (41 semanas), con 358 casos en la zona baja y 1971 en la media (figura~\ref{fig:casos}). El otro, de 2009 a 2010, tuvo 332 y 1027.
+De 24 brotes, 2 cumplieron las condiciones del marco de trabajo. Elegimos el que va del 3 de marzo al 8 de diciembre de 2024 (41 semanas), con 358 casos en la zona baja y 1971 en la media (figura~\ref{fig:casos}). El otro, de 2009 a 2010, tuvo 332 y 1027.
 
 \begin{figure}[ht]
 \centering
@@ -168,7 +181,7 @@ De 24 brotes, 2 cumplieron la regla. Se eligió el del 3 de marzo al 8 de diciem
 
 \subsection{Ajuste y comparación principal}
 
-Los dos ajustes convergieron y cumplieron el criterio de validez (tabla~\ref{tab:ajuste}, figura~\ref{fig:ajuste}). Igualar $\Rei$ entre las zonas sube $Q$ en 8,32 (límite 3,84), e igualar $r$, en 9,64 (límite 6,63). Según la regla, el brote creció más rápido en la zona media.
+A primera vista, los resultados son buenos. Los dos ajustes convergieron y cumplieron el criterio de validez (tabla~\ref{tab:ajuste}, figura~\ref{fig:ajuste}). Al comparar las zonas, igualar $\Rei$ sube $Q$ en 8,32 (límite 3,84), e igualar $r$, en 9,64 (límite 6,63). Las dos cantidades superan su límite, así que, si nos quedáramos aquí, diríamos que el brote creció más rápido en la zona media.
 
 \begin{table}[ht]
 \centering
@@ -192,7 +205,7 @@ Autocorrelación de los residuos (límite) & 0,619 (0,174) & 0,451 (0,158) \\
 \end{tabular}
 \end{table}
 
-La autocorrelación supera de lejos los límites y también el valor máximo de los 3563 pares simulados de una ola (0,461 y 0,421). En la zona media los casos suben hasta mayo, bajan y vuelven a subir hasta septiembre, mientras que el modelo pone un solo máximo el 30 de junio, entre los dos. El modelo no reproduce la forma del brote.
+Sin embargo, la última fila de la tabla muestra un problema. La autocorrelación de los residuos supera de lejos los límites, e incluso el valor máximo que encontramos en los 3563 pares simulados de una ola (0,461 y 0,421). La figura~\ref{fig:ajuste} ayuda a entender por qué: en la zona media los casos suben hasta mayo, bajan y vuelven a subir hasta septiembre, mientras que el modelo pone un solo máximo el 30 de junio, justo entre los dos. Es decir, el modelo cumple el criterio, pero no reproduce la forma del brote.
 
 \begin{figure}[ht]
 \centering
@@ -201,13 +214,13 @@ La autocorrelación supera de lejos los límites y también el valor máximo de 
 \label{fig:ajuste}
 \end{figure}
 
-\subsection{La diferencia no es firme}
+\subsection{¿Es firme la diferencia?}
 
-Con el umbral del 30~\% la diferencia desaparece en las dos cantidades (tabla~\ref{tab:apoyo}). Según la regla, la diferencia \textit{no es firme}.
+Para responder repetimos la comparación con las variantes previstas en el marco de trabajo (tabla~\ref{tab:apoyo}). Con el umbral del 30~\% la diferencia desaparece tanto en $\Rei$ como en $r$. Por lo tanto, la diferencia \textit{no es firme}.
 
 \begin{table}[ht]
 \centering
-\caption{Comprobaciones fijadas de antemano. Los límites de $\dQ$ son 3,84 para $\Rei$ y 6,63 para $r$. El ajuste con Poisson no es válido en la zona media.}
+\caption{Comprobaciones previstas en el marco de trabajo. Los límites de $\dQ$ son 3,84 para $\Rei$ y 6,63 para $r$. El ajuste con Poisson no es válido en la zona media.}
 \label{tab:apoyo}
 \small
 \setlength{\tabcolsep}{5pt}
@@ -229,57 +242,57 @@ $T$ común, 30 días & 1,66 & 1,37 & 7,90 & -- & -- & -- \\
 \end{tabular}
 \end{table}
 
-El umbral del 10~\% sí conserva la diferencia, pero su ventana reúne tres subidas en la zona baja y no es un apoyo independiente. Con Poisson, solo el 56~\% de las semanas de la zona media cae en el rango. Con un mismo $\gamma$ el orden se mantiene.
+Las demás variantes también dejan algo por comentar. Con el umbral del 10~\% la diferencia se conserva, pero esa ventana reúne tres subidas en la zona baja, por lo que no la consideramos un apoyo independiente. Con la Poisson, solo el 56~\% de las semanas de la zona media cae en el rango, lo que confirma que hacía falta una distribución con más variación. Y si usamos el mismo $\gamma$ en las dos zonas, el orden entre ellas se mantiene.
 
-Si ya era inmune el 30~\% de la población, $\Rz$ sería 2,25 (1,92 a 2,81) en la zona media y 1,70 (1,53 a 1,90) en la baja. Con el 50~\%, 3,15 (2,68 a 3,94) y 2,38 (2,15 a 2,66). Son escenarios, no estimaciones.
+En cuanto a la inmunidad previa, si el 30~\% de la población ya era inmune, $\Rz$ sería 2,25 (1,92 a 2,81) en la zona media y 1,70 (1,53 a 1,90) en la baja. Con el 50~\%, 3,15 (2,68 a 3,94) y 2,38 (2,15 a 2,66). Son escenarios para tener una idea de la magnitud, no estimaciones.
 
 \subsection{Análisis exploratorios}
 
-\textit{Últimas semanas.} Quitar solo la última semana baja $\dQ$ de $r$ de 9,64 a 5,82, por debajo del límite. Sin las cuatro últimas queda en 0,76, y el de $\Rei$, en 3,20. Quitar la primera casi no cambia el resultado (8,38 y 7,82). En esas cuatro semanas la zona baja tuvo 6, 5, 9 y 11 casos, lo que podría ser el comienzo de otra ola.
+\textit{Últimas semanas.} El resultado depende mucho de cómo termina el brote. Quitar solo la última semana baja $\dQ$ de $r$ de 9,64 a 5,82, por debajo del límite. Sin las cuatro últimas queda en 0,76, y el de $\Rei$, en 3,20. En cambio, quitar la primera casi no cambia nada (8,38 y 7,82). En esas cuatro semanas finales la zona baja tuvo 6, 5, 9 y 11 casos, lo que podría ser el comienzo de otra ola.
 
-\textit{Información previa.} Cuando el tiempo verdadero entre contagios de la zona baja es de 13 o 23 días, y no de 17,3, el intervalo de $\Rei$ contiene el valor verdadero solo entre el 65 y el 78~\% de las veces. Las diferencias falsas de $\Rei$ llegan al 80~\% en el peor caso (40 días en la media y 13 en la baja). La cobertura de $r$ se mantiene entre 90 y 97~\%.
+\textit{Información previa.} ¿Qué pasa si nos equivocamos en el tiempo entre contagios? Cuando el valor verdadero en la zona baja es de 13 o 23 días, y no de 17,3, el intervalo de $\Rei$ contiene el valor verdadero solo entre el 65 y el 78~\% de las veces. Las diferencias falsas de $\Rei$ llegan al 80~\% en el peor caso (40 días en la media y 13 en la baja). La velocidad $r$ resiste mejor, pues su cobertura se mantiene entre 90 y 97~\%.
 
-\textit{Varias olas.} En zonas simuladas que transmiten igual, con dos olas en la media y una en la baja, la regla declaró distinta velocidad en el 100~\% de los pares; con dos olas en cada zona, en el 93~\%. Casi todos los ajustes fueron válidos. En esas simulaciones salió más rápida la zona baja, al contrario que en 2024. No explican el resultado observado, pero muestran que la comparación no es fiable cuando el modelo no describe el brote.
+\textit{Varias olas.} Simulamos zonas que transmiten igual, pero con dos olas en la media y una en la baja. Aun así, la comparación señaló una velocidad distinta en el 100~\% de los pares; con dos olas en cada zona, en el 93~\%. Además, casi todos los ajustes fueron válidos. En esas simulaciones salió más rápida la zona baja, al contrario que en 2024, de modo que no explican el resultado observado. Lo que sí muestran es que la comparación no es confiable cuando el modelo no describe el brote.
 
 \section{Discusión}
 
-Con estos datos y este modelo no se puede afirmar que la transmisión del dengue difiera entre las zonas baja y media de Caldas en 2024. Tampoco que sea igual. La comparación principal señala una diferencia, pero depende de dónde se corta el brote, y el modelo del que sale no describe su forma.
+Volvamos a la pregunta inicial. Con estos datos y este modelo no podemos afirmar que la transmisión del dengue haya sido distinta entre las zonas baja y media de Caldas en 2024. Tampoco podemos afirmar que haya sido igual. La comparación principal señala una diferencia, pero esta depende de dónde se corta el brote, y además proviene de un modelo que no describe su forma.
 
-La dirección del resultado principal llama la atención. La zona media, más fresca, aparece con mayor transmisión, al contrario de lo que sugiere la relación entre altitud y fuerza de infección \citep{rodriguez2019opportunities}. No le damos una interpretación biológica, porque la diferencia no es firme. Aun si lo fuera, podría deberse a otras causas. Una es una mayor inmunidad previa en la zona baja, que acumula más casos en relación con su población (4130 casos desde 2007, frente a 5973 en una zona cuatro veces más poblada). Otra es la notificación, que cambia entre ciudades y años en Colombia \citep{carabali2021assessing}. Otra más, la mezcla de brotes de varios municipios en una sola curva.
+Llama la atención la dirección de ese resultado: la zona media, que es más fresca, aparece con mayor transmisión, al contrario de lo que sugiere la relación entre altitud y fuerza de infección \citep{rodriguez2019opportunities}. Como la diferencia no es firme, preferimos no darle una interpretación biológica. Incluso si lo fuera, habría otras explicaciones posibles. Una es que en la zona baja hubiera más inmunidad previa, ya que acumula más casos en relación con su población (4130 casos desde 2007, frente a 5973 en una zona cuatro veces más poblada). Otra es la notificación, que cambia entre ciudades y años en Colombia \citep{carabali2021assessing}. Y otra es que, al sumar municipios, mezclamos en una sola curva brotes que pudieron ocurrir en momentos distintos.
 
-La lección metodológica es más general. Los dos ajustes cumplen criterios que podrían darse por suficientes: casi todos los arranques coinciden, ningún parámetro queda en el borde y más del 90~\% de las semanas cae en el rango. Pero con dispersión libre la cobertura es una prueba débil: la falta de ajuste se carga a $k$, el rango se ensancha y el criterio se cumple. La autocorrelación de los residuos es fácil de calcular y aquí mostró el problema, aunque no detecta todos los casos. Recomendamos reportarla, con un límite obtenido por simulación, y mostrar los residuos en el tiempo.
+Desde el punto de vista de los métodos numéricos, creemos que la lección más útil es otra. Nuestros dos ajustes cumplen criterios que podrían parecer suficientes: casi todos los puntos de partida llegan al mismo mínimo, ningún parámetro queda en el borde y más del 90~\% de las semanas cae en el rango. El problema es que la dispersión $k$ es libre. Cuando el modelo no sigue los datos, $k$ aumenta, el rango se ensancha y el criterio termina cumpliéndose de todos modos. Que el optimizador encuentre un buen mínimo solo nos dice que resolvió bien el problema que le dimos, no que el modelo sea el adecuado. La autocorrelación de los residuos es fácil de calcular y aquí dejó ver el problema, aunque no detecta todos los casos. Por eso recomendamos reportarla, con un límite obtenido por simulación, y graficar los residuos en el tiempo.
 
-Fijar la regla de antemano también fue útil. Si solo se hubiera reportado el umbral del 20~\%, la conclusión habría sido otra. La regla no evitó todos los problemas: su criterio de validez resultó insuficiente y no preveía los picos pegados. Pero obligó a reportar la comprobación que contradice el resultado principal.
+Haber definido el marco de trabajo desde el principio también resultó útil. Si solo hubiéramos reportado el umbral del 20~\%, nuestra conclusión habría sido otra. No evitó todos los problemas, pues su criterio de validez se quedó corto y no habíamos previsto los picos pegados, pero nos obligó a mostrar la comprobación que contradice el resultado principal.
 
 \subsection*{Limitaciones}
 
-\begin{itemize}
-\item El modelo solo explica la bajada de un brote por el agotamiento de susceptibles. No incluye clima, control del mosquito ni llegada de casos. Si nadie era inmune, los valores de $\rho$ implican cerca de 255\,000 contagios en la zona media (59~\% de la población) y 28\,000 en la baja (28~\%). Son una consecuencia del modelo, no una estimación fiable.
-\item $\beta$ resume todo lo que hace el mosquito, y cada zona se trata como una población bien mezclada.
-\item Se supone que el contagio y el inicio de síntomas ocurren en la misma semana. Suponer mal cuándo se observa un caso puede sesgar el número de reproducción \citep{park2020note}.
-\item El valor de $\Rei$ depende de la información previa sobre $\gamma$, que en la zona media es una extrapolación.
-\item El modelo no tiene azar en la transmisión, y además no describe bien el brote. Por las dos razones es de esperar que los intervalos sean más estrechos de lo debido.
-\item Se suman dengue y dengue grave, que pueden notificarse en proporciones distintas.
-\item Hay un solo brote y dos zonas. No se puede atribuir nada a la altitud ni extender el resultado a otros brotes o departamentos.
-\end{itemize}
+Nuestro estudio tiene limitaciones que conviene declarar. La más importante viene del propio modelo: un SIR solo puede explicar que un brote baje porque se agotan los susceptibles, y no incluye el clima, el control del mosquito ni la llegada de casos de otros lugares. Esto tiene consecuencias poco creíbles. Si nadie era inmune, los valores de $\rho$ implican cerca de 255\,000 contagios en la zona media (59~\% de la población) y 28\,000 en la baja (28~\%), cifras que son una consecuencia del modelo y no una estimación confiable. Además, $\beta$ resume todo lo que hace el mosquito, y tratamos cada zona como una población bien mezclada, aunque en realidad reúne varios municipios.
 
-Un trabajo posterior podría comparar, sobre este y otros brotes, modelos que admitan varias olas o cambios de la transmisión en el tiempo, y tratar los municipios por separado. Tendría que fijar su propia regla, que incluya desde el comienzo una prueba de la forma del brote.
+En segundo lugar, los supuestos de la estimación también influyen. El valor de $\Rei$ depende de la información previa sobre $\gamma$, que en la zona media es una extrapolación. Suponemos que el contagio y los síntomas ocurren en la misma semana, y equivocarse en cuándo se observa un caso puede sesgar el número de reproducción \citep{park2020note}. Como la transmisión del modelo no tiene azar y además no describe bien el brote, es de esperar que los intervalos sean más estrechos de lo debido.
+
+Por último, están los datos. Sumamos dengue y dengue grave, que pueden notificarse en proporciones distintas, y solo contamos con un brote y dos zonas. Con esto no podemos atribuir nada a la altitud ni extender el resultado a otros brotes o departamentos.
+
+\subsection*{Trabajo futuro}
+
+El paso que sigue es comparar, con este y otros brotes, modelos que admitan varias olas o cambios de la transmisión en el tiempo, y estudiar los municipios por separado. Un trabajo así debería definir su propio marco de trabajo e incluir desde el comienzo una prueba de la forma del brote.
 
 \section{Conclusiones}
 
+A partir de este estudio recogemos tres conclusiones:
+
 \begin{enumerate}
-\item En el brote de 2024 en Caldas, la diferencia de transmisión estimada entre las zonas media y baja no es firme: desaparece al delimitar el brote en el 30~\% del pico y depende de sus últimas semanas.
-\item Un SIR de una sola ola no describe la forma del brote en ninguna de las dos zonas, aunque los ajustes convergen y cumplen el criterio de cobertura.
-\item Con una distribución binomial negativa de dispersión libre, el criterio de cobertura no detectó los brotes simulados de dos olas. Conviene acompañarlo de la autocorrelación de los residuos.
+\item \textbf{La diferencia entre las zonas no es firme.} En el brote de 2024 en Caldas, la diferencia de transmisión estimada entre las zonas media y baja desaparece al delimitar el brote en el 30~\% del pico y depende de sus últimas semanas.
+\item \textbf{Un SIR de una sola ola no describe este brote.} No sigue su forma en ninguna de las dos zonas, aunque los ajustes convergen y cumplen el criterio de cobertura.
+\item \textbf{Cumplir la cobertura no es suficiente.} Con una distribución binomial negativa de dispersión libre, este criterio no detectó los brotes simulados de dos olas. Conviene acompañarlo de la autocorrelación de los residuos.
 \end{enumerate}
 
 \section*{Disponibilidad de datos y código}
 
-El código, las tablas agregadas y la regla de decisión están en el repositorio del proyecto, cuyo enlace se dará al editor. Los registros individuales no se redistribuyen: se descargan del portal del Instituto Nacional de Salud. El Instituto también publica los casos ya contados por municipio y semana como datos abiertos (\url{https://www.datos.gov.co/d/4hyg-wa9d}, CC BY-SA 4.0, y \url{https://www.datos.gov.co/d/wns8-p38i}, CC BY 4.0), de modo que el estudio se puede repetir sin registros individuales: en las 41 semanas analizadas, las dos fuentes dan los mismos conteos en todas las zonas (2495 casos en total). Población: Departamento Administrativo Nacional de Estadística, \url{www.dane.gov.co}. Temperatura: normales climatológicas del IDEAM, con licencia CC BY-SA 4.0. Altitud: Copernicus DEM GLO-90, consultado con Open-Meteo.
+El código, las tablas agregadas y el documento con el marco de trabajo están en el repositorio del proyecto, cuyo enlace se dará al editor. No redistribuimos los registros individuales, que se descargan del portal del Instituto Nacional de Salud. El Instituto también publica los casos ya contados por municipio y semana como datos abiertos (\url{https://www.datos.gov.co/d/4hyg-wa9d}, CC BY-SA 4.0, y \url{https://www.datos.gov.co/d/wns8-p38i}, CC BY 4.0), de modo que el estudio se puede repetir sin registros individuales: en las 41 semanas analizadas, las dos fuentes dan los mismos conteos en todas las zonas (2495 casos en total). Población: Departamento Administrativo Nacional de Estadística, \url{www.dane.gov.co}. Temperatura: normales climatológicas del IDEAM, con licencia CC BY-SA 4.0. Altitud: Copernicus DEM GLO-90, consultado con Open-Meteo.
 
 \section*{Consideraciones éticas}
 
-Se usaron datos secundarios que el portal describe como depurados y sin identificación personal. El análisis se hizo solo con conteos agregados.
+Usamos datos secundarios que el portal describe como depurados y sin identificación personal, y el análisis se hizo solo con conteos agregados.
 
 \section*{Uso de inteligencia artificial}
 

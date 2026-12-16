@@ -43,8 +43,8 @@ El número básico de reproducción, R₀, indica si un brote crece (R₀ > 1) o
 
 Es un SIR solo en humanos por cada zona de altitud. El tiempo entre un contagio y el siguiente (1/γ) es distinto en cada
 zona y se guía por valores publicados, porque los casos no alcanzan para estimarlo. Como no se conoce cuánta gente era ya
-inmune, se estima el número efectivo, Rₑ, y no R₀. Las ecuaciones están en [`docs/MODELO.md`](docs/MODELO.md), y la regla para
-elegir el brote y comparar las zonas, en [`docs/REGLA_DE_DECISION.md`](docs/REGLA_DE_DECISION.md).
+inmune, se estima el número efectivo, Rₑ, y no R₀. Las ecuaciones están en [`docs/MODELO.md`](docs/MODELO.md), y el marco
+de trabajo para elegir el brote y comparar las zonas, en [`docs/REGLA_DE_DECISION.md`](docs/REGLA_DE_DECISION.md).
 
 ## Métodos numéricos
 
@@ -65,7 +65,7 @@ resultados/          parámetros y métricas (.json, .csv) y figuras (.png)
 cuadernos/           01_experimentacion (cómo se probó el método) y 02_generacion (de dónde sale cada resultado)
 bibliografia/        referencias y fichas de lectura (los PDF, fuera de git)
 manuscrito/          latex/ (el artículo, en inglés y español)
-docs/                modelo, datos, regla de decisión, estado del arte y elección de γ
+docs/                modelo, datos, marco de trabajo, estado del arte y elección de γ
 ```
 
 ## Cómo correr
